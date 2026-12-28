@@ -43,6 +43,7 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "build": "node scripts/build.mjs",
+    "test": "vitest run",
     "check:contrast": "node scripts/check-contrast.mjs",
     "prepare": "npm run build"
   },
@@ -70,10 +71,14 @@
     "@tamagui/button": "2.7.7",
     "@tamagui/core": "2.7.7",
     "@tamagui/input": "2.7.7",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
     "@types/react": "^19.0.0",
+    "jsdom": "^31.3.0",
     "react": "19.1.0",
     "react-dom": "19.1.0",
     "react-native": "0.81.5",
-    "typescript": "~5.9.2"
+    "typescript": "~5.9.2",
+    "vitest": "^5.1.2"
   }
 }

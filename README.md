@@ -101,9 +101,10 @@ declare module "@tamagui/web" {
 
 - `npm run typecheck` — check TypeScript types across `src/`
 - `npm run build` — emit ESM JavaScript and `.d.ts` declarations to `dist/` (also runs on `prepare`)
+- `npm test` — run Vitest + React Testing Library smoke and behavior tests
 - `npm run check:contrast` — verify all 32 light/dark token pairs meet WCAG AA (`>= 4.5:1`) against `dist/config.js`
 
-The starter app is the integration fixture for native and web platform validation.
+See [`example/`](example/README.md) for a minimal Expo (iOS, Android, and web) fixture showcasing all components in light and dark themes.
 
 ## License
 
