@@ -21,7 +21,7 @@ Preview the visual direction in the [theme board](design/theme-board.html).
 npm install github:vivekfyi/tamagui-starter-ui
 ```
 
-The package installs Tamagui 2.7.7 and React Native Web for its cross-platform primitives. It currently targets React 19+ and Expo / React Native 0.81+. Check the peer dependencies before upgrading the platform stack.
+The package installs Tamagui 2.7.7 and expects the consuming app to provide React Native Web 0.21.x (included in Expo projects with web enabled). It currently targets React 19+ and Expo / React Native 0.81+. Check the peer dependencies before upgrading the platform stack.
 
 ## Configure
 
