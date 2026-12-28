@@ -6,7 +6,9 @@ An open-source, themeable UI foundation built with Tamagui for Expo apps targeti
 
 This project is an early foundation, not a complete design system. The first release establishes light/dark tokens and a small set of styled components. APIs and supported versions may change before a stable release.
 
-Preview the visual direction in the [theme board](design/theme-board.html).
+Explore the [project website](https://vivekfyi.github.io/tamagui-starter-ui/) and the
+[interactive theme board](docs/theme-board.html).
+GitHub Pages publishes the `docs/` directory from the `main` branch.
 
 ## Components
 

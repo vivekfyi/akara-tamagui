@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="A small, themeable Tamagui UI foundation for Expo apps on iOS, Android, and web."
+    />
+    <meta property="og:title" content="Tamagui Starter UI" />
+    <meta
+      property="og:description"
+      content="Shared light and dark themes with practical UI primitives for Expo."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://vivekfyi.github.io/tamagui-starter-ui/"
+    />
+    <link
+      rel="canonical"
+      href="https://vivekfyi.github.io/tamagui-starter-ui/"
+    />
+    <link rel="icon" href="data:," />
+    <title>Tamagui Starter UI — A shared foundation for Expo</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        --canvas: #f7f8fc;
+        --surface: #fff;
+        --surface-soft: #f0f1f8;
+        --ink: #171b2c;
+        --ink-soft: #667085;
+        --line: #e2e5ef;
+        --accent: #5b5ce2;
+        --accent-hover: #4849c7;
+        --accent-soft: #eeefff;
+        --accent-ink: #4546bd;
+        --shadow: 0 22px 64px rgb(23 27 44 / 9%);
+      }
+
+      html[data-theme="dark"] {
+        color-scheme: dark;
+        --canvas: #10121a;
+        --surface: #191c27;
+        --surface-soft: #252938;
+        --ink: #f5f6fb;
+        --ink-soft: #a5acc0;
+        --line: #303444;
+        --accent: #9192ff;
+        --accent-hover: #a9aaff;
+        --accent-soft: #292a50;
+        --accent-ink: #c4c5ff;
+        --shadow: 0 22px 64px rgb(0 0 0 / 30%);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 92px;
+      }
+
+      body {
+        min-width: 320px;
+        margin: 0;
+        background:
+          radial-gradient(ellipse at 75% -12%, rgb(91 92 226 / 12%), transparent 34rem),
+          var(--canvas);
+        color: var(--ink);
+        font-size: 16px;
+        line-height: 1.65;
+        transition:
+          background-color 180ms ease,
+          color 180ms ease;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      a:focus-visible,
+      button:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 4px;
+      }
+
+      .wrap {
+        width: min(1120px, calc(100% - 40px));
+        margin-inline: auto;
+      }
+
+      .skip-link {
+        position: absolute;
+        top: 8px;
+        left: 8px;
+        z-index: 20;
+        padding: 8px 12px;
+        transform: translateY(-160%);
+        border-radius: 8px;
+        background: var(--surface);
+        color: var(--ink);
+      }
+
+      .skip-link:focus {
+        transform: translateY(0);
+      }
+
+      .topbar {
+        position: sticky;
+        z-index: 10;
+        top: 0;
+        border-bottom: 1px solid color-mix(in srgb, var(--line) 78%, transparent);
+        background: color-mix(in srgb, var(--canvas) 88%, transparent);
+        backdrop-filter: blur(16px);
+      }
+
+      .nav {
+        display: flex;
+        min-height: 72px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 11px;
+        font-size: 0.95rem;
+        font-weight: 750;
+        letter-spacing: -0.035em;
+        text-decoration: none;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 36px;
+        aspect-ratio: 1;
+        place-items: center;
+        border-radius: 12px;
+        background: var(--accent);
+        color: #fff;
+        font-size: 0.75rem;
+        font-weight: 850;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: clamp(14px, 2.7vw, 28px);
+      }
+
+      .nav-links a {
+        color: var(--ink-soft);
+        font-size: 0.88rem;
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .nav-links a:hover,
+      .inline-link:hover {
+        color: var(--accent-ink);
+      }
+
+      .theme-toggle {
+        width: 42px;
+        height: 42px;
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        background: var(--surface);
+        color: var(--ink);
+        cursor: pointer;
+      }
+
+      .hero {
+        display: grid;
+        min-height: 650px;
+        grid-template-columns: minmax(0, 1fr) minmax(320px, 0.86fr);
+        align-items: center;
+        gap: clamp(38px, 7vw, 84px);
+        padding-block: 82px 100px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        color: var(--accent-ink);
+        font-size: 0.76rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--accent);
+        content: "";
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1 {
+        max-width: 660px;
+        margin-block: 20px 22px;
+        font-size: clamp(3rem, 6.4vw, 5.2rem);
+        font-weight: 760;
+        letter-spacing: -0.075em;
+        line-height: 0.99;
+      }
+
+      .accent-text {
+        color: var(--accent);
+      }
+
+      .hero-copy {
+        max-width: 590px;
+        color: var(--ink-soft);
+        font-size: clamp(1.05rem, 1.6vw, 1.18rem);
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 28px;
+      }
+
+      .button {
+        display: inline-flex;
+        min-height: 48px;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 0 18px;
+        border: 1px solid transparent;
+        border-radius: 13px;
+        background: var(--accent);
+        color: #fff;
+        font-size: 0.92rem;
+        font-weight: 700;
+        text-decoration: none;
+        transition:
+          transform 150ms ease,
+          background-color 150ms ease;
+      }
+
+      .button:hover {
+        transform: translateY(-2px);
+        background: var(--accent-hover);
+      }
+
+      .button.secondary {
+        border-color: var(--line);
+        background: var(--surface);
+        color: var(--ink);
+      }
+
+      .button.secondary:hover {
+        background: var(--surface-soft);
+      }
+
+      .support-note {
+        margin-top: 23px;
+        color: var(--ink-soft);
+        font-size: 0.86rem;
+      }
+
+      .preview {
+        position: relative;
+        padding: 18px;
+        border: 1px solid var(--line);
+        border-radius: 26px;
+        background: color-mix(in srgb, var(--surface) 90%, transparent);
+        box-shadow: var(--shadow);
+      }
+
+      .preview::before {
+        position: absolute;
+        z-index: -1;
+        inset: 20% -12% -12% 18%;
+        border-radius: 50%;
+        background: rgb(91 92 226 / 14%);
+        content: "";
+        filter: blur(42px);
+      }
+
+      .preview-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 7px 7px 18px;
+        color: var(--ink-soft);
+        font-size: 0.76rem;
+        font-weight: 700;
+      }
+
+      .dots {
+        display: flex;
+        gap: 5px;
+      }
+
+      .dots span {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--line);
+      }
+
+      .sample-card {
+        padding: 22px;
+        border: 1px solid var(--line);
+        border-radius: 19px;
+        background: var(--surface);
+      }
+
+      .sample-card h2 {
+        margin-bottom: 5px;
+        font-size: 1.12rem;
+        letter-spacing: -0.03em;
+      }
+
+      .sample-card p {
+        margin-bottom: 20px;
+        color: var(--ink-soft);
+        font-size: 0.85rem;
+      }
+
+      .sample-label {
+        display: block;
+        margin-bottom: 7px;
+        font-size: 0.78rem;
+        font-weight: 650;
+      }
+
+      .sample-input {
+        width: 100%;
+        min-height: 46px;
+        padding: 0 13px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--surface);
+        color: var(--ink);
+        font: inherit;
+        font-size: 0.88rem;
+      }
+
+      .sample-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 14px;
+      }
+
+      .sample-button {
+        min-height: 38px;
+        padding: 0 13px;
+        border: 1px solid transparent;
+        border-radius: 9px;
+        background: var(--accent);
+        color: #fff;
+        font-size: 0.78rem;
+        font-weight: 700;
+      }
+
+      .sample-button.outline {
+        border-color: var(--line);
+        background: var(--surface);
+        color: var(--ink);
+      }
+
+      .sample-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-top: 16px;
+        color: var(--ink-soft);
+        font-size: 0.72rem;
+      }
+
+      .sample-meta strong {
+        color: var(--accent-ink);
+        font-weight: 650;
+      }
+
+      .section {
+        padding-block: 82px;
+      }
+
+      .section.alt {
+        border-block: 1px solid var(--line);
+        background: color-mix(in srgb, var(--surface) 44%, transparent);
+      }
+
+      .section-heading {
+        max-width: 680px;
+        margin-bottom: 34px;
+      }
+
+      .section-heading h2 {
+        margin-block: 10px 12px;
+        font-size: clamp(2rem, 4vw, 3rem);
+        letter-spacing: -0.06em;
+        line-height: 1.08;
+      }
+
+      .section-heading p {
+        color: var(--ink-soft);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 15px;
+      }
+
+      .component {
+        min-height: 225px;
+        padding: 21px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: var(--surface);
+      }
+
+      .component-kicker {
+        color: var(--accent-ink);
+        font-size: 0.7rem;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .component h3 {
+        margin-block: 9px 5px;
+        font-size: 1.03rem;
+        letter-spacing: -0.025em;
+      }
+
+      .component p {
+        margin-bottom: 0;
+        color: var(--ink-soft);
+        font-size: 0.84rem;
+      }
+
+      .install-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 0.85fr) minmax(340px, 1.15fr);
+        align-items: start;
+        gap: 38px;
+      }
+
+      .code-card {
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 19px;
+        background: #171927;
+        box-shadow: var(--shadow);
+      }
+
+      .code-head {
+        display: flex;
+        justify-content: space-between;
+        padding: 13px 17px;
+        border-bottom: 1px solid rgb(255 255 255 / 12%);
+        color: #b5bad0;
+        font-size: 0.77rem;
+      }
+
+      pre {
+        overflow-x: auto;
+        margin: 0;
+        padding: 20px;
+        color: #f0f1fa;
+        font-size: 0.78rem;
+        line-height: 1.8;
+        tab-size: 2;
+      }
+
+      pre code {
+        white-space: pre;
+      }
+
+      .code-comment {
+        color: #9298b2;
+      }
+
+      .code-accent {
+        color: #c6c7ff;
+      }
+
+      .setup-list {
+        display: grid;
+        gap: 16px;
+        margin: 25px 0 0;
+        padding: 0;
+        list-style: none;
+        counter-reset: setup;
+      }
+
+      .setup-list li {
+        display: grid;
+        grid-template-columns: 32px minmax(0, 1fr);
+        gap: 12px;
+        color: var(--ink-soft);
+        counter-increment: setup;
+      }
+
+      .setup-list li::before {
+        display: grid;
+        width: 30px;
+        aspect-ratio: 1;
+        place-items: center;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        background: var(--surface);
+        color: var(--accent-ink);
+        content: counter(setup);
+        font-size: 0.78rem;
+        font-weight: 800;
+      }
+
+      .setup-list strong {
+        display: block;
+        color: var(--ink);
+      }
+
+      .requirements {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 22px;
+      }
+
+      .pill {
+        padding: 5px 10px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--surface);
+        color: var(--ink-soft);
+        font-size: 0.75rem;
+        font-weight: 650;
+      }
+
+      .guide-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        padding: clamp(24px, 5vw, 42px);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        background:
+          radial-gradient(ellipse at 100% 0, rgb(91 92 226 / 15%), transparent 56%),
+          var(--surface);
+      }
+
+      .guide-card h2 {
+        margin-bottom: 8px;
+        font-size: clamp(1.65rem, 3vw, 2.2rem);
+        letter-spacing: -0.055em;
+      }
+
+      .guide-card p {
+        margin-bottom: 0;
+        color: var(--ink-soft);
+      }
+
+      .inline-link {
+        color: var(--accent-ink);
+        font-weight: 650;
+        text-decoration: none;
+      }
+
+      footer {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 14px;
+        padding-block: 27px;
+        color: var(--ink-soft);
+        font-size: 0.84rem;
+      }
+
+      footer a {
+        text-decoration: none;
+      }
+
+      @media (max-width: 900px) {
+        .hero {
+          min-height: auto;
+          grid-template-columns: minmax(0, 1fr);
+          gap: 42px;
+          padding-block: 70px;
+        }
+
+        .preview {
+          width: min(100%, 560px);
+        }
+
+        .grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .install-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      @media (max-width: 560px) {
+        .wrap {
+          width: min(100% - 32px, 1120px);
+        }
+
+        .nav {
+          min-height: 64px;
+        }
+
+        .nav-links {
+          gap: 12px;
+        }
+
+        .nav-links a {
+          font-size: 0.79rem;
+        }
+
+        .brand {
+          gap: 8px;
+          font-size: 0.84rem;
+        }
+
+        .brand-mark {
+          width: 32px;
+          border-radius: 10px;
+        }
+
+        h1 {
+          font-size: clamp(2.7rem, 13vw, 4rem);
+        }
+
+        .section {
+          padding-block: 62px;
+        }
+
+        .grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .component {
+          min-height: 0;
+        }
+
+        .guide-card {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="topbar">
+      <nav class="nav wrap" aria-label="Main navigation">
+        <a class="brand" href="#top" aria-label="Tamagui Starter UI home">
+          <span class="brand-mark" aria-hidden="true">UI</span>
+          <span>Tamagui Starter UI</span>
+        </a>
+        <div class="nav-links">
+          <a href="#components">Components</a>
+          <a href="#install">Install</a>
+          <a href="theme-board.html">Theme board</a>
+          <a href="https://github.com/vivekfyi/tamagui-starter-ui">GitHub</a>
+          <button
+            class="theme-toggle"
+            id="theme-toggle"
+            type="button"
+            aria-label="Switch to dark theme"
+            aria-pressed="false"
+          >
+            <span id="theme-icon" aria-hidden="true">☾</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main id="content">
+      <div class="wrap" id="top">
+        <section class="hero" aria-labelledby="hero-title">
+          <div>
+            <span class="eyebrow">Open source · MIT license</span>
+            <h1 id="hero-title">A thoughtful UI foundation for <span class="accent-text">every screen.</span></h1>
+            <p class="hero-copy">
+              Shared Tamagui themes and practical primitives for Expo apps on iOS,
+              Android, and web. Start with a consistent base, then shape it for your product.
+            </p>
+            <div class="actions">
+              <a class="button" href="#install">Get started <span aria-hidden="true">→</span></a>
+              <a class="button secondary" href="theme-board.html">Explore the theme</a>
+            </div>
+            <p class="support-note">
+              A small, evolving foundation—not a locked-in component framework.
+            </p>
+          </div>
+
+          <div class="preview" aria-label="Static preview of the shared UI components">
+            <div class="preview-head">
+              <span>SHARED COMPONENTS</span>
+              <span class="dots" aria-hidden="true"><span></span><span></span><span></span></span>
+            </div>
+            <div class="sample-card">
+              <h2>Welcome back</h2>
+              <p>Sign in to continue to your workspace.</p>
+              <label class="sample-label" for="email-preview">Email address</label>
+              <input
+                class="sample-input"
+                id="email-preview"
+                type="email"
+                value="alex@example.com"
+                readonly
+              />
+              <div class="sample-actions" aria-hidden="true">
+                <button class="sample-button" type="button" tabindex="-1">Continue</button>
+                <button class="sample-button outline" type="button" tabindex="-1">Cancel</button>
+              </div>
+              <div class="sample-meta">
+                <span>Theme-aware by default</span>
+                <strong>light / dark</strong>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="section alt" id="components" aria-labelledby="components-title">
+        <div class="wrap">
+          <div class="section-heading">
+            <span class="eyebrow">Small essentials</span>
+            <h2 id="components-title">A shared language for your UI.</h2>
+            <p>
+              Begin with a few themed building blocks. Compose them into your own screens
+              and keep platform-specific behavior in your app.
+            </p>
+          </div>
+          <div class="grid">
+            <article class="component">
+              <span class="component-kicker">Actions</span>
+              <h3>Button</h3>
+              <p>Primary, secondary, outline, and ghost tones with small, medium, and large scales.</p>
+            </article>
+            <article class="component">
+              <span class="component-kicker">Input</span>
+              <h3>Input</h3>
+              <p>A themed field with semantic colors, rounded geometry, and a visible focus treatment.</p>
+            </article>
+            <article class="component">
+              <span class="component-kicker">Content</span>
+              <h3>Text</h3>
+              <p>Title, heading, body, and muted variants inherit the current theme.</p>
+            </article>
+            <article class="component">
+              <span class="component-kicker">Surfaces</span>
+              <h3>CardSurface</h3>
+              <p>A border, surface, and spacing foundation for the content inside your cards.</p>
+            </article>
+          </div>
+          <p style="margin-top: 24px">
+            <a class="inline-link" href="theme-board.html">
+              See the interactive theme and component board <span aria-hidden="true">↗</span>
+            </a>
+          </p>
+        </div>
+      </section>
+
+      <section class="section" id="install" aria-labelledby="install-title">
+        <div class="wrap install-grid">
+          <div>
+            <div class="section-heading">
+              <span class="eyebrow">Add it to your app</span>
+              <h2 id="install-title">Install, configure, build.</h2>
+              <p>
+                Install the package from GitHub, provide your app's color scheme, and use
+                the shared theme tokens in your components.
+              </p>
+            </div>
+            <ol class="setup-list">
+              <li><span><strong>Install the package</strong>Use npm in your Expo project.</span></li>
+              <li><span><strong>Wrap your app</strong>Provide the shared config and current theme.</span></li>
+              <li><span><strong>Compose the primitives</strong>Start from the catalog and adapt as your design grows.</span></li>
+            </ol>
+            <div class="requirements" aria-label="Platform requirements">
+              <span class="pill">React 19+</span>
+              <span class="pill">Expo / RN 0.81</span>
+              <span class="pill">React Native Web 0.21</span>
+            </div>
+          </div>
+          <div class="code-card" aria-label="Install and configure example">
+            <div class="code-head"><span>Terminal · install</span><span>npm</span></div>
+            <pre><code><span class="code-comment"># In your Expo app</span>
+<span class="code-accent">npm install github:vivekfyi/tamagui-starter-ui</span>
+
+<span class="code-comment"># Provide theme context at the app root</span>
+import {
+  TamaguiProvider,
+  Theme,
+  tamaguiConfig,
+} from "@vivekfyi/tamagui-starter-ui";
+
+&lt;TamaguiProvider config={tamaguiConfig}&gt;
+  &lt;Theme name={colorScheme}&gt;
+    {children}
+  &lt;/Theme&gt;
+&lt;/TamaguiProvider&gt;</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="section alt" aria-labelledby="guide-title">
+        <div class="wrap">
+          <div class="guide-card">
+            <div>
+              <span class="eyebrow">Keep exploring</span>
+              <h2 id="guide-title">Designed to be changed.</h2>
+              <p>Read the setup notes, inspect the source, or preview the full light and dark theme board.</p>
+            </div>
+            <div class="actions">
+              <a
+                class="button"
+                href="https://github.com/vivekfyi/tamagui-starter-ui#readme"
+              >
+                Read the README
+              </a>
+              <a class="button secondary" href="theme-board.html">Open theme board</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap">
+      <span>Tamagui Starter UI · MIT licensed · Early foundation</span>
+      <span>
+        <a href="https://github.com/vivekfyi/tamagui-starter-ui">Source</a>
+        &nbsp;·&nbsp;
+        <a href="https://github.com/vivekfyi/tamagui-starter-ui/blob/main/LICENSE">License</a>
+      </span>
+    </footer>
+
+    <script>
+      const root = document.documentElement;
+      const toggle = document.getElementById("theme-toggle");
+      const icon = document.getElementById("theme-icon");
+
+      toggle.addEventListener("click", () => {
+        const isDark = root.dataset.theme !== "dark";
+        root.dataset.theme = isDark ? "dark" : "light";
+        toggle.setAttribute("aria-pressed", String(isDark));
+        toggle.setAttribute(
+          "aria-label",
+          `Switch to ${isDark ? "light" : "dark"} theme`,
+        );
+        icon.textContent = isDark ? "☀" : "☾";
+      });
+    </script>
+  </body>
+</html>
