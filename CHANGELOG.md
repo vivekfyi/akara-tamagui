@@ -1,0 +1,27 @@
+# Changelog
+
+All notable changes to `@vivekfyi/tamagui-starter-ui` are documented in this file.
+
+## [0.2.0] - 2026-12-28
+
+### Added
+- **Core primitives:** `XStack`, `YStack`, `Separator`, `TextArea`, `Label` (`render: "label"` on web), `Field`, `Badge`, `Alert`, `Avatar` (derived initials + custom `media` slot), and `ListItem`.
+- **Interactive & overlay primitives:** `Switch`, `Checkbox` (with pure-`View` checkmark and `indeterminate` state), compound `Tabs` (`underline` / `segmented`), `Dialog`, `Sheet`, `Skeleton`, and `EmptyState`.
+- **Tamagui config:** `heading`, `body`, and `mono` fonts via `createFont`, `shorthands`, `media` breakpoints, `settings: { defaultFont: "body" }`, semantic `danger`/`info`/hover/press/focus/overlay/shadow tokens, and standard Tamagui theme keys (`backgroundHover`/`Press`/`Focus`, `borderColorHover`/`Press`/`Focus`, `outlineColor`, `placeholderColor`).
+- **Package exports & build:** `./config` subpath export for token-only sharing, ESM build via `tsconfig.build.json` + `scripts/build.mjs` (`dist/` + `.d.ts` with `.js` relative specifiers), and re-exported core helpers/prop types from `src/index.tsx`.
+- **Testing & CI:**
+  - Automated WCAG AA contrast check (`scripts/check-contrast.mjs`, `npm run check:contrast`) covering 32 light/dark token pairs.
+  - Vitest + React Testing Library smoke and behavior tests (`tests/components.test.tsx`, `npm test`) covering all 21 components in light and dark themes.
+  - Strict `TamaguiCustomConfig` module augmentation type check (`tsconfig.augmentation-test.json`, `npm run check:types-aug`).
+  - Self-contained Expo 54 + web fixture app in `example/`.
+
+### Changed
+- Moved `@tamagui/core`, `@tamagui/button`, and `@tamagui/input` to `peerDependencies` (`>=2.7.7 <3`) to prevent duplicate Tamagui runtime/context copies in consuming apps.
+- Marked `react-native-web` as an optional peer dependency and removed upper bounds `<0.82` / `<0.22` on `react-native` and `react-native-web`.
+- Darkened `mutedForegroundLight` from `#667085` to `#5d667a` so light muted text on `mutedLight` clears WCAG AA (`5.11:1`, up from `4.42:1`).
+- Converted `CardSurface` to `styled(View, ...)` with `default`, `muted`, and `elevated` variants, `inset` scales, and `interactive` states.
+- Hardened `Button` (`hoverStyle`, `pressStyle`, `focusVisibleStyle`, `disabledStyle`, `destructive` tone, `fullWidth`), `Input` (non-shifting focus ring, `placeholderTextColor`, `scale`, `invalid`, `disabled`), and `Text` (`label`, `caption`, `code` variants and semantic `tone` variants).
+- Synced `README.md`, `docs/index.html`, and `docs/theme-board.html` (including `--danger-ink` for dark mode contrast).
+
+## [0.1.0] - Initial foundation
+- Initial indigo light/dark tokens, `tamaguiConfig`, `Button`, `CardSurface`, `Input`, `Text`, GitHub Pages docs site, and theme board.

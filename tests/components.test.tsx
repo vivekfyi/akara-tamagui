@@ -1,0 +1,332 @@
+import { fireEvent, render, screen } from "@testing-library/react";
+import type { ReactNode } from "react";
+import { describe, expect, it, vi } from "vitest";
+import {
+  Alert,
+  Avatar,
+  Badge,
+  Button,
+  CardSurface,
+  Checkbox,
+  Dialog,
+  EmptyState,
+  Field,
+  Input,
+  Label,
+  ListItem,
+  Separator,
+  Sheet,
+  Skeleton,
+  Switch,
+  Tabs,
+  TamaguiProvider,
+  Text,
+  TextArea,
+  Theme,
+  XStack,
+  YStack,
+  tamaguiConfig,
+} from "../src/index";
+
+function renderWithTheme(
+  ui: ReactNode,
+  colorScheme: "light" | "dark" = "light",
+) {
+  return render(
+    <TamaguiProvider config={tamaguiConfig} defaultTheme={colorScheme}>
+      <Theme name={colorScheme}>{ui}</Theme>
+    </TamaguiProvider>,
+  );
+}
+
+describe("Tamagui Starter UI components", () => {
+  it.each(["light", "dark"] as const)(
+    "renders all core components in %s theme without throwing",
+    (scheme) => {
+      renderWithTheme(
+        <YStack gap="$4">
+          <XStack gap="$2" alignItems="center">
+            <Avatar name="Alex Morgan" />
+            <Badge tone="success">Active</Badge>
+            <Separator orientation="vertical" />
+            <Text variant="title">Dashboard</Text>
+          </XStack>
+
+          <CardSurface variant="elevated" inset="md">
+            <Text variant="heading">Overview</Text>
+            <Text variant="body">Ready to ship.</Text>
+            <Text variant="label">Label text</Text>
+            <Text variant="caption">Caption text</Text>
+            <Text variant="muted">Muted text</Text>
+            <Text variant="code">npm run build</Text>
+            <Separator />
+            <Button tone="primary">Primary</Button>
+            <Button tone="destructive">Delete</Button>
+          </CardSurface>
+
+          <Field label="Email" htmlFor="email" required hint="Work email">
+            <Input id="email" placeholder="you@example.com" />
+          </Field>
+
+          <Field label="Notes" htmlFor="notes" error="Required field">
+            <TextArea id="notes" invalid placeholder="Add context" />
+          </Field>
+
+          <Alert tone="info" title="Heads up" description="Syncing tokens." />
+          <Alert tone="danger" title="Error" description="Action required." />
+
+          <ListItem title="Notifications" subtitle="Push & email" />
+          <Skeleton variant="text" />
+          <EmptyState title="No items yet" description="Create your first item." />
+        </YStack>,
+        scheme,
+      );
+
+      expect(screen.getByText("Dashboard")).toBeTruthy();
+      expect(screen.getByText("AM")).toBeTruthy();
+      expect(screen.getByText("Active")).toBeTruthy();
+      expect(screen.getByText("Required field").getAttribute("role")).toBe(
+        "alert",
+      );
+      expect(screen.getByText("Heads up")).toBeTruthy();
+      expect(screen.getByText("Notifications")).toBeTruthy();
+      expect(screen.getByText("No items yet")).toBeTruthy();
+    },
+  );
+
+  it("renders Label as a semantic HTML label associated with htmlFor", () => {
+    renderWithTheme(
+      <>
+        <Label htmlFor="username">Username</Label>
+        <Input id="username" />
+      </>,
+    );
+    const label = screen.getByText("Username");
+    expect(label.tagName.toLowerCase()).toBe("label");
+    expect(label.getAttribute("for")).toBe("username");
+  });
+
+  it("derives Avatar initials and supports custom media slot", () => {
+    const { rerender } = renderWithTheme(<Avatar name="Jane Doe" />);
+    expect(screen.getByText("JD")).toBeTruthy();
+
+    rerender(
+      <TamaguiProvider config={tamaguiConfig} defaultTheme="light">
+        <Theme name="light">
+          <Avatar name="Solo" />
+        </Theme>
+      </TamaguiProvider>,
+    );
+    expect(screen.getByText("SO")).toBeTruthy();
+
+    rerender(
+      <TamaguiProvider config={tamaguiConfig} defaultTheme="light">
+        <Theme name="light">
+          <Avatar
+            name="Alex"
+            media={<span data-testid="custom-avatar">IMG</span>}
+          />
+        </Theme>
+      </TamaguiProvider>,
+    );
+    expect(screen.getByTestId("custom-avatar")).toBeTruthy();
+  });
+
+  it("assigns accessible roles on Alert tones", () => {
+    renderWithTheme(
+      <>
+        <Alert tone="info" title="Info notice" />
+        <Alert tone="danger" title="Danger notice" />
+      </>,
+    );
+    expect(screen.getByRole("status").textContent).toContain("Info notice");
+    expect(screen.getByRole("alert").textContent).toContain("Danger notice");
+  });
+
+  it("handles Button clicks and disabled state", () => {
+    const onPress = vi.fn();
+    renderWithTheme(
+      <>
+        <Button onPress={onPress}>Submit</Button>
+        <Button disabled onPress={onPress}>
+          Disabled
+        </Button>
+      </>,
+    );
+
+    fireEvent.click(screen.getByText("Submit"));
+    fireEvent.click(screen.getByText("Disabled"));
+    expect(onPress).toHaveBeenCalledTimes(1);
+  });
+
+  it("handles ListItem interactive press and disabled state", () => {
+    const onPress = vi.fn();
+    renderWithTheme(
+      <>
+        <ListItem title="Profile" onPress={onPress} />
+        <ListItem title="Locked" disabled onPress={onPress} />
+      </>,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "Profile" }));
+    fireEvent.click(screen.getByRole("button", { name: "Locked" }));
+    expect(onPress).toHaveBeenCalledTimes(1);
+  });
+
+  it("toggles Switch via click and keyboard and respects disabled", () => {
+    const onChange = vi.fn();
+    renderWithTheme(
+      <>
+        <Switch
+          defaultChecked={false}
+          onCheckedChange={onChange}
+          aria-label="Dark mode"
+        />
+        <Switch
+          disabled
+          defaultChecked={false}
+          onCheckedChange={onChange}
+          aria-label="Locked toggle"
+        />
+      </>,
+    );
+
+    const toggle = screen.getByRole("switch", { name: "Dark mode" });
+    expect(toggle.getAttribute("aria-checked")).toBe("false");
+
+    fireEvent.click(toggle);
+    expect(toggle.getAttribute("aria-checked")).toBe("true");
+    expect(onChange).toHaveBeenLastCalledWith(true);
+
+    fireEvent.keyDown(toggle, { key: " " });
+    expect(toggle.getAttribute("aria-checked")).toBe("false");
+    expect(onChange).toHaveBeenLastCalledWith(false);
+
+    const locked = screen.getByRole("switch", { name: "Locked toggle" });
+    fireEvent.click(locked);
+    fireEvent.keyDown(locked, { key: "Enter" });
+    expect(locked.getAttribute("aria-checked")).toBe("false");
+    expect(onChange).toHaveBeenCalledTimes(2);
+  });
+
+  it("toggles Checkbox including indeterminate and keyboard handling", () => {
+    const onChange = vi.fn();
+    const { rerender } = renderWithTheme(
+      <Checkbox
+        indeterminate
+        onCheckedChange={onChange}
+        aria-label="Select all"
+      />,
+    );
+
+    const box = screen.getByRole("checkbox", { name: "Select all" });
+    expect(box.getAttribute("aria-checked")).toBe("mixed");
+
+    fireEvent.click(box);
+    expect(onChange).toHaveBeenLastCalledWith(true);
+
+    rerender(
+      <TamaguiProvider config={tamaguiConfig} defaultTheme="light">
+        <Theme name="light">
+          <Checkbox
+            key="terms"
+            defaultChecked={false}
+            aria-label="Accept terms"
+          />
+        </Theme>
+      </TamaguiProvider>,
+    );
+    const terms = screen.getByRole("checkbox", { name: "Accept terms" });
+    expect(terms.getAttribute("aria-checked")).toBe("false");
+    fireEvent.keyDown(terms, { key: "Enter" });
+    expect(terms.getAttribute("aria-checked")).toBe("true");
+  });
+
+  it("switches Tabs panels in segmented and underline variants", () => {
+    renderWithTheme(
+      <>
+        <Tabs defaultValue="first" variant="segmented">
+          <Tabs.List>
+            <Tabs.Tab value="first">First</Tabs.Tab>
+            <Tabs.Tab value="second">Second</Tabs.Tab>
+          </Tabs.List>
+          <Tabs.Content value="first">Panel One</Tabs.Content>
+          <Tabs.Content value="second">Panel Two</Tabs.Content>
+        </Tabs>
+        <Tabs defaultValue="overview" variant="underline">
+          <Tabs.List>
+            <Tabs.Tab value="overview">Overview</Tabs.Tab>
+            <Tabs.Tab value="billing">Billing</Tabs.Tab>
+          </Tabs.List>
+          <Tabs.Content value="overview">Overview Panel</Tabs.Content>
+          <Tabs.Content value="billing">Billing Panel</Tabs.Content>
+        </Tabs>
+      </>,
+    );
+
+    expect(screen.getByText("Panel One")).toBeTruthy();
+    expect(screen.queryByText("Panel Two")).toBeNull();
+
+    fireEvent.click(screen.getByRole("tab", { name: "Second" }));
+    expect(screen.queryByText("Panel One")).toBeNull();
+    expect(screen.getByText("Panel Two")).toBeTruthy();
+    expect(
+      screen.getByRole("tab", { name: "Second" }).getAttribute("aria-selected"),
+    ).toBe("true");
+
+    fireEvent.keyDown(screen.getByRole("tab", { name: "Billing" }), {
+      key: "Enter",
+    });
+    expect(screen.getByText("Billing Panel")).toBeTruthy();
+  });
+
+  it("opens and dismisses Dialog via Escape key and backdrop click", () => {
+    const onOpenChange = vi.fn();
+    renderWithTheme(
+      <Dialog
+        open
+        onOpenChange={onOpenChange}
+        title="Confirm action"
+        description="This cannot be undone."
+      />,
+    );
+
+    const dialog = screen.getByRole("dialog");
+    expect(dialog).toBeTruthy();
+    expect(screen.getByText("Confirm action")).toBeTruthy();
+
+    fireEvent.click(dialog);
+    expect(onOpenChange).not.toHaveBeenCalled();
+
+    fireEvent.click(dialog.parentElement!);
+    expect(onOpenChange).toHaveBeenCalledWith(false);
+
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(onOpenChange).toHaveBeenCalledTimes(2);
+  });
+
+  it("opens and dismisses Sheet via Escape key", () => {
+    const onOpenChange = vi.fn();
+    renderWithTheme(
+      <Sheet open onOpenChange={onOpenChange} title="Quick actions">
+        <Text>Sheet content</Text>
+      </Sheet>,
+    );
+
+    expect(screen.getByRole("dialog")).toBeTruthy();
+    expect(screen.getByText("Sheet content")).toBeTruthy();
+
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(onOpenChange).toHaveBeenCalledWith(false);
+  });
+
+  it("hides Dialog and Sheet when open is false", () => {
+    renderWithTheme(
+      <>
+        <Dialog open={false} title="Hidden dialog" />
+        <Sheet open={false} title="Hidden sheet" />
+      </>,
+    );
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+});
