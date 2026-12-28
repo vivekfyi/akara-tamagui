@@ -3,6 +3,21 @@
   "version": "0.1.0",
   "description": "Open-source Tamagui UI foundations for Expo apps targeting iOS, Android, and web.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vivekfyi/tamagui-starter-ui.git"
+  },
+  "homepage": "https://github.com/vivekfyi/tamagui-starter-ui#readme",
+  "bugs": {
+    "url": "https://github.com/vivekfyi/tamagui-starter-ui/issues"
+  },
+  "keywords": [
+    "tamagui",
+    "expo",
+    "react-native",
+    "react-native-web",
+    "design-system"
+  ],
   "sideEffects": false,
   "main": "src/index.tsx",
   "types": "src/index.tsx",
