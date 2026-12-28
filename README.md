@@ -4,7 +4,7 @@ An open-source, themeable UI foundation built with Tamagui for Expo apps targeti
 
 ## Status
 
-This project is an early foundation, not a complete design system. It provides light/dark tokens, typography/media/shorthand config, and a small set of styled components. APIs and supported versions may change before a stable release.
+This project is an early foundation, not a complete design system. It provides light/dark tokens, typography/media/shorthand config, and a small set of zero-extra-dependency Tamagui components. APIs and supported versions may change before a stable release.
 
 Explore the [project website](https://vivekfyi.github.io/tamagui-starter-ui/) and the
 [interactive theme board](docs/theme-board.html).
@@ -17,9 +17,16 @@ GitHub Pages publishes the `docs/` directory from the `main` branch.
 - `Badge` — status pill (`neutral`, `accent`, `success`, `warning`, `danger`, `info`; `sm`, `md`) with automatic text wrapping for React Native
 - `Button` — `primary`, `secondary`, `outline`, `ghost`, and `destructive` tones; `sm`, `md`, and `lg` scales; `fullWidth`; hover/press/focus-visible/disabled states (on native, add `hitSlop` on `sm` buttons to keep a 44pt+ touch target)
 - `CardSurface` — styled `View` surface container with `default`, `muted`, and `elevated` variants, `inset` scales (`none`, `sm`, `md`, `lg`), and `interactive` states
-- `Field` & `Label` — form field wrapper pairing labels, required indicators, hints, and error alerts with any control
+- `Checkbox` — accessible checkbox (`sm`, `md`) with pure-`View` checkmark, `indeterminate`, `invalid`, `disabled`, keyboard toggling on web, and optional inline `label`
+- `Dialog` — lightweight modal overlay with backdrop dismiss and web `Escape` handling (wrap in React Native `<Modal>` or use `@tamagui/dialog` if you need OS-level portals / hardware back handling)
+- `EmptyState` — centered icon, title, description, and action layout
+- `Field` & `Label` — form field wrapper pairing labels (`render: "label"` on web), required indicators, hints, and error alerts with any control
 - `Input` — themed text input with non-shifting focus ring, `placeholderTextColor`, `invalid` and `disabled` states, and `sm`, `md`, and `lg` scales
 - `ListItem` — mobile row primitive with `leading`, `title`, `subtitle`, and `trailing` slots plus interactive/disabled states
+- `Sheet` — lightweight bottom-sheet overlay with drag handle, backdrop dismiss, and web `Escape` handling (use `@tamagui/sheet` or `@gorhom/bottom-sheet` for gesture-driven native snap points)
+- `Skeleton` — loading placeholder block (`rect`, `text`, `circle`) hidden from screen readers
+- `Switch` — accessible toggle (`sm`, `md`) supporting controlled/uncontrolled state, keyboard toggling on web, and optional inline `label`
+- `Tabs` — compound tabs (`Tabs`, `Tabs.List`, `Tabs.Tab`, `Tabs.Content`) with `underline` and `segmented` variants
 - `Text` — `title`, `heading`, `body`, `label`, `caption`, `muted`, and `code` variants using `heading`, `body`, and `mono` font scales, plus semantic `tone` variants
 - `TextArea` — multiline themed input built on `@tamagui/input` with `sm`, `md`, and `lg` scales and `invalid`/`disabled` states
 - `XStack`, `YStack`, & `Separator` — row/column layout primitives and horizontal/vertical dividers
@@ -31,6 +38,19 @@ npm install github:vivekfyi/tamagui-starter-ui
 ```
 
 Tamagui (`@tamagui/core`, `@tamagui/button`, `@tamagui/input` `>=2.7.7 <3`) is declared as a peer dependency so consuming apps share a single Tamagui runtime and context. It targets React 19+ and Expo / React Native 0.81+ (with `react-native`, `react-dom`, and `react-native-web` `0.21+` marked as optional peers).
+
+### Share tokens & config only
+
+To import only tokens, themes, fonts, media breakpoints, shorthands, and `tamaguiConfig` (for example in a separate Next.js app) without pulling component packages:
+
+```ts
+import {
+  tamaguiConfig,
+  tokens,
+  themes,
+  fonts,
+} from "@vivekfyi/tamagui-starter-ui/config";
+```
 
 ## Configure
 
@@ -57,6 +77,14 @@ export function AppProviders({
 
 Drive `colorScheme` from the app's theme preference so the Tamagui theme follows light/dark changes.
 
+### Expo mobile chrome tips
+
+This library intentionally avoids importing native-only Expo packages so web and Next.js consumers stay clean. In your Expo app:
+
+- Wrap screens with `SafeAreaView` from `react-native-safe-area-context` using `backgroundColor={theme.background.val}`.
+- Pair forms with `KeyboardAvoidingView` (`behavior="padding"` on iOS).
+- Keep the native `StatusBar` (`expo-status-bar`) and root window background (`expo-system-ui` `setBackgroundColorAsync(theme.background.val)`) aligned when switching themes.
+
 ### TypeScript Token Augmentation
 
 To enable autocomplete and strict typing for custom tokens (`$primary`, `$surface`, `$danger`, `$focusRing`, etc.) in your consuming app without restricting apps that extend `tamaguiConfig`, add a `tamagui.d.ts` file to your app:
@@ -73,6 +101,7 @@ declare module "@tamagui/web" {
 
 - `npm run typecheck` — check TypeScript types across `src/`
 - `npm run build` — emit ESM JavaScript and `.d.ts` declarations to `dist/` (also runs on `prepare`)
+- `npm run check:contrast` — verify all 32 light/dark token pairs meet WCAG AA (`>= 4.5:1`) against `dist/config.js`
 
 The starter app is the integration fixture for native and web platform validation.
 
