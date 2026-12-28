@@ -12,10 +12,17 @@ GitHub Pages publishes the `docs/` directory from the `main` branch.
 
 ## Components
 
+- `Alert` — inline feedback banner (`info`, `success`, `warning`, `danger`, `neutral`) with accessible `status`/`alert` roles and optional `title`, `description`, `icon`, and `action` slots
+- `Avatar` — circular initials/media container (`sm`, `md`, `lg`, `xl`; `accent`, `neutral`, `primary`) with an optional `media` slot for `expo-image`, `Image`, or `<img>`
+- `Badge` — status pill (`neutral`, `accent`, `success`, `warning`, `danger`, `info`; `sm`, `md`) with automatic text wrapping for React Native
 - `Button` — `primary`, `secondary`, `outline`, `ghost`, and `destructive` tones; `sm`, `md`, and `lg` scales; `fullWidth`; hover/press/focus-visible/disabled states (on native, add `hitSlop` on `sm` buttons to keep a 44pt+ touch target)
 - `CardSurface` — styled `View` surface container with `default`, `muted`, and `elevated` variants, `inset` scales (`none`, `sm`, `md`, `lg`), and `interactive` states
+- `Field` & `Label` — form field wrapper pairing labels, required indicators, hints, and error alerts with any control
 - `Input` — themed text input with non-shifting focus ring, `placeholderTextColor`, `invalid` and `disabled` states, and `sm`, `md`, and `lg` scales
+- `ListItem` — mobile row primitive with `leading`, `title`, `subtitle`, and `trailing` slots plus interactive/disabled states
 - `Text` — `title`, `heading`, `body`, `label`, `caption`, `muted`, and `code` variants using `heading`, `body`, and `mono` font scales, plus semantic `tone` variants
+- `TextArea` — multiline themed input built on `@tamagui/input` with `sm`, `md`, and `lg` scales and `invalid`/`disabled` states
+- `XStack`, `YStack`, & `Separator` — row/column layout primitives and horizontal/vertical dividers
 
 ## Install
 
