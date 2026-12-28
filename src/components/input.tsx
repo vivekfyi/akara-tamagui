@@ -4,7 +4,7 @@ export const Input = styled(TamaguiInput, {
   name: "StarterInput",
   backgroundColor: "$surface",
   borderColor: "$borderColor",
-  borderRadius: "$4",
+  borderRadius: "$3",
   color: "$color",
   height: 48,
   paddingHorizontal: "$4",

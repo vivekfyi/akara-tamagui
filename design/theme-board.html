@@ -1,0 +1,934 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Tamagui Starter UI — Theme Board</title>
+    <style>
+      :root {
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+        color-scheme: light;
+        --canvas: #f7f8fc;
+        --surface: #ffffff;
+        --surface-subtle: #f0f1f8;
+        --ink: #171b2c;
+        --ink-secondary: #667085;
+        --line: #e2e5ef;
+        --accent: #5b5ce2;
+        --accent-hover: #4849c7;
+        --accent-soft: #eeefff;
+        --accent-ink: #4546bd;
+        --success: #13724f;
+        --success-soft: #e8f7ef;
+        --warning: #8a4d00;
+        --warning-soft: #fff4df;
+        --shadow: 0 16px 40px rgb(23 27 44 / 7%);
+        --focus: 0 0 0 3px rgb(91 92 226 / 28%);
+        --radius-sm: 10px;
+        --radius-md: 16px;
+        --radius-lg: 22px;
+      }
+
+      html[data-theme="dark"] {
+        color-scheme: dark;
+        --canvas: #10121a;
+        --surface: #191c27;
+        --surface-subtle: #252938;
+        --ink: #f5f6fb;
+        --ink-secondary: #a5acc0;
+        --line: #303444;
+        --accent: #9192ff;
+        --accent-hover: #a9aaff;
+        --accent-soft: #292a50;
+        --accent-ink: #c4c5ff;
+        --success: #75e2b0;
+        --success-soft: #173a30;
+        --warning: #f2bf6a;
+        --warning-soft: #44351f;
+        --shadow: 0 16px 42px rgb(0 0 0 / 24%);
+        --focus: 0 0 0 3px rgb(145 146 255 / 32%);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-width: 320px;
+        background:
+          radial-gradient(ellipse at 68% -12%, rgb(91 92 226 / 11%), transparent 34rem),
+          var(--canvas);
+        color: var(--ink);
+        transition:
+          background-color 180ms ease,
+          color 180ms ease;
+      }
+
+      button,
+      input {
+        font: inherit;
+      }
+
+      button:focus-visible,
+      input:focus-visible {
+        outline: none;
+        box-shadow: var(--focus);
+      }
+
+      .shell {
+        display: grid;
+        grid-template-columns: 228px minmax(0, 1fr);
+        min-height: 100vh;
+        max-width: 1600px;
+        margin: 0 auto;
+      }
+
+      .sidebar {
+        display: flex;
+        flex-direction: column;
+        gap: 34px;
+        padding: 28px 18px;
+        border-right: 1px solid var(--line);
+        background: color-mix(in srgb, var(--surface) 70%, transparent);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 0 8px;
+        font-size: 14px;
+        font-weight: 720;
+        letter-spacing: -0.02em;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 34px;
+        height: 34px;
+        place-items: center;
+        border-radius: 12px;
+        background: linear-gradient(145deg, #7778f2, #4a4bca);
+        color: white;
+        box-shadow: 0 5px 12px rgb(75 76 202 / 25%);
+        font-size: 17px;
+        font-weight: 800;
+      }
+
+      .brand small {
+        display: block;
+        margin-top: 2px;
+        color: var(--ink-secondary);
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.02em;
+      }
+
+      .nav-label,
+      .eyebrow {
+        color: var(--ink-secondary);
+        font-size: 10px;
+        font-weight: 750;
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+      }
+
+      .nav-label {
+        padding: 0 10px 8px;
+      }
+
+      .nav {
+        display: grid;
+        gap: 5px;
+      }
+
+      .nav a {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        min-height: 40px;
+        padding: 0 11px;
+        border-radius: 11px;
+        color: var(--ink-secondary);
+        font-size: 13px;
+        font-weight: 550;
+        text-decoration: none;
+      }
+
+      .nav a.active {
+        background: var(--accent-soft);
+        color: var(--accent-ink);
+        font-weight: 680;
+      }
+
+      .nav-icon {
+        width: 17px;
+        text-align: center;
+        font-size: 15px;
+      }
+
+      .sidebar-note {
+        margin-top: auto;
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--surface);
+        color: var(--ink-secondary);
+        font-size: 11px;
+        line-height: 1.55;
+      }
+
+      .sidebar-note strong {
+        display: block;
+        margin-bottom: 4px;
+        color: var(--ink);
+        font-size: 12px;
+      }
+
+      main {
+        min-width: 0;
+        padding: 30px clamp(22px, 4vw, 58px) 48px;
+      }
+
+      .topbar,
+      .page-heading,
+      .section-heading,
+      .row,
+      .profile,
+      .card-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .topbar {
+        margin-bottom: 43px;
+      }
+
+      .crumb {
+        color: var(--ink-secondary);
+        font-size: 12px;
+      }
+
+      .top-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .icon-button,
+      .theme-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 38px;
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        background: var(--surface);
+        color: var(--ink);
+        cursor: pointer;
+      }
+
+      .icon-button {
+        width: 38px;
+        font-size: 15px;
+      }
+
+      .theme-toggle {
+        gap: 8px;
+        padding: 0 12px;
+        font-size: 12px;
+        font-weight: 650;
+      }
+
+      .avatar {
+        display: grid;
+        width: 34px;
+        height: 34px;
+        place-items: center;
+        border: 2px solid var(--surface);
+        border-radius: 50%;
+        background: #e7d8ca;
+        color: #594133;
+        font-size: 11px;
+        font-weight: 750;
+      }
+
+      .page-heading {
+        align-items: flex-end;
+        margin-bottom: 27px;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+
+      h1 {
+        margin-top: 7px;
+        font-size: clamp(26px, 3vw, 34px);
+        font-weight: 720;
+        letter-spacing: -0.045em;
+      }
+
+      .subtitle {
+        margin-top: 7px;
+        color: var(--ink-secondary);
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 42px;
+        padding: 0 16px;
+        border: 1px solid transparent;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 680;
+        cursor: pointer;
+        transition:
+          transform 150ms ease,
+          background-color 150ms ease,
+          border-color 150ms ease;
+      }
+
+      .button:hover {
+        transform: translateY(-1px);
+      }
+
+      .button-primary {
+        background: var(--accent);
+        color: white;
+        box-shadow: 0 6px 15px rgb(91 92 226 / 20%);
+      }
+
+      html[data-theme="dark"] .button-primary {
+        color: #151629;
+      }
+
+      .button-primary:hover {
+        background: var(--accent-hover);
+      }
+
+      .button-secondary {
+        border-color: var(--line);
+        background: var(--surface);
+        color: var(--ink);
+      }
+
+      .button-quiet {
+        background: transparent;
+        color: var(--accent-ink);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.5fr) minmax(270px, 0.86fr);
+        gap: 18px;
+      }
+
+      .stack {
+        display: grid;
+        align-content: start;
+        gap: 18px;
+      }
+
+      .card {
+        min-width: 0;
+        padding: 20px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        background: var(--surface);
+        box-shadow: var(--shadow);
+      }
+
+      .card h2 {
+        font-size: 14px;
+        font-weight: 680;
+        letter-spacing: -0.015em;
+      }
+
+      .card .hint {
+        margin-top: 5px;
+        color: var(--ink-secondary);
+        font-size: 11px;
+      }
+
+      .eyebrow {
+        color: var(--accent-ink);
+      }
+
+      .palette {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 18px;
+      }
+
+      .swatch {
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--surface);
+      }
+
+      .swatch-color {
+        height: 52px;
+      }
+
+      .swatch-meta {
+        padding: 8px;
+      }
+
+      .swatch-meta strong,
+      .swatch-meta span {
+        display: block;
+        font-size: 10px;
+      }
+
+      .swatch-meta span {
+        margin-top: 3px;
+        color: var(--ink-secondary);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 9px;
+      }
+
+      .component-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 9px;
+        margin-top: 16px;
+      }
+
+      .button.small {
+        min-height: 34px;
+        padding: 0 12px;
+        border-radius: 10px;
+        font-size: 11px;
+      }
+
+      .field {
+        display: grid;
+        gap: 7px;
+        margin-top: 16px;
+      }
+
+      .field label {
+        color: var(--ink);
+        font-size: 11px;
+        font-weight: 650;
+      }
+
+      .input-wrap {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        min-height: 43px;
+        padding: 0 12px;
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        background: var(--surface);
+        color: var(--ink-secondary);
+      }
+
+      .input-wrap input {
+        width: 100%;
+        border: 0;
+        outline: 0;
+        background: transparent;
+        color: var(--ink);
+        font-size: 12px;
+      }
+
+      .input-wrap:focus-within {
+        border-color: var(--accent);
+        box-shadow: var(--focus);
+      }
+
+      .status {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 25px;
+        padding: 0 9px;
+        border-radius: 99px;
+        font-size: 10px;
+        font-weight: 650;
+      }
+
+      .status-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: currentColor;
+      }
+
+      .status-success {
+        background: var(--success-soft);
+        color: var(--success);
+      }
+
+      .status-warning {
+        background: var(--warning-soft);
+        color: var(--warning);
+      }
+
+      .metric {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        margin-top: 19px;
+      }
+
+      .metric-icon {
+        display: grid;
+        width: 42px;
+        height: 42px;
+        place-items: center;
+        border-radius: 13px;
+        background: var(--accent-soft);
+        color: var(--accent-ink);
+        font-size: 18px;
+      }
+
+      .metric strong {
+        display: block;
+        font-size: 23px;
+        letter-spacing: -0.04em;
+      }
+
+      .metric span {
+        display: block;
+        margin-top: 3px;
+        color: var(--ink-secondary);
+        font-size: 10px;
+      }
+
+      .bar-track {
+        height: 7px;
+        margin-top: 17px;
+        overflow: hidden;
+        border-radius: 9px;
+        background: var(--surface-subtle);
+      }
+
+      .bar-fill {
+        width: 68%;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #7d7ef1, var(--accent));
+      }
+
+      .section-heading {
+        margin: 28px 0 13px;
+      }
+
+      .section-heading h2 {
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .section-heading a {
+        color: var(--accent-ink);
+        font-size: 11px;
+        font-weight: 650;
+        text-decoration: none;
+      }
+
+      .activity {
+        display: grid;
+        gap: 0;
+      }
+
+      .activity-row {
+        display: grid;
+        grid-template-columns: 34px minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 11px;
+        min-height: 58px;
+        border-top: 1px solid var(--line);
+      }
+
+      .activity-icon {
+        display: grid;
+        width: 32px;
+        height: 32px;
+        place-items: center;
+        border-radius: 10px;
+        background: var(--surface-subtle);
+        color: var(--accent-ink);
+        font-size: 13px;
+      }
+
+      .activity-title {
+        overflow: hidden;
+        color: var(--ink);
+        font-size: 11px;
+        font-weight: 620;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .activity-subtitle,
+      .activity-time {
+        margin-top: 3px;
+        color: var(--ink-secondary);
+        font-size: 10px;
+      }
+
+      .activity-time {
+        white-space: nowrap;
+      }
+
+      .profile {
+        justify-content: flex-start;
+        gap: 11px;
+        margin-top: 18px;
+      }
+
+      .profile .avatar {
+        width: 38px;
+        height: 38px;
+      }
+
+      .profile strong,
+      .profile span {
+        display: block;
+      }
+
+      .profile strong {
+        font-size: 11px;
+      }
+
+      .profile span {
+        margin-top: 3px;
+        color: var(--ink-secondary);
+        font-size: 10px;
+      }
+
+      .divider {
+        height: 1px;
+        margin: 17px 0 0;
+        background: var(--line);
+      }
+
+      @media (max-width: 920px) {
+        .shell {
+          grid-template-columns: 72px minmax(0, 1fr);
+        }
+
+        .sidebar {
+          align-items: center;
+          padding: 22px 10px;
+        }
+
+        .brand {
+          padding: 0;
+        }
+
+        .brand-copy,
+        .nav-label,
+        .nav-copy,
+        .sidebar-note {
+          display: none;
+        }
+
+        .nav a {
+          justify-content: center;
+          width: 44px;
+          padding: 0;
+        }
+      }
+
+      @media (max-width: 680px) {
+        .shell {
+          display: block;
+        }
+
+        .sidebar {
+          display: none;
+        }
+
+        main {
+          padding: 20px 16px 34px;
+        }
+
+        .topbar {
+          margin-bottom: 30px;
+        }
+
+        .grid {
+          grid-template-columns: 1fr;
+        }
+
+        .page-heading {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 0;
+        }
+
+        .page-heading .button {
+          align-self: flex-start;
+          margin-top: 15px;
+          padding: 0 12px;
+          white-space: nowrap;
+        }
+
+        .palette {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar" aria-label="Theme board navigation">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">T</div>
+          <div class="brand-copy">
+            Starter UI
+            <small>Design foundations</small>
+          </div>
+        </div>
+        <div>
+          <div class="nav-label">Foundation</div>
+          <nav class="nav">
+            <a class="active" href="#overview" aria-current="page">
+              <span class="nav-icon" aria-hidden="true">◈</span>
+              <span class="nav-copy">Theme overview</span>
+            </a>
+            <a href="#colors">
+              <span class="nav-icon" aria-hidden="true">◐</span>
+              <span class="nav-copy">Color tokens</span>
+            </a>
+            <a href="#components">
+              <span class="nav-icon" aria-hidden="true">▦</span>
+              <span class="nav-copy">Components</span>
+            </a>
+            <a href="#surface">
+              <span class="nav-icon" aria-hidden="true">▱</span>
+              <span class="nav-copy">Surfaces</span>
+            </a>
+          </nav>
+        </div>
+        <div class="sidebar-note">
+          <strong>Theme direction</strong>
+          Quiet neutrals, expressive indigo, crisp hierarchy. Built for light and
+          dark interfaces across native and web.
+        </div>
+      </aside>
+
+      <main id="overview">
+        <header class="topbar">
+          <div class="crumb">Design system&nbsp; / &nbsp;Foundations</div>
+          <div class="top-actions">
+            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+              <span aria-hidden="true" id="theme-icon">☾</span>
+              <span id="theme-label">Dark preview</span>
+            </button>
+            <button class="icon-button" type="button" aria-label="Notifications">♧</button>
+            <div class="avatar" aria-label="Signed in as Alex Morgan">AM</div>
+          </div>
+        </header>
+
+        <section class="page-heading">
+          <div>
+            <div class="eyebrow">Theme 01 · Indigo / Neutral</div>
+            <h1>A calm canvas for ambitious products.</h1>
+            <p class="subtitle">
+              A flexible, accessible foundation that feels at home in a consumer
+              app or an admin workspace.
+            </p>
+          </div>
+          <button class="button button-primary" type="button">
+            <span aria-hidden="true">＋</span> Primary action
+          </button>
+        </section>
+
+        <div class="grid">
+          <div class="stack">
+            <section class="card" id="colors" aria-labelledby="color-title">
+              <div class="card-heading">
+                <div>
+                  <h2 id="color-title">Color foundation</h2>
+                  <p class="hint">Semantic roles stay consistent as the theme changes.</p>
+                </div>
+                <span class="status status-success"><span class="status-dot"></span>Contrast checked</span>
+              </div>
+              <div class="palette">
+                <div class="swatch">
+                  <div class="swatch-color" style="background: var(--canvas)"></div>
+                  <div class="swatch-meta"><strong>Canvas</strong><span>surface/base</span></div>
+                </div>
+                <div class="swatch">
+                  <div class="swatch-color" style="background: var(--surface); border-bottom: 1px solid var(--line)"></div>
+                  <div class="swatch-meta"><strong>Surface</strong><span>surface/raised</span></div>
+                </div>
+                <div class="swatch">
+                  <div class="swatch-color" style="background: var(--accent)"></div>
+                  <div class="swatch-meta"><strong>Indigo</strong><span>action/primary</span></div>
+                </div>
+                <div class="swatch">
+                  <div class="swatch-color" style="background: var(--surface-subtle)"></div>
+                  <div class="swatch-meta"><strong>Subtle</strong><span>surface/muted</span></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="card" id="components" aria-labelledby="component-title">
+              <div>
+                <h2 id="component-title">Action hierarchy</h2>
+                <p class="hint">Clear primary, secondary, and low-emphasis actions.</p>
+              </div>
+              <div class="component-row">
+                <button class="button button-primary small" type="button">Continue</button>
+                <button class="button button-secondary small" type="button">Save draft</button>
+                <button class="button button-quiet small" type="button">Cancel</button>
+                <button class="button button-secondary small" type="button" disabled style="opacity: .48; cursor: not-allowed">Disabled</button>
+              </div>
+              <div class="field">
+                <label for="email">Email address</label>
+                <div class="input-wrap">
+                  <span aria-hidden="true">✉</span>
+                  <input id="email" type="email" value="alex@example.com" autocomplete="email" />
+                  <span class="status status-success"><span class="status-dot"></span>Verified</span>
+                </div>
+              </div>
+              <div class="component-row">
+                <span class="status status-success"><span class="status-dot"></span>Active</span>
+                <span class="status status-warning"><span class="status-dot"></span>Needs review</span>
+                <span class="status" style="background: var(--accent-soft); color: var(--accent-ink)">New</span>
+              </div>
+            </section>
+
+            <section class="card" id="surface" aria-labelledby="surface-title">
+              <div class="section-heading" style="margin: 0 0 14px">
+                <div>
+                  <h2 id="surface-title">Content surface</h2>
+                  <p class="hint">Soft elevation, thin borders, restrained radius.</p>
+                </div>
+                <a href="#overview">View details&nbsp; →</a>
+              </div>
+              <div class="activity">
+                <div class="activity-row">
+                  <div class="activity-icon" aria-hidden="true">✦</div>
+                  <div>
+                    <div class="activity-title">Your workspace is ready</div>
+                    <div class="activity-subtitle">A clean start for your next project</div>
+                  </div>
+                  <span class="activity-time">Just now</span>
+                </div>
+                <div class="activity-row">
+                  <div class="activity-icon" aria-hidden="true">↗</div>
+                  <div>
+                    <div class="activity-title">Invite your team</div>
+                    <div class="activity-subtitle">Bring collaborators into the loop</div>
+                  </div>
+                  <span class="activity-time">Next step</span>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <div class="stack">
+            <section class="card" aria-labelledby="metric-title">
+              <div class="card-heading">
+                <div>
+                  <h2 id="metric-title">Progress card</h2>
+                  <p class="hint">A compact metric with an intentional accent.</p>
+                </div>
+                <button class="icon-button" type="button" aria-label="More progress options">···</button>
+              </div>
+              <div class="metric">
+                <div class="metric-icon" aria-hidden="true">✧</div>
+                <div>
+                  <strong>68%</strong>
+                  <span>Setup complete</span>
+                </div>
+              </div>
+              <div class="bar-track" role="progressbar" aria-label="Setup progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="68">
+                <div class="bar-fill"></div>
+              </div>
+              <div class="row" style="margin-top: 11px; color: var(--ink-secondary); font-size: 10px">
+                <span>4 of 6 steps</span><span>2 remaining</span>
+              </div>
+            </section>
+
+            <section class="card" aria-labelledby="type-title">
+              <div>
+                <h2 id="type-title">Type scale</h2>
+                <p class="hint">Expressive headings, readable body, quiet metadata.</p>
+              </div>
+              <div style="margin-top: 20px">
+                <div style="font-size: 24px; font-weight: 720; letter-spacing: -.04em">Make room to build.</div>
+                <p style="margin-top: 9px; color: var(--ink-secondary); font-size: 12px; line-height: 1.6">
+                  Keep the interface clear, the content prominent, and every
+                  interaction easy to understand.
+                </p>
+                <div style="margin-top: 13px; color: var(--accent-ink); font-size: 10px; font-weight: 680; letter-spacing: .08em; text-transform: uppercase">
+                  Supporting label
+                </div>
+              </div>
+            </section>
+
+            <section class="card" aria-labelledby="profile-title">
+              <div>
+                <h2 id="profile-title">People & identity</h2>
+                <p class="hint">Friendly without feeling overly playful.</p>
+              </div>
+              <div class="profile">
+                <div class="avatar" aria-hidden="true">AM</div>
+                <div>
+                  <strong>Alex Morgan</strong>
+                  <span>Product designer · Owner</span>
+                </div>
+                <button class="button button-secondary small" style="margin-left: auto" type="button">Manage</button>
+              </div>
+              <div class="divider"></div>
+              <div class="row" style="margin-top: 14px">
+                <span style="color: var(--ink-secondary); font-size: 10px">Status</span>
+                <span class="status status-success"><span class="status-dot"></span>All systems normal</span>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script>
+      const root = document.documentElement;
+      const toggle = document.getElementById("theme-toggle");
+      const label = document.getElementById("theme-label");
+      const icon = document.getElementById("theme-icon");
+
+      toggle.addEventListener("click", () => {
+        const nextTheme = root.dataset.theme === "light" ? "dark" : "light";
+        root.dataset.theme = nextTheme;
+        const isDark = nextTheme === "dark";
+        label.textContent = isDark ? "Light preview" : "Dark preview";
+        icon.textContent = isDark ? "☀" : "☾";
+        toggle.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} theme`);
+      });
+    </script>
+  </body>
+</html>

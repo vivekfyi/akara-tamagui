@@ -6,6 +6,8 @@ An open-source, themeable UI foundation built with Tamagui for Expo apps targeti
 
 This project is an early foundation, not a complete design system. The first release establishes light/dark tokens and a small set of styled components. APIs and supported versions may change before a stable release.
 
+Preview the visual direction in the [theme board](design/theme-board.html).
+
 ## Components
 
 - `Button` — primary, secondary, outline, and ghost tones; small, medium, and large scales
@@ -26,19 +28,25 @@ The package installs Tamagui 2.7.7 and React Native Web for its cross-platform p
 Wrap the Expo application in Tamagui's provider and use the shared config:
 
 ```tsx
-import { TamaguiProvider } from "tamagui";
-import { tamaguiConfig } from "@vivekfyi/tamagui-starter-ui";
+import {
+  TamaguiProvider,
+  Theme,
+  tamaguiConfig,
+} from "@vivekfyi/tamagui-starter-ui";
 
-export function AppProviders({ children }: React.PropsWithChildren) {
+export function AppProviders({
+  children,
+  colorScheme,
+}: React.PropsWithChildren<{ colorScheme: "light" | "dark" }>) {
   return (
     <TamaguiProvider config={tamaguiConfig} defaultTheme="light">
-      {children}
+      <Theme name={colorScheme}>{children}</Theme>
     </TamaguiProvider>
   );
 }
 ```
 
-Set `defaultTheme` from the app's color-scheme preference when integrating dark-mode switching.
+Drive `colorScheme` from the app's theme preference so the Tamagui theme follows light/dark changes.
 
 ## Development
 

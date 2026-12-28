@@ -7,7 +7,7 @@ export function CardSurface(props: CardSurfaceProps) {
     <View
       backgroundColor="$surface"
       borderColor="$borderColor"
-      borderRadius="$5"
+      borderRadius="$4"
       borderWidth={1}
       padding="$4"
       {...props}

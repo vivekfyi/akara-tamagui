@@ -2,7 +2,7 @@ import { Button as TamaguiButton, styled } from "tamagui";
 
 export const Button = styled(TamaguiButton, {
   name: "StarterButton",
-  borderRadius: "$4",
+  borderRadius: "$3",
   fontWeight: "600",
   height: 48,
   variants: {
