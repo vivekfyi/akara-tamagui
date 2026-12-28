@@ -1,0 +1,91 @@
+import { createTamagui, createTokens } from "tamagui";
+
+const tokens = createTokens({
+  size: {
+    true: 16,
+    1: 4,
+    2: 8,
+    3: 12,
+    4: 16,
+    5: 20,
+    6: 24,
+    7: 32,
+    8: 40,
+    9: 48,
+    10: 56,
+  },
+  space: {
+    true: 16,
+    1: 4,
+    2: 8,
+    3: 12,
+    4: 16,
+    5: 20,
+    6: 24,
+    7: 32,
+    8: 40,
+    9: 48,
+    10: 56,
+  },
+  radius: {
+    true: 12,
+    1: 4,
+    2: 8,
+    3: 12,
+    4: 16,
+    5: 20,
+    6: 24,
+    full: 9999,
+  },
+  zIndex: {
+    0: 0,
+    1: 1,
+    10: 10,
+    100: 100,
+    1000: 1000,
+  },
+  color: {
+    backgroundLight: "#f7f8fc",
+    foregroundLight: "#171b2c",
+    surfaceLight: "#ffffff",
+    borderLight: "#e2e5ef",
+    mutedLight: "#eef0f7",
+    mutedForegroundLight: "#667085",
+    backgroundDark: "#10121a",
+    foregroundDark: "#f5f6fb",
+    surfaceDark: "#191c27",
+    borderDark: "#303444",
+    mutedDark: "#252938",
+    mutedForegroundDark: "#a5acc0",
+    primary: "#5b5ce2",
+    primaryForeground: "#ffffff",
+  },
+});
+
+export const tamaguiConfig = createTamagui({
+  tokens,
+  themes: {
+    light: {
+      background: "$backgroundLight",
+      color: "$foregroundLight",
+      surface: "$surfaceLight",
+      borderColor: "$borderLight",
+      muted: "$mutedLight",
+      mutedForeground: "$mutedForegroundLight",
+      primary: "$primary",
+      primaryForeground: "$primaryForeground",
+    },
+    dark: {
+      background: "$backgroundDark",
+      color: "$foregroundDark",
+      surface: "$surfaceDark",
+      borderColor: "$borderDark",
+      muted: "$mutedDark",
+      mutedForeground: "$mutedForegroundDark",
+      primary: "$primary",
+      primaryForeground: "$primaryForeground",
+    },
+  },
+});
+
+export type StarterTamaguiConfig = typeof tamaguiConfig;

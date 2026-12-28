@@ -1,0 +1,39 @@
+{
+  "name": "@vivekfyi/tamagui-starter-ui",
+  "version": "0.1.0",
+  "description": "Open-source Tamagui UI foundations for Expo apps targeting iOS, Android, and web.",
+  "license": "MIT",
+  "sideEffects": false,
+  "main": "src/index.tsx",
+  "types": "src/index.tsx",
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "react-native-web": "0.21.0",
+    "tamagui": "2.7.7"
+  },
+  "peerDependencies": {
+    "react": ">=19",
+    "react-dom": ">=19",
+    "react-native": ">=0.81 <0.82"
+  },
+  "peerDependenciesMeta": {
+    "react-dom": {
+      "optional": true
+    },
+    "react-native": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "react-native": "0.81.5",
+    "typescript": "~5.9.2"
+  }
+}
