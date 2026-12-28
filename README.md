@@ -100,11 +100,12 @@ declare module "@tamagui/web" {
 ## Development
 
 - `npm run typecheck` — check TypeScript types across `src/`
+- `npm run check:types-aug` — verify strict `TamaguiCustomConfig` module augmentation across all exports
 - `npm run build` — emit ESM JavaScript and `.d.ts` declarations to `dist/` (also runs on `prepare`)
 - `npm test` — run Vitest + React Testing Library smoke and behavior tests
 - `npm run check:contrast` — verify all 32 light/dark token pairs meet WCAG AA (`>= 4.5:1`) against `dist/config.js`
 
-See [`example/`](example/README.md) for a minimal Expo (iOS, Android, and web) fixture showcasing all components in light and dark themes.
+See [`example/`](example/README.md) for a minimal Expo (iOS, Android, and web) fixture showcasing all components in light and dark themes, and [`CHANGELOG.md`](CHANGELOG.md) for release notes.
 
 ## License
 
