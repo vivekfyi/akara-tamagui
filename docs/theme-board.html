@@ -27,6 +27,7 @@
         --warning: #8a4d00;
         --warning-soft: #fff4df;
         --danger: #b42318;
+        --danger-ink: #ffffff;
         --danger-soft: #fef3f2;
         --info: #1d4ed8;
         --info-soft: #eff6ff;
@@ -54,6 +55,7 @@
         --warning: #f2bf6a;
         --warning-soft: #44351f;
         --danger: #ff8a80;
+        --danger-ink: #2a0e10;
         --danger-soft: #3d1e22;
         --info: #93c5fd;
         --info-soft: #172b4d;
@@ -813,6 +815,7 @@
                 <button class="button button-primary small" type="button">Continue</button>
                 <button class="button button-secondary small" type="button">Save draft</button>
                 <button class="button button-quiet small" type="button">Cancel</button>
+                <button class="button small" type="button" style="background: var(--danger); border-color: var(--danger); color: var(--danger-ink)">Delete</button>
                 <button class="button button-secondary small" type="button" disabled style="opacity: .48; cursor: not-allowed">Disabled</button>
               </div>
               <div class="field">
@@ -823,9 +826,18 @@
                   <span class="status status-success"><span class="status-dot"></span>Verified</span>
                 </div>
               </div>
+              <div class="field">
+                <label for="workspace-slug" style="color: var(--danger)">Workspace URL</label>
+                <div class="input-wrap" style="border-color: var(--danger)">
+                  <input id="workspace-slug" type="text" value="already-taken" aria-invalid="true" />
+                </div>
+                <div style="margin-top: 6px; font-size: 11px; color: var(--danger)">This slug is already in use.</div>
+              </div>
               <div class="component-row">
                 <span class="status status-success"><span class="status-dot"></span>Active</span>
                 <span class="status status-warning"><span class="status-dot"></span>Needs review</span>
+                <span class="status" style="background: var(--danger-soft); color: var(--danger)">Error</span>
+                <span class="status" style="background: var(--info-soft); color: var(--info)">Info</span>
                 <span class="status" style="background: var(--accent-soft); color: var(--accent-ink)">New</span>
               </div>
             </section>
@@ -883,6 +895,37 @@
               </div>
             </section>
 
+            <section class="card" aria-labelledby="controls-title">
+              <div>
+                <h2 id="controls-title">Interactive &amp; feedback</h2>
+                <p class="hint">Tabs, switch, checkbox, and inline alert states.</p>
+              </div>
+              <div role="tablist" aria-label="Preview tabs" style="display: flex; gap: 4px; background: var(--surface-subtle); padding: 4px; border-radius: 10px; margin-top: 14px">
+                <button type="button" role="tab" data-tab="alerts" aria-selected="true" style="flex: 1; border: 0; border-radius: 7px; padding: 7px 10px; font-size: 11px; font-weight: 650; background: var(--surface); color: var(--ink); cursor: pointer">Alerts</button>
+                <button type="button" role="tab" data-tab="inputs" aria-selected="false" style="flex: 1; border: 0; border-radius: 7px; padding: 7px 10px; font-size: 11px; font-weight: 650; background: transparent; color: var(--ink-secondary); cursor: pointer">Controls</button>
+              </div>
+              <div id="tab-alerts" role="tabpanel" style="display: grid; gap: 8px; margin-top: 12px">
+                <div role="status" style="background: var(--info-soft); color: var(--info); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 11px">
+                  <strong>Heads up</strong> — Shared tokens are also available via <code>/config</code>.
+                </div>
+                <div role="alert" style="background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger); border-radius: 10px; padding: 10px 12px; font-size: 11px">
+                  <strong>Action required</strong> — Verify your signing credentials before release.
+                </div>
+              </div>
+              <div id="tab-inputs" role="tabpanel" style="display: none; gap: 12px; margin-top: 14px">
+                <label style="display: flex; align-items: center; justify-content: space-between; font-size: 12px; cursor: pointer">
+                  <span>Push notifications</span>
+                  <button type="button" id="preview-switch" role="switch" aria-checked="true" style="width: 42px; height: 22px; border-radius: 999px; border: 1px solid var(--accent); background: var(--accent); padding: 2px; display: flex; align-items: center; justify-content: flex-end; cursor: pointer">
+                    <span style="width: 16px; height: 16px; border-radius: 999px; background: var(--surface)"></span>
+                  </button>
+                </label>
+                <label style="display: flex; align-items: center; gap: 8px; font-size: 12px; cursor: pointer">
+                  <input type="checkbox" checked style="accent-color: var(--accent); width: 16px; height: 16px" />
+                  <span>Sync theme with system appearance</span>
+                </label>
+              </div>
+            </section>
+
             <section class="card" aria-labelledby="type-title">
               <div>
                 <h2 id="type-title">Type scale</h2>
@@ -936,6 +979,34 @@
         label.textContent = isDark ? "Light preview" : "Dark preview";
         icon.textContent = isDark ? "☀" : "☾";
         toggle.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} theme`);
+      });
+
+      const tabButtons = document.querySelectorAll("[data-tab]");
+      const tabPanels = {
+        alerts: document.getElementById("tab-alerts"),
+        inputs: document.getElementById("tab-inputs"),
+      };
+      tabButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const target = button.dataset.tab;
+          tabButtons.forEach((b) => {
+            const active = b.dataset.tab === target;
+            b.setAttribute("aria-selected", String(active));
+            b.style.background = active ? "var(--surface)" : "transparent";
+            b.style.color = active ? "var(--ink)" : "var(--ink-secondary)";
+          });
+          tabPanels.alerts.style.display = target === "alerts" ? "grid" : "none";
+          tabPanels.inputs.style.display = target === "inputs" ? "grid" : "none";
+        });
+      });
+
+      const previewSwitch = document.getElementById("preview-switch");
+      previewSwitch.addEventListener("click", () => {
+        const next = previewSwitch.getAttribute("aria-checked") !== "true";
+        previewSwitch.setAttribute("aria-checked", String(next));
+        previewSwitch.style.background = next ? "var(--accent)" : "var(--surface-subtle)";
+        previewSwitch.style.borderColor = next ? "var(--accent)" : "var(--line)";
+        previewSwitch.style.justifyContent = next ? "flex-end" : "flex-start";
       });
     </script>
   </body>
