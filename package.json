@@ -19,24 +19,34 @@
     "design-system"
   ],
   "sideEffects": false,
-  "main": "src/index.tsx",
-  "types": "src/index.tsx",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "react-native": "./src/index.tsx",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
   "files": [
+    "dist",
     "src"
   ],
   "scripts": {
-    "typecheck": "tsc --noEmit"
-  },
-  "dependencies": {
-    "@tamagui/button": "2.7.7",
-    "@tamagui/core": "2.7.7",
-    "@tamagui/input": "2.7.7"
+    "typecheck": "tsc --noEmit",
+    "build": "node scripts/build.mjs",
+    "prepare": "npm run build"
   },
   "peerDependencies": {
+    "@tamagui/button": ">=2.7.7 <3",
+    "@tamagui/core": ">=2.7.7 <3",
+    "@tamagui/input": ">=2.7.7 <3",
     "react": ">=19",
     "react-dom": ">=19",
-    "react-native": ">=0.81 <0.82",
-    "react-native-web": ">=0.21 <0.22"
+    "react-native": ">=0.81",
+    "react-native-web": ">=0.21"
   },
   "peerDependenciesMeta": {
     "react-dom": {
@@ -44,9 +54,15 @@
     },
     "react-native": {
       "optional": true
+    },
+    "react-native-web": {
+      "optional": true
     }
   },
   "devDependencies": {
+    "@tamagui/button": "2.7.7",
+    "@tamagui/core": "2.7.7",
+    "@tamagui/input": "2.7.7",
     "@types/react": "^19.0.0",
     "react": "19.1.0",
     "react-dom": "19.1.0",

@@ -4,7 +4,7 @@ An open-source, themeable UI foundation built with Tamagui for Expo apps targeti
 
 ## Status
 
-This project is an early foundation, not a complete design system. The first release establishes light/dark tokens and a small set of styled components. APIs and supported versions may change before a stable release.
+This project is an early foundation, not a complete design system. It provides light/dark tokens, typography/media/shorthand config, and a small set of styled components. APIs and supported versions may change before a stable release.
 
 Explore the [project website](https://vivekfyi.github.io/tamagui-starter-ui/) and the
 [interactive theme board](docs/theme-board.html).
@@ -12,10 +12,10 @@ GitHub Pages publishes the `docs/` directory from the `main` branch.
 
 ## Components
 
-- `Button` — primary, secondary, outline, and ghost tones; small, medium, and large scales
-- `CardSurface` — themed surface container
-- `Input` — themed text input with a visible focus treatment
-- `Text` — title, heading, body, and muted styles
+- `Button` — `primary`, `secondary`, `outline`, `ghost`, and `destructive` tones; `sm`, `md`, and `lg` scales; `fullWidth`; hover/press/focus-visible/disabled states (on native, add `hitSlop` on `sm` buttons to keep a 44pt+ touch target)
+- `CardSurface` — styled `View` surface container with `default`, `muted`, and `elevated` variants, `inset` scales (`none`, `sm`, `md`, `lg`), and `interactive` states
+- `Input` — themed text input with non-shifting focus ring, `placeholderTextColor`, `invalid` and `disabled` states, and `sm`, `md`, and `lg` scales
+- `Text` — `title`, `heading`, `body`, `label`, `caption`, `muted`, and `code` variants using `heading`, `body`, and `mono` font scales, plus semantic `tone` variants
 
 ## Install
 
@@ -23,7 +23,7 @@ GitHub Pages publishes the `docs/` directory from the `main` branch.
 npm install github:vivekfyi/tamagui-starter-ui
 ```
 
-The package installs Tamagui 2.7.7 and expects the consuming app to provide React Native Web 0.21.x (included in Expo projects with web enabled). It currently targets React 19+ and Expo / React Native 0.81+. Check the peer dependencies before upgrading the platform stack.
+Tamagui (`@tamagui/core`, `@tamagui/button`, `@tamagui/input` `>=2.7.7 <3`) is declared as a peer dependency so consuming apps share a single Tamagui runtime and context. It targets React 19+ and Expo / React Native 0.81+ (with `react-native`, `react-dom`, and `react-native-web` `0.21+` marked as optional peers).
 
 ## Configure
 
@@ -50,9 +50,24 @@ export function AppProviders({
 
 Drive `colorScheme` from the app's theme preference so the Tamagui theme follows light/dark changes.
 
+### TypeScript Token Augmentation
+
+To enable autocomplete and strict typing for custom tokens (`$primary`, `$surface`, `$danger`, `$focusRing`, etc.) in your consuming app without restricting apps that extend `tamaguiConfig`, add a `tamagui.d.ts` file to your app:
+
+```ts
+import type { StarterTamaguiConfig } from "@vivekfyi/tamagui-starter-ui";
+
+declare module "@tamagui/web" {
+  interface TamaguiCustomConfig extends StarterTamaguiConfig {}
+}
+```
+
 ## Development
 
-Run `npm run typecheck` to check the library source. The starter app is the integration fixture for native and web platform validation.
+- `npm run typecheck` — check TypeScript types across `src/`
+- `npm run build` — emit ESM JavaScript and `.d.ts` declarations to `dist/` (also runs on `prepare`)
+
+The starter app is the integration fixture for native and web platform validation.
 
 ## License
 
