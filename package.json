@@ -36,6 +36,9 @@
       "default": "./dist/config.js"
     }
   },
+  "publishConfig": {
+    "access": "public"
+  },
   "files": [
     "dist",
     "src"
@@ -46,7 +49,8 @@
     "build": "node scripts/build.mjs",
     "test": "vitest run",
     "check:contrast": "node scripts/check-contrast.mjs",
-    "prepare": "npm run build"
+    "prepare": "npm run build",
+    "prepublishOnly": "npm run typecheck && npm run check:types-aug && npm run build && npm test && npm run check:contrast"
   },
   "peerDependencies": {
     "@tamagui/button": ">=2.7.7 <3",

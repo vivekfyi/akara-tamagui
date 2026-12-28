@@ -107,6 +107,20 @@ declare module "@tamagui/web" {
 
 See [`example/`](example/README.md) for a minimal Expo (iOS, Android, and web) fixture showcasing all components in light and dark themes, and [`CHANGELOG.md`](CHANGELOG.md) for release notes.
 
+## Publishing
+
+Pushes to `main` run [`.github/workflows/publish.yml`](.github/workflows/publish.yml). Whenever `package.json`'s `version` is not yet published on npm, the workflow runs `prepublishOnly` checks (`typecheck`, `check:types-aug`, `build`, `test`, `check:contrast`) and publishes `@vivekfyi/tamagui-starter-ui` publicly with provenance via npm Trusted Publishing (OIDC). When the version is already published, the workflow skips cleanly.
+
+One-time setup for the maintainer:
+
+1. Ensure the `vivekfyi` npm account/org exists with 2FA enabled and run the first publish locally:
+   ```sh
+   npm login
+   npm publish --access public
+   ```
+2. On npmjs.com → package **Settings → Trusted Publishing**, link `vivekfyi/tamagui-starter-ui` and `.github/workflows/publish.yml`.
+3. For future releases, bump `version` in `package.json` (and `package-lock.json`) and push/merge to `main`.
+
 ## License
 
 MIT
