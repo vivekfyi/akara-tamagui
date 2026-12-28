@@ -1,4 +1,5 @@
-import { Input as TamaguiInput, styled } from "tamagui";
+import { Input as TamaguiInput } from "@tamagui/input";
+import { styled } from "@tamagui/core";
 
 export const Input = styled(TamaguiInput, {
   name: "StarterInput",

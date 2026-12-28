@@ -1,4 +1,5 @@
-import { Button as TamaguiButton, styled } from "tamagui";
+import { Button as TamaguiButton } from "@tamagui/button";
+import { styled } from "@tamagui/core";
 
 export const Button = styled(TamaguiButton, {
   name: "StarterButton",

@@ -1,4 +1,4 @@
-import { View, type GetProps } from "tamagui";
+import { View, type GetProps } from "@tamagui/core";
 
 export type CardSurfaceProps = GetProps<typeof View>;
 

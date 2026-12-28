@@ -1,4 +1,4 @@
-import { createTamagui, createTokens } from "tamagui";
+import { createTamagui, createTokens } from "@tamagui/core";
 
 const tokens = createTokens({
   size: {
