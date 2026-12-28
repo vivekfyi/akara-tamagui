@@ -16,7 +16,31 @@ export {
   tokens,
   type StarterTamaguiConfig,
 } from "./config";
+export { Alert, type AlertProps, type AlertTone } from "./components/alert";
+export {
+  Avatar,
+  type AvatarProps,
+  type AvatarScale,
+  type AvatarTone,
+} from "./components/avatar";
+export {
+  Badge,
+  type BadgeProps,
+  type BadgeScale,
+  type BadgeTone,
+} from "./components/badge";
 export { Button, type ButtonProps } from "./components/button";
 export { CardSurface, type CardSurfaceProps } from "./components/card";
+export { Field, Label, type FieldProps, type LabelProps } from "./components/field";
 export { Input, type InputProps } from "./components/input";
+export {
+  Separator,
+  XStack,
+  YStack,
+  type SeparatorProps,
+  type XStackProps,
+  type YStackProps,
+} from "./components/layout";
+export { ListItem, type ListItemProps } from "./components/list-item";
 export { Text, type TextProps } from "./components/text";
+export { TextArea, type TextAreaProps } from "./components/textarea";
