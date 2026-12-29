@@ -1,0 +1,63 @@
+name: Publish to npm
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: npm-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+          cache: npm
+
+      - name: Ensure npm supports Trusted Publishing (OIDC)
+        run: npm install -g npm@latest
+
+      - name: Check if current version is already published
+        id: check
+        shell: bash
+        run: |
+          PKG=$(node -p "require('./package.json').name")
+          VER=$(node -p "require('./package.json').version")
+          echo "package=${PKG}" >> "$GITHUB_OUTPUT"
+          echo "version=${VER}" >> "$GITHUB_OUTPUT"
+
+          if OUTPUT=$(npm view "${PKG}@${VER}" version 2>&1); then
+            if [ "$(echo "$OUTPUT" | tr -d '[:space:]')" = "$VER" ]; then
+              echo "published=true" >> "$GITHUB_OUTPUT"
+              echo "${PKG}@${VER} is already published on npm; skipping."
+              exit 0
+            fi
+          fi
+
+          if echo "$OUTPUT" | grep -qE "E404|404 Not Found"; then
+            echo "published=false" >> "$GITHUB_OUTPUT"
+            echo "${PKG}@${VER} is not yet published on npm; will publish."
+            exit 0
+          fi
+
+          echo "::error::Failed to query npm registry for ${PKG}@${VER}:"
+          echo "$OUTPUT"
+          exit 1
+
+      - name: Install dependencies
+        if: steps.check.outputs.published == 'false'
+        run: npm ci
+
+      - name: Publish to npm with provenance
+        if: steps.check.outputs.published == 'false'
+        run: npm publish --provenance --access public
