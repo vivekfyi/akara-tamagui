@@ -1,12 +1,12 @@
-# Tamagui Starter UI
+# Akara
 
-An open-source, themeable UI foundation built with Tamagui for Expo apps targeting iOS, Android, and web. It is designed to work alongside a separate Next.js app; share design tokens and selected components where they fit, not app-specific screens.
+Akara is an open-source, themeable design system for Expo apps targeting iOS, Android, and web — implemented with Tamagui (`akara-tamagui`). It is designed to work alongside a separate Next.js app; share design tokens and selected components where they fit, not app-specific screens.
 
 ## Status
 
 This project is an early foundation, not a complete design system. It provides light/dark tokens, typography/media/shorthand config, and a small set of zero-extra-dependency Tamagui components. APIs and supported versions may change before a stable release.
 
-Explore the [project website](https://vivekfyi.github.io/tamagui-starter-ui/) and the
+Explore the [project website](https://vivekfyi.github.io/akara-tamagui/) and the
 [interactive theme board](docs/theme-board.html).
 GitHub Pages publishes the `docs/` directory from the `main` branch.
 
@@ -34,7 +34,7 @@ GitHub Pages publishes the `docs/` directory from the `main` branch.
 ## Install
 
 ```sh
-npm install github:vivekfyi/tamagui-starter-ui
+npm install github:vivekfyi/akara-tamagui
 ```
 
 Tamagui (`@tamagui/core`, `@tamagui/button`, `@tamagui/input` `>=2.7.7 <3`) is declared as a peer dependency so consuming apps share a single Tamagui runtime and context. It targets React 19+ and Expo / React Native 0.81+ (with `react-native`, `react-dom`, and `react-native-web` `0.21+` marked as optional peers).
@@ -49,7 +49,7 @@ import {
   tokens,
   themes,
   fonts,
-} from "@vivekfyi/tamagui-starter-ui/config";
+} from "akara-tamagui/config";
 ```
 
 ## Configure
@@ -61,7 +61,7 @@ import {
   TamaguiProvider,
   Theme,
   tamaguiConfig,
-} from "@vivekfyi/tamagui-starter-ui";
+} from "akara-tamagui";
 
 export function AppProviders({
   children,
@@ -90,7 +90,7 @@ This library intentionally avoids importing native-only Expo packages so web and
 To enable autocomplete and strict typing for custom tokens (`$primary`, `$surface`, `$danger`, `$focusRing`, etc.) in your consuming app without restricting apps that extend `tamaguiConfig`, add a `tamagui.d.ts` file to your app:
 
 ```ts
-import type { StarterTamaguiConfig } from "@vivekfyi/tamagui-starter-ui";
+import type { StarterTamaguiConfig } from "akara-tamagui";
 
 declare module "@tamagui/web" {
   interface TamaguiCustomConfig extends StarterTamaguiConfig {}
@@ -109,7 +109,7 @@ See [`example/`](example/README.md) for a minimal Expo (iOS, Android, and web) f
 
 ## Publishing
 
-Pushes to `main` run [`.github/workflows/publish.yml`](.github/workflows/publish.yml). Whenever `package.json`'s `version` is not yet published on npm, the workflow runs `prepublishOnly` checks (`typecheck`, `check:types-aug`, `build`, `test`, `check:contrast`) and publishes `@vivekfyi/tamagui-starter-ui` publicly with provenance via npm Trusted Publishing (OIDC). When the version is already published, the workflow skips cleanly.
+Pushes to `main` run [`.github/workflows/publish.yml`](.github/workflows/publish.yml). Whenever `package.json`'s `version` is not yet published on npm, the workflow runs `prepublishOnly` checks (`typecheck`, `check:types-aug`, `build`, `test`, `check:contrast`) and publishes `akara-tamagui` publicly with provenance via npm Trusted Publishing (OIDC). When the version is already published, the workflow skips cleanly.
 
 One-time setup for the maintainer:
 
@@ -118,7 +118,7 @@ One-time setup for the maintainer:
    npm login
    npm publish --access public
    ```
-2. On npmjs.com → package **Settings → Trusted Publishing**, link `vivekfyi/tamagui-starter-ui` and `.github/workflows/publish.yml`.
+2. On npmjs.com → package **Settings → Trusted Publishing**, link `vivekfyi/akara-tamagui` and `.github/workflows/publish.yml`.
 3. For future releases, bump `version` in `package.json` (and `package-lock.json`) and push/merge to `main`.
 
 ## License

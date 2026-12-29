@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "Tamagui Starter UI Example",
-    "slug": "tamagui-starter-ui-example",
+    "name": "Akara Example",
+    "slug": "akara-tamagui-example",
     "version": "0.1.0",
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
