@@ -18,6 +18,11 @@ export {
 } from "./config";
 export { Alert, type AlertProps, type AlertTone } from "./components/alert";
 export {
+  AlertDialog,
+  type AlertDialogProps,
+  type AlertDialogTone,
+} from "./components/alert-dialog";
+export {
   Avatar,
   type AvatarProps,
   type AvatarScale,
@@ -36,6 +41,18 @@ export {
   type CheckboxProps,
   type CheckboxScale,
 } from "./components/checkbox";
+export {
+  Chip,
+  type ChipProps,
+  type ChipScale,
+  type ChipTone,
+} from "./components/chip";
+export {
+  ContextMenu,
+  type ContextMenuAlign,
+  type ContextMenuItem,
+  type ContextMenuProps,
+} from "./components/context-menu";
 export { Dialog, type DialogProps } from "./components/dialog";
 export { EmptyState, type EmptyStateProps } from "./components/empty-state";
 export { Field, Label, type FieldProps, type LabelProps } from "./components/field";
@@ -49,6 +66,23 @@ export {
   type YStackProps,
 } from "./components/layout";
 export { ListItem, type ListItemProps } from "./components/list-item";
+export {
+  OTPInput,
+  type OTPInputProps,
+  type OTPInputScale,
+} from "./components/otp-input";
+export {
+  Progress,
+  type ProgressProps,
+  type ProgressScale,
+  type ProgressTone,
+} from "./components/progress";
+export {
+  Select,
+  type SelectOption,
+  type SelectProps,
+  type SelectScale,
+} from "./components/select";
 export { Sheet, type SheetProps } from "./components/sheet";
 export { Skeleton, type SkeletonProps } from "./components/skeleton";
 export {
@@ -66,3 +100,13 @@ export {
 } from "./components/tabs";
 export { Text, type TextProps } from "./components/text";
 export { TextArea, type TextAreaProps } from "./components/textarea";
+export {
+  Toast,
+  ToastProvider,
+  useToast,
+  type ToastOptions,
+  type ToastPosition,
+  type ToastProps,
+  type ToastProviderProps,
+  type ToastTone,
+} from "./components/toast";

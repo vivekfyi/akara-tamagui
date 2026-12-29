@@ -1,15 +1,21 @@
 import {
   Alert,
+  AlertDialog,
   Avatar,
   Badge,
   Button,
   CardSurface,
   Checkbox,
+  Chip,
+  ContextMenu,
   Dialog,
   EmptyState,
   Field,
   Input,
   ListItem,
+  OTPInput,
+  Progress,
+  Select,
   Separator,
   Sheet,
   Skeleton,
@@ -19,10 +25,12 @@ import {
   Text,
   TextArea,
   Theme,
+  ToastProvider,
   XStack,
   YStack,
   tamaguiConfig,
   useTheme,
+  useToast,
 } from "akara-tamagui";
 import { StatusBar } from "expo-status-bar";
 import { useState } from "react";
@@ -42,11 +50,16 @@ function Showcase({
   onToggleScheme: () => void;
 }) {
   const theme = useTheme();
+  const toast = useToast();
   const [email, setEmail] = useState("alex@example.com");
   const [notes, setNotes] = useState("");
+  const [otp, setOtp] = useState("123");
+  const [framework, setFramework] = useState("expo");
+  const [filterSelected, setFilterSelected] = useState(true);
   const [notifications, setNotifications] = useState(true);
   const [agree, setAgree] = useState(false);
   const [dialogOpen, setDialogOpen] = useState(false);
+  const [alertDialogOpen, setAlertDialogOpen] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
 
   return (
@@ -57,7 +70,13 @@ function Showcase({
         behavior={Platform.OS === "ios" ? "padding" : undefined}
       >
         <ScrollView
-          contentContainerStyle={{ padding: 16, gap: 16, maxWidth: 720, width: "100%", alignSelf: "center" }}
+          contentContainerStyle={{
+            padding: 16,
+            gap: 16,
+            maxWidth: 720,
+            width: "100%",
+            alignSelf: "center",
+          }}
         >
           <XStack alignItems="center" justifyContent="space-between" gap="$3">
             <YStack gap="$1">
@@ -79,6 +98,48 @@ function Showcase({
               <Button tone="destructive" scale="sm">Delete</Button>
               <Button tone="primary" scale="sm" disabled>Disabled</Button>
             </XStack>
+            <XStack flexWrap="wrap" gap="$2" alignItems="center">
+              <Chip
+                selected={filterSelected}
+                onSelectedChange={setFilterSelected}
+              >
+                Filter pill
+              </Chip>
+              <Chip
+                tone="accent"
+                selected
+                onRemove={() =>
+                  toast.show({ tone: "info", title: "Chip removed" })
+                }
+              >
+                Expo
+              </Chip>
+              <ContextMenu
+                aria-label="More actions"
+                trigger={
+                  <Button tone="outline" scale="sm">
+                    Menu ▾
+                  </Button>
+                }
+                items={[
+                  {
+                    label: "Show toast",
+                    onSelect: () =>
+                      toast.show({
+                        tone: "success",
+                        title: "Saved",
+                        description: "Triggered from ContextMenu.",
+                      }),
+                  },
+                  { type: "separator" },
+                  {
+                    label: "Delete item",
+                    destructive: true,
+                    onSelect: () => setAlertDialogOpen(true),
+                  },
+                ]}
+              />
+            </XStack>
           </CardSurface>
 
           <CardSurface gap="$3">
@@ -92,7 +153,41 @@ function Showcase({
                 autoCapitalize="none"
               />
             </Field>
-            <Field label="Notes" htmlFor="notes" error={notes.length > 0 && notes.length < 5 ? "Add at least 5 characters." : undefined}>
+            <Field label="Framework" hint="Accessible dropdown select">
+              <Select
+                aria-label="Framework"
+                value={framework}
+                onValueChange={setFramework}
+                options={[
+                  { label: "Expo (iOS, Android, web)", value: "expo" },
+                  { label: "Next.js (web)", value: "next" },
+                  { label: "React Native CLI", value: "rn" },
+                ]}
+              />
+            </Field>
+            <Field label="Verification code" hint={`Value: ${otp || "(empty)"}`}>
+              <OTPInput
+                length={6}
+                value={otp}
+                onValueChange={setOtp}
+                onComplete={(code) =>
+                  toast.show({
+                    tone: "success",
+                    title: "Code entered",
+                    description: code,
+                  })
+                }
+              />
+            </Field>
+            <Field
+              label="Notes"
+              htmlFor="notes"
+              error={
+                notes.length > 0 && notes.length < 5
+                  ? "Add at least 5 characters."
+                  : undefined
+              }
+            >
               <TextArea
                 id="notes"
                 value={notes}
@@ -115,6 +210,13 @@ function Showcase({
 
           <CardSurface gap="$3">
             <Text variant="heading">Feedback &amp; Identity</Text>
+            <YStack gap="$2">
+              <Text variant="caption" tone="muted">
+                Setup progress — 68%
+              </Text>
+              <Progress value={68} aria-label="Setup progress" />
+              <Progress value={100} tone="success" scale="sm" aria-label="Complete" />
+            </YStack>
             <XStack flexWrap="wrap" gap="$2">
               <Badge tone="neutral">Neutral</Badge>
               <Badge tone="accent">New</Badge>
@@ -143,12 +245,28 @@ function Showcase({
                 <Tabs.Tab value="states">States</Tabs.Tab>
               </Tabs.List>
               <Tabs.Content value="overlays" gap="$2">
-                <XStack gap="$2">
-                  <Button tone="secondary" onPress={() => setDialogOpen(true)}>
-                    Open dialog
+                <XStack flexWrap="wrap" gap="$2">
+                  <Button tone="secondary" scale="sm" onPress={() => setDialogOpen(true)}>
+                    Dialog
                   </Button>
-                  <Button tone="outline" onPress={() => setSheetOpen(true)}>
-                    Open sheet
+                  <Button tone="destructive" scale="sm" onPress={() => setAlertDialogOpen(true)}>
+                    AlertDialog
+                  </Button>
+                  <Button tone="outline" scale="sm" onPress={() => setSheetOpen(true)}>
+                    Sheet
+                  </Button>
+                  <Button
+                    tone="ghost"
+                    scale="sm"
+                    onPress={() =>
+                      toast.show({
+                        tone: "info",
+                        title: "Snackbar",
+                        description: "Auto-dismisses after 4 seconds.",
+                      })
+                    }
+                  >
+                    Toast
                   </Button>
                 </XStack>
               </Tabs.Content>
@@ -181,10 +299,22 @@ function Showcase({
             <Button tone="ghost" scale="sm" onPress={() => setDialogOpen(false)}>
               Cancel
             </Button>
-            <Button tone="destructive" scale="sm" onPress={() => setDialogOpen(false)}>
-              Confirm
+            <Button tone="primary" scale="sm" onPress={() => setDialogOpen(false)}>
+              Save
             </Button>
           </>
+        }
+      />
+
+      <AlertDialog
+        open={alertDialogOpen}
+        onOpenChange={setAlertDialogOpen}
+        tone="destructive"
+        title="Delete item?"
+        description="This action cannot be undone."
+        confirmLabel="Delete"
+        onConfirm={() =>
+          toast.show({ tone: "danger", title: "Item deleted" })
         }
       />
 
@@ -215,12 +345,14 @@ export default function App() {
     <SafeAreaProvider>
       <TamaguiProvider config={tamaguiConfig} defaultTheme="light">
         <Theme name={scheme}>
-          <Showcase
-            scheme={scheme}
-            onToggleScheme={() =>
-              setOverride(scheme === "dark" ? "light" : "dark")
-            }
-          />
+          <ToastProvider>
+            <Showcase
+              scheme={scheme}
+              onToggleScheme={() =>
+                setOverride(scheme === "dark" ? "light" : "dark")
+              }
+            />
+          </ToastProvider>
         </Theme>
       </TamaguiProvider>
     </SafeAreaProvider>

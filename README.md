@@ -14,22 +14,29 @@ GitHub Pages deploys `docs/` and the exported `example/` web demo via [`.github/
 ## Components
 
 - `Alert` — inline feedback banner (`info`, `success`, `warning`, `danger`, `neutral`) with accessible `status`/`alert` roles and optional `title`, `description`, `icon`, and `action` slots
+- `AlertDialog` — confirmation modal built on `Dialog` with `role="alertdialog"`, explicit confirm/cancel buttons (`default` / `destructive`), and `dismissOnBackdrop: false` by default
 - `Avatar` — circular initials/media container (`sm`, `md`, `lg`, `xl`; `accent`, `neutral`, `primary`) with an optional `media` slot for `expo-image`, `Image`, or `<img>`
 - `Badge` — status pill (`neutral`, `accent`, `success`, `warning`, `danger`, `info`; `sm`, `md`) with automatic text wrapping for React Native
 - `Button` — `primary`, `secondary`, `outline`, `ghost`, and `destructive` tones; `sm`, `md`, and `lg` scales; `fullWidth`; hover/press/focus-visible/disabled states (on native, add `hitSlop` on `sm` buttons to keep a 44pt+ touch target)
 - `CardSurface` — styled `View` surface container with `default`, `muted`, and `elevated` variants, `inset` scales (`none`, `sm`, `md`, `lg`), and `interactive` states
 - `Checkbox` — accessible checkbox (`sm`, `md`) with pure-`View` checkmark, `indeterminate`, `invalid`, `disabled`, keyboard toggling on web, and optional inline `label`
+- `Chip` — interactive filter/selection pill (`default`, `accent`; `sm`, `md`) with `selected`, `onSelectedChange`, keyboard toggling, and optional `onRemove` button
+- `ContextMenu` — trigger + floating menu (`role="menu"` / `menuitem`) with `start`/`end` alignment, icons, separators, destructive items, disabled items, and Escape close
 - `Dialog` — lightweight modal overlay with backdrop dismiss and web `Escape` handling (wrap in React Native `<Modal>` or use `@tamagui/dialog` if you need OS-level portals / hardware back handling)
 - `EmptyState` — centered icon, title, description, and action layout
 - `Field` & `Label` — form field wrapper pairing labels (`render: "label"` on web), required indicators, hints, and error alerts with any control
 - `Input` — themed text input with non-shifting focus ring, `placeholderTextColor`, `invalid` and `disabled` states, and `sm`, `md`, and `lg` scales
 - `ListItem` — mobile row primitive with `leading`, `title`, `subtitle`, and `trailing` slots plus interactive/disabled states
+- `OTPInput` — multi-digit verification code input (`sm`, `md`, `lg`) backed by a single overlaid `Input` for native SMS autofill, paste, and backspace handling
+- `Progress` — accessible linear progress bar (`primary`, `success`, `warning`, `danger`, `info`; `sm`, `md`, `lg`) with clamped ARIA progress values
+- `Select` — accessible dropdown select (`sm`, `md`, `lg`) with option descriptions, keyboard navigation (`ArrowUp`/`ArrowDown`/`Enter`/`Escape`), `invalid`, and `disabled` states
 - `Sheet` — lightweight bottom-sheet overlay with drag handle, backdrop dismiss, and web `Escape` handling (use `@tamagui/sheet` or `@gorhom/bottom-sheet` for gesture-driven native snap points)
 - `Skeleton` — loading placeholder block (`rect`, `text`, `circle`) hidden from screen readers
 - `Switch` — accessible toggle (`sm`, `md`) supporting controlled/uncontrolled state, keyboard toggling on web, and optional inline `label`
 - `Tabs` — compound tabs (`Tabs`, `Tabs.List`, `Tabs.Tab`, `Tabs.Content`) with `underline` and `segmented` variants
 - `Text` — `title`, `heading`, `body`, `label`, `caption`, `muted`, and `code` variants using `heading`, `body`, and `mono` font scales, plus semantic `tone` variants
 - `TextArea` — multiline themed input built on `@tamagui/input` with `sm`, `md`, and `lg` scales and `invalid`/`disabled` states
+- `Toast`, `ToastProvider`, & `useToast` — snackbar/toast feedback system (`neutral`, `info`, `success`, `warning`, `danger`) with `top`/`bottom` placement, auto-dismiss timers, and manual dismiss
 - `XStack`, `YStack`, & `Separator` — row/column layout primitives and horizontal/vertical dividers
 
 ## Install

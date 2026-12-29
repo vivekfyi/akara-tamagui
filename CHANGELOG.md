@@ -2,6 +2,18 @@
 
 All notable changes to `akara-tamagui` are documented in this file.
 
+## [0.3.0] - 2026-12-29
+
+### Added
+- **`Progress`** — accessible linear progress bar (`primary`, `success`, `warning`, `danger`, `info`; `sm`, `md`, `lg`) with clamped `progressbar` ARIA attributes.
+- **`Select`** — accessible dropdown select (`sm`, `md`, `lg`) with option descriptions, keyboard navigation (`ArrowUp`/`ArrowDown`/`Enter`/`Escape`), controlled/uncontrolled state, `invalid`, and `disabled`.
+- **`OTPInput`** — multi-digit verification code input (`sm`, `md`, `lg`) backed by a single overlaid `Input` for reliable native SMS autofill, paste, and backspace.
+- **`AlertDialog`** — confirmation dialog built on `Dialog` with `role="alertdialog"`, explicit confirm/cancel actions (`default` / `destructive`), and `dismissOnBackdrop: false` default.
+- **`Chip`** — interactive filter/selection pill (`default`, `accent`; `sm`, `md`) with `selected`, keyboard toggling, and optional removable button.
+- **`ContextMenu`** — trigger + floating menu (`role="menu"` / `menuitem`) with `start`/`end` alignment, icons, separators, destructive/disabled items, and Escape close.
+- **`Toast`, `ToastProvider`, & `useToast`** — snackbar/toast system (`neutral`, `info`, `success`, `warning`, `danger`) with `top`/`bottom` placement, auto-dismiss timers, and manual dismiss.
+- Updated `tests/components.test.tsx`, `tests/types/augmentation.test-d.ts`, `example/App.tsx`, `README.md`, and `docs/index.html`.
+
 ## [0.2.0] - 2026-12-28
 
 ### Added
