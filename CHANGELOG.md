@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to `@vivekfyi/tamagui-starter-ui` are documented in this file.
+All notable changes to `tamagui-kit` are documented in this file.
 
 ## [0.2.0] - 2026-12-28
 

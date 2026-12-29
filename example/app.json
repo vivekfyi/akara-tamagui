@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "Tamagui Starter UI Example",
-    "slug": "tamagui-starter-ui-example",
+    "name": "Tamagui Kit Example",
+    "slug": "tamagui-kit-example",
     "version": "0.1.0",
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
