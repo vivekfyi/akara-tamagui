@@ -23,7 +23,7 @@ import {
   YStack,
   tamaguiConfig,
   useTheme,
-} from "@vivekfyi/tamagui-starter-ui";
+} from "akara-tamagui";
 import { StatusBar } from "expo-status-bar";
 import { useState } from "react";
 import {
