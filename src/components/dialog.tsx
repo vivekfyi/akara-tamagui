@@ -3,6 +3,19 @@ import { useEffect, type ReactNode } from "react";
 import { XStack, YStack } from "./layout";
 import { Text } from "./text";
 
+export interface OverlayInsets {
+  top?: number;
+  right?: number;
+  bottom?: number;
+  left?: number;
+}
+
+export interface OverlayModalRenderProps {
+  visible: boolean;
+  onRequestClose: () => void;
+  children: ReactNode;
+}
+
 const DialogBackdrop = styled(View, {
   name: "StarterDialogBackdrop",
   position: "absolute",
@@ -45,13 +58,17 @@ export interface DialogProps
   footer?: ReactNode;
   dismissOnBackdrop?: boolean;
   dismissOnEscape?: boolean;
+  /** Optional safe-area insets applied to the backdrop container. */
+  safeAreaInsets?: OverlayInsets;
+  /** Optional modal/portal wrapper (e.g. React Native <Modal> via akara-tamagui/native). */
+  renderModal?: (props: OverlayModalRenderProps) => ReactNode;
   children?: ReactNode;
 }
 
 /**
  * Lightweight themed modal overlay with zero extra native dependencies.
- * On native apps needing OS-level portals or hardware back-button handling,
- * render inside React Native's <Modal> or adopt @tamagui/dialog.
+ * For native OS-level <Modal> portals and Android hardware-back support,
+ * import `NativeDialog` from `akara-tamagui/native` or pass `renderModal`.
  */
 export function Dialog({
   open,
@@ -61,6 +78,8 @@ export function Dialog({
   footer,
   dismissOnBackdrop = true,
   dismissOnEscape = true,
+  safeAreaInsets,
+  renderModal,
   children,
   onPress,
   ...rest
@@ -83,11 +102,23 @@ export function Dialog({
     return null;
   }
 
-  return (
+  const handleRequestClose = () => {
+    onOpenChange?.(false);
+  };
+
+  const overlay = (
     <DialogBackdrop
+      paddingTop={safeAreaInsets?.top !== undefined ? safeAreaInsets.top + 16 : undefined}
+      paddingBottom={
+        safeAreaInsets?.bottom !== undefined ? safeAreaInsets.bottom + 16 : undefined
+      }
+      paddingLeft={safeAreaInsets?.left !== undefined ? safeAreaInsets.left + 16 : undefined}
+      paddingRight={
+        safeAreaInsets?.right !== undefined ? safeAreaInsets.right + 16 : undefined
+      }
       onPress={() => {
         if (dismissOnBackdrop) {
-          onOpenChange?.(false);
+          handleRequestClose();
         }
       }}
     >
@@ -128,4 +159,18 @@ export function Dialog({
       </DialogPanel>
     </DialogBackdrop>
   );
+
+  if (renderModal) {
+    return (
+      <>
+        {renderModal({
+          visible: open,
+          onRequestClose: handleRequestClose,
+          children: overlay,
+        })}
+      </>
+    );
+  }
+
+  return overlay;
 }

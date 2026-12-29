@@ -60,6 +60,26 @@ import {
 } from "akara-tamagui/config";
 ```
 
+### Native adapters (Expo / React Native)
+
+To keep pure web and Next.js bundles free of `react-native`, native `<Modal>`, `<ScrollView>`, and `Animated` adapters live under the opt-in `akara-tamagui/native` subpath:
+
+```tsx
+import {
+  NativeAlertDialog,
+  NativeContextMenu,
+  NativeDialog,
+  NativeSelect,
+  NativeSheet,
+  NativeSkeleton,
+} from "akara-tamagui/native";
+```
+
+- `NativeDialog`, `NativeAlertDialog`, and `NativeSheet` wrap overlays in React Native `<Modal>` with Android hardware-back dismissal via `onRequestClose`.
+- `NativeSheet` adds a native `<ScrollView>` body, sticky footer, and optional `snapPoints` / `minHeightFraction` / `maxHeightFraction` / `safeAreaInsets`.
+- `NativeSelect` and `NativeContextMenu` default to `presentation="sheet"` to prevent clipping inside scroll containers.
+- `NativeSkeleton` pulses with `Animated.loop` and respects `AccessibilityInfo.isReduceMotionEnabled()`.
+
 ## Configure
 
 Wrap the Expo application in Tamagui's provider and use the shared config:

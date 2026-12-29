@@ -171,6 +171,12 @@ export interface ToastProviderProps {
   position?: ToastPosition;
   maxVisible?: number;
   defaultDuration?: number;
+  /** Extra top offset in pixels (e.g. header / safe-area inset). */
+  topOffset?: number;
+  /** Extra bottom offset in pixels (e.g. tab bar / safe-area inset). */
+  bottomOffset?: number;
+  /** Optional portal/overlay wrapper (e.g. FullWindowOverlay or root siblings on native). */
+  renderPortal?: (children: ReactNode) => ReactNode;
 }
 
 export function ToastProvider({
@@ -178,6 +184,9 @@ export function ToastProvider({
   position = "bottom",
   maxVisible = 3,
   defaultDuration = 4000,
+  topOffset = 0,
+  bottomOffset = 0,
+  renderPortal,
 }: ToastProviderProps) {
   const [toasts, setToasts] = useState<ToastEntry[]>([]);
   const timersRef = useRef<Map<string, ReturnType<typeof setTimeout>>>(new Map());
@@ -236,32 +245,35 @@ export function ToastProvider({
     };
   }, []);
 
+  const toastLayer =
+    toasts.length > 0 ? (
+      <YStack
+        position="absolute"
+        left={0}
+        right={0}
+        top={position === "top" ? 16 + topOffset : undefined}
+        bottom={position === "bottom" ? 16 + bottomOffset : undefined}
+        paddingHorizontal="$4"
+        gap="$2"
+        alignItems="center"
+        zIndex="$1000"
+        pointerEvents="box-none"
+        $platform-web={{ position: "fixed" as any }}
+      >
+        {toasts.map(({ id, duration: _duration, ...toastProps }) => (
+          <Toast
+            key={id}
+            {...toastProps}
+            onDismiss={() => dismiss(id)}
+          />
+        ))}
+      </YStack>
+    ) : null;
+
   return (
     <ToastContext.Provider value={{ toasts, show, dismiss, clear }}>
       {children}
-      {toasts.length > 0 && (
-        <YStack
-          position="absolute"
-          left={0}
-          right={0}
-          top={position === "top" ? "$4" : undefined}
-          bottom={position === "bottom" ? "$4" : undefined}
-          paddingHorizontal="$4"
-          gap="$2"
-          alignItems="center"
-          zIndex="$1000"
-          pointerEvents="box-none"
-          $platform-web={{ position: "fixed" as any }}
-        >
-          {toasts.map(({ id, duration: _duration, ...toastProps }) => (
-            <Toast
-              key={id}
-              {...toastProps}
-              onDismiss={() => dismiss(id)}
-            />
-          ))}
-        </YStack>
-      )}
+      {toastLayer && (renderPortal ? renderPortal(toastLayer) : toastLayer)}
     </ToastContext.Provider>
   );
 }

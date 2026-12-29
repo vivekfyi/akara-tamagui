@@ -2,6 +2,21 @@
 
 All notable changes to `akara-tamagui` are documented in this file.
 
+## [0.4.0] - 2026-12-29
+
+Addresses migration gaps reported in [#15](https://github.com/vivekfyi/akara-tamagui/issues/15) while keeping `react-native` optional for pure web / Next.js builds.
+
+### Added
+- **`akara-tamagui/native` subpath (`src/native.tsx`)**: opt-in React Native adapters (`NativeDialog`, `NativeAlertDialog`, `NativeSheet`, `NativeSelect`, `NativeContextMenu`, `NativeSkeleton`) backed by native `<Modal onRequestClose={...}>`, `<ScrollView>`, and reduced-motion-aware `Animated.loop`.
+- **`Button`**: `loading` / `busy`, `loadingText` / `busyText`, `spinner`, `leftIcon`, `rightIcon`, `scale="icon"`, `tone="link"`, `tone="primary-bordered"`, and exported `ButtonFrame`.
+- **`Input`**: optional `leftIcon` / `rightIcon` slots (zero wrapper overhead when omitted).
+- **`OTPInput`**: Android-aware `autoComplete` (`isAndroid ? "sms-otp" : "one-time-code"`), `importantForAutofill="yes"`, and `inputMode="numeric"` when `numericOnly` is true.
+- **`Dialog` / `AlertDialog` / `Sheet`**: `safeAreaInsets` and `renderModal` portal hook. `Sheet` adds `scrollable`, `renderScrollView`, sticky footer outside scroll body, `minHeightFraction`, `maxHeightFraction`, and handle-cycling `snapPoints`.
+- **`Select` & `ContextMenu`**: `presentation="inline" | "sheet"` (plus `sheetProps`), optional `label` on `Select`, and optional `title` / `cancelLabel` on `ContextMenu`.
+- **`Skeleton`**: optional reduced-motion-aware `animated` pulse (CSS `@keyframes` on web, `Animated.loop` via `NativeSkeleton` on native).
+- **`ToastProvider`**: `topOffset`, `bottomOffset`, and `renderPortal` props for tab-bar / safe-area clearance and overlay layering.
+- **`Progress`**: optional `showLabel`, `labelPosition` (`"inline" | "top"`), and `formatLabel` props.
+
 ## [0.3.0] - 2026-12-29
 
 ### Added

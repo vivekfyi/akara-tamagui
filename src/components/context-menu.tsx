@@ -1,9 +1,12 @@
 import { View, isWeb, styled, type GetProps } from "@tamagui/core";
 import { useEffect, useState, type ReactNode } from "react";
+import { Button } from "./button";
 import { Separator, YStack } from "./layout";
+import { Sheet, type SheetProps } from "./sheet";
 import { Text } from "./text";
 
 export type ContextMenuAlign = "start" | "end";
+export type ContextMenuPresentation = "inline" | "sheet";
 
 export type ContextMenuItem =
   | {
@@ -104,9 +107,16 @@ const MenuItemRow = styled(View, {
 });
 
 export interface ContextMenuProps
-  extends Omit<GetProps<typeof MenuPanel>, "children"> {
+  extends Omit<GetProps<typeof MenuPanel>, "children" | "title"> {
   trigger: ReactNode;
   items: ContextMenuItem[];
+  /** Optional header title shown in sheet mode (or above inline items). */
+  title?: ReactNode;
+  /** Optional cancel button label (rendered in sheet mode footer). */
+  cancelLabel?: ReactNode;
+  /** Use "sheet" to avoid clipping inside native ScrollView/FlatList containers. */
+  presentation?: ContextMenuPresentation;
+  sheetProps?: Omit<SheetProps, "open" | "onOpenChange" | "children">;
   open?: boolean;
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
@@ -114,13 +124,16 @@ export interface ContextMenuProps
 }
 
 /**
- * Lightweight trigger + floating menu with zero extra native dependencies.
- * For native OS context menus (long-press previews), pair with a native module
- * in your Expo app.
+ * Trigger + floating menu with optional `presentation="sheet"` action-sheet
+ * mode for native apps to avoid clipping inside scroll containers.
  */
 export function ContextMenu({
   trigger,
   items,
+  title,
+  cancelLabel,
+  presentation = "inline",
+  sheetProps,
   open,
   defaultOpen = false,
   onOpenChange,
@@ -140,7 +153,7 @@ export function ContextMenu({
   };
 
   useEffect(() => {
-    if (!isWeb || !isOpen) return;
+    if (!isWeb || !isOpen || presentation === "sheet") return;
     if (typeof window === "undefined") return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -150,10 +163,60 @@ export function ContextMenu({
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen]);
+  }, [isOpen, presentation]);
+
+  const menuItems = items.map((item, index) => {
+    if (item.type === "separator") {
+      return (
+        <Separator
+          key={item.id ?? `sep-${index}`}
+          marginVertical="$1"
+        />
+      );
+    }
+
+    return (
+      <MenuItemRow
+        key={item.id ?? `${item.label}-${index}`}
+        destructive={item.destructive}
+        disabled={item.disabled}
+        role="menuitem"
+        aria-disabled={item.disabled}
+        tabIndex={item.disabled ? -1 : 0}
+        onPress={() => {
+          if (item.disabled) return;
+          item.onSelect?.();
+          setOpen(false);
+        }}
+        onKeyDown={(event: any) => {
+          if (item.disabled) return;
+          if (event?.key === " " || event?.key === "Enter") {
+            event.preventDefault?.();
+            item.onSelect?.();
+            setOpen(false);
+          }
+        }}
+      >
+        {item.icon}
+        <Text
+          variant="body"
+          fontSize="$3"
+          lineHeight="$3"
+          color={item.destructive ? "$danger" : "$color"}
+          numberOfLines={1}
+        >
+          {item.label}
+        </Text>
+      </MenuItemRow>
+    );
+  });
 
   return (
-    <View position="relative" alignSelf="flex-start" zIndex={isOpen ? "$1000" : undefined}>
+    <View
+      position="relative"
+      alignSelf="flex-start"
+      zIndex={isOpen && presentation === "inline" ? "$1000" : undefined}
+    >
       <View
         role="button"
         aria-haspopup="menu"
@@ -173,54 +236,47 @@ export function ContextMenu({
         {trigger}
       </View>
 
-      {isOpen && (
+      {isOpen && presentation === "inline" && (
         <MenuPanel align={align} role="menu" aria-label={ariaLabel} {...rest}>
-          {items.map((item, index) => {
-            if (item.type === "separator") {
-              return (
-                <Separator
-                  key={item.id ?? `sep-${index}`}
-                  marginVertical="$1"
-                />
-              );
-            }
-
-            return (
-              <MenuItemRow
-                key={item.id ?? `${item.label}-${index}`}
-                destructive={item.destructive}
-                disabled={item.disabled}
-                role="menuitem"
-                aria-disabled={item.disabled}
-                tabIndex={item.disabled ? -1 : 0}
-                onPress={() => {
-                  if (item.disabled) return;
-                  item.onSelect?.();
-                  setOpen(false);
-                }}
-                onKeyDown={(event: any) => {
-                  if (item.disabled) return;
-                  if (event?.key === " " || event?.key === "Enter") {
-                    event.preventDefault?.();
-                    item.onSelect?.();
-                    setOpen(false);
-                  }
-                }}
-              >
-                {item.icon}
-                <Text
-                  variant="body"
-                  fontSize="$3"
-                  lineHeight="$3"
-                  color={item.destructive ? "$danger" : "$color"}
-                  numberOfLines={1}
-                >
-                  {item.label}
+          {title !== undefined && title !== null && (
+            <View paddingHorizontal="$3" paddingVertical="$1">
+              {typeof title === "string" || typeof title === "number" ? (
+                <Text variant="caption" tone="muted" fontWeight="600">
+                  {title}
                 </Text>
-              </MenuItemRow>
-            );
-          })}
+              ) : (
+                title
+              )}
+            </View>
+          )}
+          {menuItems}
         </MenuPanel>
+      )}
+
+      {presentation === "sheet" && (
+        <Sheet
+          open={isOpen}
+          onOpenChange={setOpen}
+          title={title ?? ariaLabel}
+          scrollable
+          footer={
+            cancelLabel !== undefined && cancelLabel !== null ? (
+              <Button
+                tone="outline"
+                scale="sm"
+                fullWidth
+                onPress={() => setOpen(false)}
+              >
+                {cancelLabel}
+              </Button>
+            ) : undefined
+          }
+          {...sheetProps}
+        >
+          <YStack role="menu" aria-label={ariaLabel} gap={2}>
+            {menuItems}
+          </YStack>
+        </Sheet>
       )}
     </View>
   );
