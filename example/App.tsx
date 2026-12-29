@@ -61,7 +61,7 @@ function Showcase({
         >
           <XStack alignItems="center" justifyContent="space-between" gap="$3">
             <YStack gap="$1">
-              <Text variant="title">Starter UI</Text>
+              <Text variant="title">Akara</Text>
               <Text variant="muted">iOS, Android, and web fixture</Text>
             </YStack>
             <Button tone="outline" scale="sm" onPress={onToggleScheme}>
