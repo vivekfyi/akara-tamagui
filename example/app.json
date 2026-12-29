@@ -6,8 +6,14 @@
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
     "platforms": ["ios", "android", "web"],
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
     "web": {
       "bundler": "metro"
+    },
+    "experiments": {
+      "baseUrl": "/akara-tamagui/demo"
     }
   }
 }

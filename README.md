@@ -6,9 +6,10 @@ Akara is an open-source, themeable design system for Expo apps targeting iOS, An
 
 This project is an early foundation, not a complete design system. It provides light/dark tokens, typography/media/shorthand config, and a small set of zero-extra-dependency Tamagui components. APIs and supported versions may change before a stable release.
 
-Explore the [project website](https://vivekfyi.github.io/akara-tamagui/) and the
+Explore the [project website](https://vivekfyi.github.io/akara-tamagui/), the
+[live Expo Web demo](https://vivekfyi.github.io/akara-tamagui/demo/), and the
 [interactive theme board](docs/theme-board.html).
-GitHub Pages publishes the `docs/` directory from the `main` branch.
+GitHub Pages deploys `docs/` and the exported `example/` web demo via [`.github/workflows/pages.yml`](.github/workflows/pages.yml).
 
 ## Components
 

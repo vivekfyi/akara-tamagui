@@ -50,7 +50,7 @@ function Showcase({
   const [sheetOpen, setSheetOpen] = useState(false);
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: theme.background.val }}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: theme.background?.val }}>
       <StatusBar style={scheme === "dark" ? "light" : "dark"} />
       <KeyboardAvoidingView
         style={{ flex: 1 }}
