@@ -188,6 +188,16 @@ export interface ButtonProps
   iconAfter?: GetProps<typeof ButtonFrame>["iconAfter"];
 }
 
+const buttonTextColorMap = {
+  primary: "$primaryForeground",
+  "primary-bordered": "$accentInk",
+  secondary: "$color",
+  outline: "$color",
+  ghost: "$color",
+  link: "$accentInk",
+  destructive: "$dangerForeground",
+} as const;
+
 export function Button({
   loading,
   busy,
@@ -200,6 +210,7 @@ export function Button({
   children,
   tone = "primary",
   scale = "md",
+  color,
   "aria-busy": ariaBusy,
   ...rest
 }: ButtonProps) {
@@ -208,6 +219,7 @@ export function Button({
   const displayText = isBusy ? (loadingText ?? busyText ?? children) : children;
   const isLink = tone === "link";
   const isIconScale = scale === "icon";
+  const resolvedColor = color ?? buttonTextColorMap[tone];
 
   const content =
     typeof displayText === "string" || typeof displayText === "number" ? (
@@ -216,7 +228,7 @@ export function Button({
         fontWeight="600"
         fontSize={scale === "sm" ? "$3" : scale === "lg" ? "$5" : "$4"}
         lineHeight={scale === "sm" ? "$3" : scale === "lg" ? "$5" : "$4"}
-        color="inherit"
+        color={resolvedColor}
         textDecorationLine={isLink ? "underline" : undefined}
       >
         {displayText}
@@ -229,6 +241,7 @@ export function Button({
     <ButtonFrame
       tone={tone}
       scale={scale}
+      color={resolvedColor}
       disabled={isDisabled}
       aria-busy={ariaBusy ?? isBusy}
       aria-disabled={isDisabled}
@@ -242,7 +255,7 @@ export function Button({
           <Text
             fontFamily="$body"
             fontSize="$3"
-            color="inherit"
+            color={resolvedColor}
             aria-hidden
           >
             ⋯

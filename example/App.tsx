@@ -90,13 +90,16 @@ function Showcase({
 
           <CardSurface variant="elevated" gap="$3">
             <Text variant="heading">Actions</Text>
-            <XStack flexWrap="wrap" gap="$2">
+            <XStack flexWrap="wrap" gap="$2" alignItems="center">
               <Button tone="primary" scale="sm">Primary</Button>
+              <Button tone="primary-bordered" scale="sm">Bordered</Button>
               <Button tone="secondary" scale="sm">Secondary</Button>
               <Button tone="outline" scale="sm">Outline</Button>
               <Button tone="ghost" scale="sm">Ghost</Button>
               <Button tone="destructive" scale="sm">Delete</Button>
-              <Button tone="primary" scale="sm" disabled>Disabled</Button>
+              <Button tone="primary" scale="sm" busy busyText="Saving...">Save</Button>
+              <Button tone="outline" scale="icon" aria-label="Add">+</Button>
+              <Button tone="link">Link action</Button>
             </XStack>
             <XStack flexWrap="wrap" gap="$2" alignItems="center">
               <Chip
@@ -151,6 +154,7 @@ function Showcase({
                 onChangeText={setEmail}
                 placeholder="you@example.com"
                 autoCapitalize="none"
+                leftIcon={<Text variant="muted" aria-hidden>@</Text>}
               />
             </Field>
             <Field label="Framework" hint="Accessible dropdown select">
@@ -211,11 +215,8 @@ function Showcase({
           <CardSurface gap="$3">
             <Text variant="heading">Feedback &amp; Identity</Text>
             <YStack gap="$2">
-              <Text variant="caption" tone="muted">
-                Setup progress — 68%
-              </Text>
-              <Progress value={68} aria-label="Setup progress" />
-              <Progress value={100} tone="success" scale="sm" aria-label="Complete" />
+              <Progress value={68} showLabel labelPosition="top" aria-label="Setup progress" />
+              <Progress value={100} tone="success" scale="sm" showLabel aria-label="Complete" />
             </YStack>
             <XStack flexWrap="wrap" gap="$2">
               <Badge tone="neutral">Neutral</Badge>
@@ -272,10 +273,10 @@ function Showcase({
               </Tabs.Content>
               <Tabs.Content value="states" gap="$3">
                 <XStack alignItems="center" gap="$3">
-                  <Skeleton variant="circle" />
+                  <Skeleton animated variant="circle" />
                   <YStack flex={1} gap="$2">
-                    <Skeleton variant="text" width="60%" />
-                    <Skeleton variant="text" width="90%" />
+                    <Skeleton animated variant="text" width="60%" />
+                    <Skeleton animated variant="text" width="90%" />
                   </YStack>
                 </XStack>
                 <EmptyState
@@ -321,8 +322,10 @@ function Showcase({
       <Sheet
         open={sheetOpen}
         onOpenChange={setSheetOpen}
+        scrollable
+        snapPoints={[0.45, 0.8]}
         title="Workspace member"
-        description="Manage permissions for Alex Morgan."
+        description="Tap the handle to resize or manage permissions for Alex Morgan."
         footer={
           <Button tone="primary" scale="sm" onPress={() => setSheetOpen(false)}>
             Done
