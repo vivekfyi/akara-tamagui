@@ -34,10 +34,10 @@ GitHub Pages publishes the `docs/` directory from the `main` branch.
 ## Install
 
 ```sh
-npm install github:vivekfyi/akara-tamagui
+npm install akara-tamagui
 ```
 
-Tamagui (`@tamagui/core`, `@tamagui/button`, `@tamagui/input` `>=2.7.7 <3`) is declared as a peer dependency so consuming apps share a single Tamagui runtime and context. It targets React 19+ and Expo / React Native 0.81+ (with `react-native`, `react-dom`, and `react-native-web` `0.21+` marked as optional peers).
+Published on [npm](https://www.npmjs.com/package/akara-tamagui). Tamagui (`@tamagui/core`, `@tamagui/button`, `@tamagui/input` `>=2.7.7 <3`) is declared as a peer dependency so consuming apps share a single Tamagui runtime and context. It targets React 19+ and Expo / React Native 0.81+ (with `react-native`, `react-dom`, and `react-native-web` `0.21+` marked as optional peers).
 
 ### Share tokens & config only
 
@@ -109,17 +109,13 @@ See [`example/`](example/README.md) for a minimal Expo (iOS, Android, and web) f
 
 ## Publishing
 
-Pushes to `main` run [`.github/workflows/publish.yml`](.github/workflows/publish.yml). Whenever `package.json`'s `version` is not yet published on npm, the workflow runs `prepublishOnly` checks (`typecheck`, `check:types-aug`, `build`, `test`, `check:contrast`) and publishes `akara-tamagui` publicly with provenance via npm Trusted Publishing (OIDC). When the version is already published, the workflow skips cleanly.
+Pushes to `main` run [`.github/workflows/publish.yml`](.github/workflows/publish.yml) using npm Trusted Publishing (OIDC) with provenance. Whenever `package.json`'s `version` is not yet published on npm, the workflow runs `prepublishOnly` checks (`typecheck`, `check:types-aug`, `build`, `test`, `check:contrast`) and publishes `akara-tamagui` publicly. When the version is already published, the workflow skips cleanly.
 
-One-time setup for the maintainer:
+To release a new version:
 
-1. Ensure the `vivekfyi` npm account/org exists with 2FA enabled and run the first publish locally:
-   ```sh
-   npm login
-   npm publish --access public
-   ```
-2. On npmjs.com → package **Settings → Trusted Publishing**, link `vivekfyi/akara-tamagui` and `.github/workflows/publish.yml`.
-3. For future releases, bump `version` in `package.json` (and `package-lock.json`) and push/merge to `main`.
+1. Bump `"version"` in `package.json` (and sync `package-lock.json` via `npm install --package-lock-only`).
+2. Update `CHANGELOG.md`.
+3. Merge or push to `main` — GitHub Actions publishes automatically.
 
 ## License
 
