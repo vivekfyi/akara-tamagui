@@ -1,6 +1,6 @@
-# Tamagui Starter UI — Example Fixture
+# Akara — Example Fixture
 
-Minimal Expo (iOS, Android, and web) app showcasing all components exported by `@vivekfyi/tamagui-starter-ui` in light and dark themes.
+Minimal Expo (iOS, Android, and web) app showcasing all components exported by `akara-tamagui` in light and dark themes.
 
 ## Run locally
 
