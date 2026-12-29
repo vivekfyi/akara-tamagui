@@ -6,17 +6,23 @@ declare module "@tamagui/web" {
 
 import {
   Alert,
+  AlertDialog,
   Avatar,
   Badge,
   Button,
   CardSurface,
   Checkbox,
+  Chip,
+  ContextMenu,
   Dialog,
   EmptyState,
   Field,
   Input,
   Label,
   ListItem,
+  OTPInput,
+  Progress,
+  Select,
   Separator,
   Sheet,
   Skeleton,
@@ -24,9 +30,12 @@ import {
   Tabs,
   Text,
   TextArea,
+  Toast,
+  ToastProvider,
   XStack,
   YStack,
   useTheme,
+  useToast,
 } from "../../src/index";
 
 export function verifyStrictThemeAndExports() {
@@ -37,21 +46,27 @@ export function verifyStrictThemeAndExports() {
   const focusRing: string = theme.focusRing.val;
   const mutedForeground: string = theme.mutedForeground.val;
 
-  void [primary, danger, info, focusRing, mutedForeground];
+  void [primary, danger, info, focusRing, mutedForeground, useToast];
 
   return [
     Alert,
+    AlertDialog,
     Avatar,
     Badge,
     Button,
     CardSurface,
     Checkbox,
+    Chip,
+    ContextMenu,
     Dialog,
     EmptyState,
     Field,
     Input,
     Label,
     ListItem,
+    OTPInput,
+    Progress,
+    Select,
     Separator,
     Sheet,
     Skeleton,
@@ -59,6 +74,8 @@ export function verifyStrictThemeAndExports() {
     Tabs,
     Text,
     TextArea,
+    Toast,
+    ToastProvider,
     XStack,
     YStack,
   ];

@@ -1,19 +1,25 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { describe, expect, it, vi } from "vitest";
 import {
   Alert,
+  AlertDialog,
   Avatar,
   Badge,
   Button,
   CardSurface,
   Checkbox,
+  Chip,
+  ContextMenu,
   Dialog,
   EmptyState,
   Field,
   Input,
   Label,
   ListItem,
+  OTPInput,
+  Progress,
+  Select,
   Separator,
   Sheet,
   Skeleton,
@@ -23,9 +29,12 @@ import {
   Text,
   TextArea,
   Theme,
+  Toast,
+  ToastProvider,
   XStack,
   YStack,
   tamaguiConfig,
+  useToast,
 } from "../src/index";
 
 function renderWithTheme(
@@ -36,6 +45,24 @@ function renderWithTheme(
     <TamaguiProvider config={tamaguiConfig} defaultTheme={colorScheme}>
       <Theme name={colorScheme}>{ui}</Theme>
     </TamaguiProvider>,
+  );
+}
+
+function ToastTrigger() {
+  const toast = useToast();
+  return (
+    <Button
+      onPress={() =>
+        toast.show({
+          tone: "success",
+          title: "Saved",
+          description: "Changes synced.",
+          duration: 3000,
+        })
+      }
+    >
+      Show toast
+    </Button>
   );
 }
 
@@ -59,6 +86,8 @@ describe("Akara components", () => {
             <Text variant="caption">Caption text</Text>
             <Text variant="muted">Muted text</Text>
             <Text variant="code">npm run build</Text>
+            <Progress value={68} aria-label="Setup progress" />
+            <Chip selected>Filter</Chip>
             <Separator />
             <Button tone="primary">Primary</Button>
             <Button tone="destructive">Delete</Button>
@@ -72,8 +101,20 @@ describe("Akara components", () => {
             <TextArea id="notes" invalid placeholder="Add context" />
           </Field>
 
+          <OTPInput length={4} defaultValue="12" aria-label="PIN" />
+
+          <Select
+            aria-label="Theme choice"
+            options={[
+              { label: "Light", value: "light" },
+              { label: "Dark", value: "dark" },
+            ]}
+            defaultValue="light"
+          />
+
           <Alert tone="info" title="Heads up" description="Syncing tokens." />
           <Alert tone="danger" title="Error" description="Action required." />
+          <Toast tone="success" title="Inline toast" />
 
           <ListItem title="Notifications" subtitle="Push & email" />
           <Skeleton variant="text" />
@@ -328,5 +369,165 @@ describe("Akara components", () => {
       </>,
     );
     expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("clamps Progress values and exposes progressbar ARIA attributes", () => {
+    renderWithTheme(
+      <Progress value={140} max={100} aria-label="Upload progress" />,
+    );
+    const bar = screen.getByRole("progressbar", { name: "Upload progress" });
+    expect(bar.getAttribute("aria-valuemin")).toBe("0");
+    expect(bar.getAttribute("aria-valuemax")).toBe("100");
+    expect(bar.getAttribute("aria-valuenow")).toBe("100");
+  });
+
+  it("toggles Chip selection and fires onRemove without toggling", () => {
+    const onSelectedChange = vi.fn();
+    const onRemove = vi.fn();
+    renderWithTheme(
+      <Chip
+        selected={false}
+        onSelectedChange={onSelectedChange}
+        onRemove={onRemove}
+        removeLabel="Remove tag"
+      >
+        Expo
+      </Chip>,
+    );
+
+    const chip = screen.getByRole("button", { name: /Expo/ });
+    expect(chip.getAttribute("aria-pressed")).toBe("false");
+    fireEvent.click(chip);
+    expect(onSelectedChange).toHaveBeenCalledWith(true);
+
+    fireEvent.click(screen.getByRole("button", { name: "Remove tag" }));
+    expect(onRemove).toHaveBeenCalledTimes(1);
+    expect(onSelectedChange).toHaveBeenCalledTimes(1);
+  });
+
+  it("renders AlertDialog with alertdialog role and confirm/cancel actions", () => {
+    const onConfirm = vi.fn();
+    const onCancel = vi.fn();
+    const onOpenChange = vi.fn();
+    renderWithTheme(
+      <AlertDialog
+        open
+        tone="destructive"
+        title="Delete workspace"
+        description="This action cannot be undone."
+        confirmLabel="Delete"
+        cancelLabel="Keep"
+        onConfirm={onConfirm}
+        onCancel={onCancel}
+        onOpenChange={onOpenChange}
+      />,
+    );
+
+    expect(screen.getByRole("alertdialog")).toBeTruthy();
+    fireEvent.click(screen.getByText("Delete"));
+    expect(onConfirm).toHaveBeenCalledTimes(1);
+    expect(onOpenChange).toHaveBeenCalledWith(false);
+
+    fireEvent.click(screen.getByText("Keep"));
+    expect(onCancel).toHaveBeenCalledTimes(1);
+  });
+
+  it("sanitizes OTPInput to digits and fires onComplete", () => {
+    const onValueChange = vi.fn();
+    const onComplete = vi.fn();
+    renderWithTheme(
+      <OTPInput
+        length={4}
+        onValueChange={onValueChange}
+        onComplete={onComplete}
+        aria-label="Verification code"
+      />,
+    );
+
+    const input = screen.getByLabelText("Verification code");
+    fireEvent.change(input, { target: { value: "12ab345" } });
+    expect(onValueChange).toHaveBeenLastCalledWith("1234");
+    expect(onComplete).toHaveBeenCalledWith("1234");
+  });
+
+  it("opens Select, chooses an option, and closes with Escape", () => {
+    const onValueChange = vi.fn();
+    renderWithTheme(
+      <Select
+        aria-label="Framework"
+        placeholder="Pick one"
+        onValueChange={onValueChange}
+        options={[
+          { label: "Expo", value: "expo" },
+          { label: "Next.js", value: "next" },
+        ]}
+      />,
+    );
+
+    const trigger = screen.getByRole("combobox", { name: "Framework" });
+    expect(trigger.getAttribute("aria-expanded")).toBe("false");
+
+    fireEvent.click(trigger);
+    expect(trigger.getAttribute("aria-expanded")).toBe("true");
+    expect(screen.getByRole("listbox")).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("option", { name: "Next.js" }));
+    expect(onValueChange).toHaveBeenCalledWith("next");
+    expect(trigger.getAttribute("aria-expanded")).toBe("false");
+
+    fireEvent.click(trigger);
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(trigger.getAttribute("aria-expanded")).toBe("false");
+  });
+
+  it("opens ContextMenu, runs item onSelect, and ignores disabled items", () => {
+    const onEdit = vi.fn();
+    const onDisabled = vi.fn();
+    renderWithTheme(
+      <ContextMenu
+        aria-label="Row actions"
+        trigger={<Text>More</Text>}
+        items={[
+          { label: "Edit", onSelect: onEdit },
+          { type: "separator" },
+          { label: "Archive", disabled: true, onSelect: onDisabled },
+        ]}
+      />,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "Row actions" }));
+    expect(screen.getByRole("menu")).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("menuitem", { name: "Archive" }));
+    expect(onDisabled).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole("menuitem", { name: "Edit" }));
+    expect(onEdit).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole("menu")).toBeNull();
+  });
+
+  it("shows, auto-dismisses, and manually dismisses toasts via ToastProvider", () => {
+    vi.useFakeTimers();
+    try {
+      renderWithTheme(
+        <ToastProvider>
+          <ToastTrigger />
+        </ToastProvider>,
+      );
+
+      fireEvent.click(screen.getByText("Show toast"));
+      expect(screen.getByRole("status").textContent).toContain("Saved");
+
+      act(() => {
+        vi.advanceTimersByTime(3000);
+      });
+      expect(screen.queryByRole("status")).toBeNull();
+
+      fireEvent.click(screen.getByText("Show toast"));
+      fireEvent.click(screen.getByRole("button", { name: "Dismiss" }));
+      expect(screen.queryByRole("status")).toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
