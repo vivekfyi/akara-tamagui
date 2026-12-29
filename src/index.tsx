@@ -34,7 +34,7 @@ export {
   type BadgeScale,
   type BadgeTone,
 } from "./components/badge";
-export { Button, type ButtonProps } from "./components/button";
+export { Button, ButtonFrame, type ButtonProps } from "./components/button";
 export { CardSurface, type CardSurfaceProps } from "./components/card";
 export {
   Checkbox,
@@ -51,9 +51,15 @@ export {
   ContextMenu,
   type ContextMenuAlign,
   type ContextMenuItem,
+  type ContextMenuPresentation,
   type ContextMenuProps,
 } from "./components/context-menu";
-export { Dialog, type DialogProps } from "./components/dialog";
+export {
+  Dialog,
+  type DialogProps,
+  type OverlayInsets,
+  type OverlayModalRenderProps,
+} from "./components/dialog";
 export { EmptyState, type EmptyStateProps } from "./components/empty-state";
 export { Field, Label, type FieldProps, type LabelProps } from "./components/field";
 export { Input, type InputProps } from "./components/input";
@@ -73,6 +79,7 @@ export {
 } from "./components/otp-input";
 export {
   Progress,
+  type ProgressLabelPosition,
   type ProgressProps,
   type ProgressScale,
   type ProgressTone,
@@ -80,6 +87,7 @@ export {
 export {
   Select,
   type SelectOption,
+  type SelectPresentation,
   type SelectProps,
   type SelectScale,
 } from "./components/select";

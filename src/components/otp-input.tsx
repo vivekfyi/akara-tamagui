@@ -1,4 +1,4 @@
-import { View, styled, type GetProps } from "@tamagui/core";
+import { View, isAndroid, styled, type GetProps } from "@tamagui/core";
 import { useRef, useState } from "react";
 import { Input, type InputProps } from "./input";
 import { XStack } from "./layout";
@@ -186,7 +186,9 @@ export function OTPInput({
         disabled={disabled}
         invalid={invalid}
         autoFocus={autoFocus}
-        autoComplete="one-time-code"
+        autoComplete={isAndroid ? "sms-otp" : "one-time-code"}
+        importantForAutofill="yes"
+        inputMode={numericOnly ? "numeric" : "text"}
         keyboardType={numericOnly ? "number-pad" : "default"}
         textContentType="oneTimeCode"
         secureTextEntry={secureTextEntry}

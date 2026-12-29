@@ -530,4 +530,129 @@ describe("Akara components", () => {
       vi.useRealTimers();
     }
   });
+
+  it("supports Button busy/loading text, icon slots, link tone, primary-bordered, and icon scale", () => {
+    const onPress = vi.fn();
+    renderWithTheme(
+      <>
+        <Button busy busyText="Saving..." onPress={onPress}>
+          Save
+        </Button>
+        <Button
+          tone="primary-bordered"
+          leftIcon={<span data-testid="left-icon">L</span>}
+          rightIcon={<span data-testid="right-icon">R</span>}
+        >
+          Action
+        </Button>
+        <Button tone="link">Forgot password?</Button>
+        <Button scale="icon" aria-label="Close">
+          ×
+        </Button>
+      </>,
+    );
+
+    const busyBtn = screen.getByText("Saving...");
+    expect(busyBtn.closest('[aria-busy="true"]')).toBeTruthy();
+    fireEvent.click(busyBtn);
+    expect(onPress).not.toHaveBeenCalled();
+
+    expect(screen.getByTestId("left-icon")).toBeTruthy();
+    expect(screen.getByTestId("right-icon")).toBeTruthy();
+    expect(screen.getByText("Forgot password?")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Close" })).toBeTruthy();
+  });
+
+  it("renders Input leftIcon and rightIcon slots", () => {
+    renderWithTheme(
+      <Input
+        placeholder="Search"
+        leftIcon={<span data-testid="search-icon">Q</span>}
+        rightIcon={<span data-testid="clear-icon">×</span>}
+      />,
+    );
+    expect(screen.getByPlaceholderText("Search")).toBeTruthy();
+    expect(screen.getByTestId("search-icon")).toBeTruthy();
+    expect(screen.getByTestId("clear-icon")).toBeTruthy();
+  });
+
+  it("sets numeric inputMode and importantForAutofill on OTPInput", () => {
+    renderWithTheme(<OTPInput length={6} aria-label="OTP" />);
+    const input = screen.getByLabelText("OTP");
+    expect(input.getAttribute("inputmode")).toBe("numeric");
+  });
+
+  it("renders Progress percentage label when showLabel is true", () => {
+    renderWithTheme(
+      <Progress value={68} showLabel labelPosition="top" aria-label="Upload" />,
+    );
+    expect(screen.getByText("68%")).toBeTruthy();
+    expect(screen.getByText("Upload")).toBeTruthy();
+  });
+
+  it("cycles Sheet snapPoints and renders scrollable body with sticky footer", () => {
+    const onSnapChange = vi.fn();
+    renderWithTheme(
+      <Sheet
+        open
+        scrollable
+        title="Details"
+        snapPoints={[0.4, 0.85]}
+        onSnapChange={onSnapChange}
+        footer={<Text>Sticky footer</Text>}
+      >
+        <Text>Scrollable body</Text>
+      </Sheet>,
+    );
+    expect(screen.getByText("Scrollable body")).toBeTruthy();
+    expect(screen.getByText("Sticky footer")).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("button", { name: "Resize sheet" }));
+    expect(onSnapChange).toHaveBeenCalledWith(1, 0.85);
+  });
+
+  it("supports Select and ContextMenu sheet presentation with label/title/cancel", () => {
+    renderWithTheme(
+      <>
+        <Select
+          label="Country"
+          presentation="sheet"
+          options={[{ label: "India", value: "in" }]}
+        />
+        <ContextMenu
+          aria-label="Actions"
+          title="Item options"
+          cancelLabel="Close menu"
+          presentation="sheet"
+          trigger={<Text>Open menu</Text>}
+          items={[{ label: "Share" }]}
+        />
+      </>,
+    );
+
+    expect(screen.getByText("Country")).toBeTruthy();
+    fireEvent.click(screen.getByRole("combobox", { name: "Country" }));
+    expect(screen.getByRole("option", { name: "India" })).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("button", { name: "Actions" }));
+    expect(screen.getByText("Item options")).toBeTruthy();
+    expect(screen.getByText("Close menu")).toBeTruthy();
+  });
+
+  it("adds pulse class on animated Skeleton and calls ToastProvider renderPortal", () => {
+    const renderPortal = vi.fn((node: ReactNode) => (
+      <div data-testid="toast-portal">{node}</div>
+    ));
+    const { container } = renderWithTheme(
+      <ToastProvider bottomOffset={64} renderPortal={renderPortal}>
+        <Skeleton animated variant="text" />
+        <ToastTrigger />
+      </ToastProvider>,
+    );
+
+    expect(container.querySelector(".akara-skeleton-pulse")).toBeTruthy();
+    fireEvent.click(screen.getByText("Show toast"));
+    expect(renderPortal).toHaveBeenCalled();
+    expect(screen.getByTestId("toast-portal")).toBeTruthy();
+  });
 });

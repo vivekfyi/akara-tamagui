@@ -1,6 +1,6 @@
 {
   "name": "akara-tamagui",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Akara design system for Expo apps targeting iOS, Android, and web — implemented with Tamagui.",
   "license": "MIT",
   "repository": {
@@ -34,6 +34,12 @@
       "types": "./dist/config.d.ts",
       "import": "./dist/config.js",
       "default": "./dist/config.js"
+    },
+    "./native": {
+      "react-native": "./src/native.tsx",
+      "types": "./dist/native.d.ts",
+      "import": "./dist/native.js",
+      "default": "./dist/native.js"
     }
   },
   "publishConfig": {

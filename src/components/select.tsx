@@ -1,9 +1,12 @@
 import { View, isWeb, styled, type GetProps } from "@tamagui/core";
 import { useEffect, useState, type ReactNode } from "react";
+import { Label } from "./field";
 import { YStack } from "./layout";
+import { Sheet, type SheetProps } from "./sheet";
 import { Text } from "./text";
 
 export type SelectScale = "sm" | "md" | "lg";
+export type SelectPresentation = "inline" | "sheet";
 
 export interface SelectOption<Value extends string = string> {
   label: string;
@@ -153,9 +156,14 @@ export interface SelectProps<Value extends string = string>
   value?: Value;
   defaultValue?: Value;
   onValueChange?: (value: Value) => void;
+  /** Optional inline label rendered above the trigger (also used as sheet title). */
+  label?: ReactNode;
   placeholder?: string;
   emptyText?: string;
   scale?: SelectScale;
+  /** Use "sheet" to avoid clipping inside native ScrollView/FlatList containers. */
+  presentation?: SelectPresentation;
+  sheetProps?: Omit<SheetProps, "open" | "onOpenChange" | "children">;
   invalid?: boolean;
   disabled?: boolean;
   open?: boolean;
@@ -165,17 +173,20 @@ export interface SelectProps<Value extends string = string>
 }
 
 /**
- * Lightweight dropdown select with zero extra native dependencies.
- * On native apps with very long lists, pair SelectOption with <Sheet>.
+ * Accessible dropdown select with optional `presentation="sheet"` mode to
+ * prevent clipping inside native ScrollView / FlatList containers.
  */
 export function Select<Value extends string = string>({
   options,
   value,
   defaultValue,
   onValueChange,
+  label,
   placeholder = "Select an option",
   emptyText = "No options",
   scale = "md",
+  presentation = "inline",
+  sheetProps,
   invalid = false,
   disabled = false,
   open,
@@ -214,7 +225,7 @@ export function Select<Value extends string = string>({
   };
 
   useEffect(() => {
-    if (!isWeb || !isOpen) return;
+    if (!isWeb || !isOpen || presentation === "sheet") return;
     if (typeof window === "undefined") return;
 
     const handleEscape = (event: KeyboardEvent) => {
@@ -224,7 +235,7 @@ export function Select<Value extends string = string>({
     };
     window.addEventListener("keydown", handleEscape);
     return () => window.removeEventListener("keydown", handleEscape);
-  }, [isOpen]);
+  }, [isOpen, presentation]);
 
   const choose = (option: SelectOption<Value>) => {
     if (option.disabled) return;
@@ -263,7 +274,12 @@ export function Select<Value extends string = string>({
       else moveHighlight(-1);
     } else if (key === "Enter" || key === " ") {
       event.preventDefault?.();
-      if (isOpen && highlightedIndex >= 0 && options[highlightedIndex]) {
+      if (
+        isOpen &&
+        presentation === "inline" &&
+        highlightedIndex >= 0 &&
+        options[highlightedIndex]
+      ) {
         choose(options[highlightedIndex]);
       } else {
         setOpen(!isOpen);
@@ -271,83 +287,117 @@ export function Select<Value extends string = string>({
     }
   };
 
-  return (
-    <View position="relative" zIndex={isOpen ? "$100" : undefined}>
-      <SelectTrigger
-        scale={scale}
-        open={isOpen}
-        invalid={invalid}
-        disabled={disabled}
-        role="combobox"
-        aria-expanded={isOpen}
-        aria-haspopup="listbox"
-        aria-disabled={disabled}
-        aria-invalid={invalid}
-        aria-label={ariaLabel}
-        tabIndex={disabled ? -1 : 0}
-        onPress={() => setOpen(!isOpen)}
-        onKeyDown={handleKeyDown}
-        {...rest}
-      >
-        <Text
-          fontFamily="$body"
-          fontSize={triggerFontSizeMap[scale]}
-          lineHeight={triggerFontSizeMap[scale]}
-          color={selectedOption ? "$color" : "$placeholderColor"}
-          numberOfLines={1}
-          flex={1}
-        >
-          {selectedOption ? selectedOption.label : placeholder}
-        </Text>
-        {chevron ?? (
-          <Text variant="muted" fontSize="$2" aria-hidden>
-            {isOpen ? "▴" : "▾"}
-          </Text>
-        )}
-      </SelectTrigger>
+  const optionItems =
+    options.length === 0 ? (
+      <View paddingHorizontal="$3" paddingVertical="$2">
+        <Text variant="muted">{emptyText}</Text>
+      </View>
+    ) : (
+      options.map((option, index) => {
+        const isSelected = option.value === selectedValue;
+        const isHighlighted =
+          presentation === "inline" && index === highlightedIndex && !isSelected;
+        return (
+          <SelectOptionRow
+            key={option.value}
+            selected={isSelected}
+            highlighted={isHighlighted}
+            disabled={option.disabled}
+            role="option"
+            aria-selected={isSelected}
+            aria-disabled={option.disabled}
+            onPress={() => choose(option)}
+          >
+            <Text
+              variant="body"
+              fontSize="$3"
+              lineHeight="$3"
+              fontWeight={isSelected ? "600" : "400"}
+              color={isSelected ? "$accentInk" : "$color"}
+              numberOfLines={1}
+            >
+              {option.label}
+            </Text>
+            {option.description && (
+              <Text variant="caption" tone="muted" numberOfLines={1}>
+                {option.description}
+              </Text>
+            )}
+          </SelectOptionRow>
+        );
+      })
+    );
 
-      {isOpen && (
-        <SelectMenu role={"listbox" as any} aria-label={ariaLabel}>
-          {options.length === 0 ? (
-            <View paddingHorizontal="$3" paddingVertical="$2">
-              <Text variant="muted">{emptyText}</Text>
-            </View>
-          ) : (
-            options.map((option, index) => {
-              const isSelected = option.value === selectedValue;
-              const isHighlighted = index === highlightedIndex && !isSelected;
-              return (
-                <SelectOptionRow
-                  key={option.value}
-                  selected={isSelected}
-                  highlighted={isHighlighted}
-                  disabled={option.disabled}
-                  role="option"
-                  aria-selected={isSelected}
-                  aria-disabled={option.disabled}
-                  onPress={() => choose(option)}
-                >
-                  <Text
-                    variant="body"
-                    fontSize="$3"
-                    lineHeight="$3"
-                    fontWeight={isSelected ? "600" : "400"}
-                    color={isSelected ? "$accentInk" : "$color"}
-                    numberOfLines={1}
-                  >
-                    {option.label}
-                  </Text>
-                  {option.description && (
-                    <Text variant="caption" tone="muted" numberOfLines={1}>
-                      {option.description}
-                    </Text>
-                  )}
-                </SelectOptionRow>
-              );
-            })
-          )}
+  const resolvedAriaLabel =
+    ariaLabel ?? (typeof label === "string" ? label : undefined);
+
+  const trigger = (
+    <SelectTrigger
+      scale={scale}
+      open={isOpen}
+      invalid={invalid}
+      disabled={disabled}
+      role="combobox"
+      aria-expanded={isOpen}
+      aria-haspopup="listbox"
+      aria-disabled={disabled}
+      aria-invalid={invalid}
+      aria-label={resolvedAriaLabel}
+      tabIndex={disabled ? -1 : 0}
+      onPress={() => setOpen(!isOpen)}
+      onKeyDown={handleKeyDown}
+      {...rest}
+    >
+      <Text
+        fontFamily="$body"
+        fontSize={triggerFontSizeMap[scale]}
+        lineHeight={triggerFontSizeMap[scale]}
+        color={selectedOption ? "$color" : "$placeholderColor"}
+        numberOfLines={1}
+        flex={1}
+      >
+        {selectedOption ? selectedOption.label : placeholder}
+      </Text>
+      {chevron ?? (
+        <Text variant="muted" fontSize="$2" aria-hidden>
+          {isOpen ? "▴" : "▾"}
+        </Text>
+      )}
+    </SelectTrigger>
+  );
+
+  return (
+    <YStack
+      position="relative"
+      gap={label !== undefined && label !== null ? "$2" : undefined}
+      zIndex={isOpen && presentation === "inline" ? "$100" : undefined}
+    >
+      {label !== undefined && label !== null && (
+        <Label invalid={invalid} disabled={disabled}>
+          {label}
+        </Label>
+      )}
+      {trigger}
+
+      {isOpen && presentation === "inline" && (
+        <SelectMenu role={"listbox" as any} aria-label={resolvedAriaLabel}>
+          {optionItems}
         </SelectMenu>
       )}
-    </View>
+
+      {presentation === "sheet" && (
+        <Sheet
+          open={isOpen}
+          onOpenChange={setOpen}
+          title={label ?? resolvedAriaLabel ?? placeholder}
+          scrollable
+          {...sheetProps}
+        >
+          <YStack role={"listbox" as any} aria-label={resolvedAriaLabel} gap={2}>
+            {optionItems}
+          </YStack>
+        </Sheet>
+      )}
+    </YStack>
   );
 }

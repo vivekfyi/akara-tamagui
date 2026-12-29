@@ -1,12 +1,15 @@
 import { Button as TamaguiButton } from "@tamagui/button";
 import { styled, type GetProps } from "@tamagui/core";
+import type { ReactNode } from "react";
+import { Text } from "./text";
 
-export const Button = styled(TamaguiButton, {
+export const ButtonFrame = styled(TamaguiButton, {
   name: "StarterButton",
   borderRadius: "$3",
   borderWidth: 1,
   fontWeight: "600",
   height: 48,
+  gap: "$2",
   focusVisibleStyle: {
     outlineColor: "$focusRing",
     outlineStyle: "solid",
@@ -38,6 +41,20 @@ export const Button = styled(TamaguiButton, {
         },
         pressStyle: {
           backgroundColor: "$primaryPress",
+          borderColor: "$primaryPress",
+        },
+      },
+      "primary-bordered": {
+        backgroundColor: "$accentSoft",
+        color: "$accentInk",
+        borderColor: "$primary",
+        borderWidth: 1,
+        hoverStyle: {
+          backgroundColor: "$muted",
+          borderColor: "$primaryHover",
+        },
+        pressStyle: {
+          backgroundColor: "$mutedHover",
           borderColor: "$primaryPress",
         },
       },
@@ -81,6 +98,24 @@ export const Button = styled(TamaguiButton, {
           borderColor: "transparent",
         },
       },
+      link: {
+        backgroundColor: "transparent",
+        color: "$accentInk",
+        borderColor: "transparent",
+        height: "auto",
+        paddingHorizontal: 0,
+        paddingVertical: 0,
+        hoverStyle: {
+          backgroundColor: "transparent",
+          borderColor: "transparent",
+          opacity: 0.8,
+        },
+        pressStyle: {
+          backgroundColor: "transparent",
+          borderColor: "transparent",
+          opacity: 0.65,
+        },
+      },
       destructive: {
         backgroundColor: "$danger",
         color: "$dangerForeground",
@@ -112,6 +147,12 @@ export const Button = styled(TamaguiButton, {
         paddingHorizontal: "$5",
         fontSize: "$5",
       },
+      icon: {
+        height: 40,
+        width: 40,
+        paddingHorizontal: 0,
+        paddingVertical: 0,
+      },
     },
     fullWidth: {
       true: {
@@ -125,4 +166,93 @@ export const Button = styled(TamaguiButton, {
   },
 });
 
-export type ButtonProps = GetProps<typeof Button>;
+export interface ButtonProps
+  extends Omit<GetProps<typeof ButtonFrame>, "icon" | "iconAfter"> {
+  /** Shows a busy state, disables presses, and sets aria-busy. */
+  loading?: boolean;
+  /** Alias for `loading` matching app-starter call sites. */
+  busy?: boolean;
+  /** Optional text shown while loading/busy. */
+  loadingText?: ReactNode;
+  /** Alias for `loadingText` matching app-starter call sites. */
+  busyText?: ReactNode;
+  /** Optional custom spinner node rendered while loading/busy. */
+  spinner?: ReactNode;
+  /** Leading icon slot. */
+  leftIcon?: ReactNode;
+  /** Trailing icon slot. */
+  rightIcon?: ReactNode;
+  /** Tamagui Button icon passthrough. */
+  icon?: GetProps<typeof ButtonFrame>["icon"];
+  /** Tamagui Button iconAfter passthrough. */
+  iconAfter?: GetProps<typeof ButtonFrame>["iconAfter"];
+}
+
+export function Button({
+  loading,
+  busy,
+  loadingText,
+  busyText,
+  spinner,
+  leftIcon,
+  rightIcon,
+  disabled,
+  children,
+  tone = "primary",
+  scale = "md",
+  "aria-busy": ariaBusy,
+  ...rest
+}: ButtonProps) {
+  const isBusy = Boolean(loading ?? busy);
+  const isDisabled = Boolean(disabled) || isBusy;
+  const displayText = isBusy ? (loadingText ?? busyText ?? children) : children;
+  const isLink = tone === "link";
+  const isIconScale = scale === "icon";
+
+  const content =
+    typeof displayText === "string" || typeof displayText === "number" ? (
+      <Text
+        fontFamily="$body"
+        fontWeight="600"
+        fontSize={scale === "sm" ? "$3" : scale === "lg" ? "$5" : "$4"}
+        lineHeight={scale === "sm" ? "$3" : scale === "lg" ? "$5" : "$4"}
+        color="inherit"
+        textDecorationLine={isLink ? "underline" : undefined}
+      >
+        {displayText}
+      </Text>
+    ) : (
+      displayText
+    );
+
+  return (
+    <ButtonFrame
+      tone={tone}
+      scale={scale}
+      disabled={isDisabled}
+      aria-busy={ariaBusy ?? isBusy}
+      aria-disabled={isDisabled}
+      paddingHorizontal={isLink ? 0 : isIconScale ? 0 : undefined}
+      paddingVertical={isLink ? 0 : isIconScale ? 0 : undefined}
+      height={isLink ? "auto" : undefined}
+      {...rest}
+    >
+      {isBusy ? (
+        spinner ?? (
+          <Text
+            fontFamily="$body"
+            fontSize="$3"
+            color="inherit"
+            aria-hidden
+          >
+            ⋯
+          </Text>
+        )
+      ) : (
+        leftIcon
+      )}
+      {isIconScale && isBusy ? null : content}
+      {!isBusy && rightIcon}
+    </ButtonFrame>
+  );
+}
