@@ -2,6 +2,16 @@
 
 All notable changes to `akara-tamagui` are documented in this file.
 
+## [0.4.1] - 2026-12-29
+
+### Fixed
+- **`Button`**: replaced invalid React Native `color="inherit"` on label text and busy fallback spinner with explicit tone-mapped theme tokens (`$primaryForeground`, `$accentInk`, `$dangerForeground`, `$color`), honoring caller `color` overrides.
+
+### Improved
+- Added all `akara-tamagui/native` adapter exports to `tests/types/augmentation.test-d.ts` so CI verifies them under strict `TamaguiCustomConfig` augmentation.
+- Updated `example/App.tsx` to showcase `Button` `primary-bordered` / `link` / `busy` / `scale="icon"`, `Input` `leftIcon`, `Progress` `showLabel`, `Skeleton` `animated`, and `Sheet` `scrollable` + `snapPoints`.
+- Documented the `/native` subpath in `docs/index.html`.
+
 ## [0.4.0] - 2026-12-29
 
 Addresses migration gaps reported in [#15](https://github.com/vivekfyi/akara-tamagui/issues/15) while keeping `react-native` optional for pure web / Next.js builds.

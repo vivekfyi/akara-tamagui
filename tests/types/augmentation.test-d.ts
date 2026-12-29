@@ -37,6 +37,14 @@ import {
   useTheme,
   useToast,
 } from "../../src/index";
+import {
+  NativeAlertDialog,
+  NativeContextMenu,
+  NativeDialog,
+  NativeSelect,
+  NativeSheet,
+  NativeSkeleton,
+} from "../../src/native";
 
 export function verifyStrictThemeAndExports() {
   const theme = useTheme();
@@ -64,6 +72,12 @@ export function verifyStrictThemeAndExports() {
     Input,
     Label,
     ListItem,
+    NativeAlertDialog,
+    NativeContextMenu,
+    NativeDialog,
+    NativeSelect,
+    NativeSheet,
+    NativeSkeleton,
     OTPInput,
     Progress,
     Select,

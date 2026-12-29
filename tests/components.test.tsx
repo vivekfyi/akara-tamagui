@@ -554,9 +554,14 @@ describe("Akara components", () => {
 
     const busyBtn = screen.getByText("Saving...");
     expect(busyBtn.closest('[aria-busy="true"]')).toBeTruthy();
+    expect(busyBtn.getAttribute("style") ?? "").not.toContain("color: inherit");
     fireEvent.click(busyBtn);
     expect(onPress).not.toHaveBeenCalled();
 
+    const actionText = screen.getByText("Action");
+    expect(actionText.getAttribute("style") ?? "").not.toContain(
+      "color: inherit",
+    );
     expect(screen.getByTestId("left-icon")).toBeTruthy();
     expect(screen.getByTestId("right-icon")).toBeTruthy();
     expect(screen.getByText("Forgot password?")).toBeTruthy();
