@@ -1,6 +1,6 @@
-# Tamagui Kit — Example Fixture
+# Akara — Example Fixture
 
-Minimal Expo (iOS, Android, and web) app showcasing all components exported by `tamagui-kit` in light and dark themes.
+Minimal Expo (iOS, Android, and web) app showcasing all components exported by `akara-tamagui` in light and dark themes.
 
 ## Run locally
 

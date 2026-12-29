@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "Tamagui Kit Example",
-    "slug": "tamagui-kit-example",
+    "name": "Akara Example",
+    "slug": "akara-tamagui-example",
     "version": "0.1.0",
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",

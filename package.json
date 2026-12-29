@@ -1,15 +1,15 @@
 {
-  "name": "tamagui-kit",
+  "name": "akara-tamagui",
   "version": "0.2.0",
-  "description": "Open-source Tamagui UI foundations for Expo apps targeting iOS, Android, and web.",
+  "description": "Akara design system for Expo apps targeting iOS, Android, and web — implemented with Tamagui.",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/vivekfyi/tamagui-kit.git"
+    "url": "https://github.com/vivekfyi/akara-tamagui.git"
   },
-  "homepage": "https://vivekfyi.github.io/tamagui-kit/",
+  "homepage": "https://vivekfyi.github.io/akara-tamagui/",
   "bugs": {
-    "url": "https://github.com/vivekfyi/tamagui-kit/issues"
+    "url": "https://github.com/vivekfyi/akara-tamagui/issues"
   },
   "keywords": [
     "tamagui",

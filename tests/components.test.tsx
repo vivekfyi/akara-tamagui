@@ -39,7 +39,7 @@ function renderWithTheme(
   );
 }
 
-describe("Tamagui Kit components", () => {
+describe("Akara components", () => {
   it.each(["light", "dark"] as const)(
     "renders all core components in %s theme without throwing",
     (scheme) => {
