@@ -263,7 +263,7 @@ export function ContextMenu({
             cancelLabel !== undefined && cancelLabel !== null ? (
               <Button
                 tone="outline"
-                scale="sm"
+                controlSize="sm"
                 fullWidth
                 onPress={() => setOpen(false)}
               >

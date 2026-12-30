@@ -30,7 +30,7 @@ export const CardSurface = styled(View, {
         elevation: 4,
       },
     },
-    inset: {
+    paddingPreset: {
       none: {
         padding: 0,
       },
@@ -67,7 +67,7 @@ export const CardSurface = styled(View, {
   } as const,
   defaultVariants: {
     variant: "default",
-    inset: "md",
+    paddingPreset: "md",
   },
 });
 

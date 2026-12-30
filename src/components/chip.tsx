@@ -24,7 +24,7 @@ const ChipFrame = styled(View, {
     outlineOffset: 2,
   },
   variants: {
-    scale: {
+    controlSize: {
       sm: {
         paddingHorizontal: "$2",
         paddingVertical: "$1",
@@ -92,7 +92,7 @@ const ChipFrame = styled(View, {
     },
   } as const,
   defaultVariants: {
-    scale: "md",
+    controlSize: "md",
     appearance: "default-unselected",
   },
 });
@@ -109,7 +109,7 @@ export interface ChipProps
   selected?: boolean;
   onSelectedChange?: (selected: boolean) => void;
   tone?: ChipTone;
-  scale?: ChipScale;
+  controlSize?: ChipScale;
   leading?: ReactNode;
   trailing?: ReactNode;
   onRemove?: () => void;
@@ -123,7 +123,7 @@ export function Chip({
   onSelectedChange,
   onPress,
   tone = "default",
-  scale = "md",
+  controlSize = "md",
   leading,
   trailing,
   onRemove,
@@ -158,7 +158,7 @@ export function Chip({
 
   return (
     <ChipFrame
-      scale={scale}
+      controlSize={controlSize}
       appearance={appearance}
       disabled={disabled}
       role={role ?? "button"}
@@ -173,8 +173,8 @@ export function Chip({
       {isPrimitiveChild ? (
         <Text
           fontFamily="$body"
-          fontSize={scale === "sm" ? "$2" : "$3"}
-          lineHeight={scale === "sm" ? "$2" : "$3"}
+          fontSize={controlSize === "sm" ? "$2" : "$3"}
+          lineHeight={controlSize === "sm" ? "$2" : "$3"}
           fontWeight="600"
           color={textColor}
           numberOfLines={1}
@@ -207,8 +207,8 @@ export function Chip({
         >
           <Text
             fontFamily="$body"
-            fontSize={scale === "sm" ? "$2" : "$3"}
-            lineHeight={scale === "sm" ? "$2" : "$3"}
+            fontSize={controlSize === "sm" ? "$2" : "$3"}
+            lineHeight={controlSize === "sm" ? "$2" : "$3"}
             fontWeight="700"
             color={textColor}
           >

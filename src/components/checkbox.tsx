@@ -22,7 +22,7 @@ const CheckboxFrame = styled(View, {
     outlineOffset: 2,
   },
   variants: {
-    scale: {
+    controlSize: {
       sm: {
         width: 18,
         height: 18,
@@ -65,7 +65,7 @@ const CheckboxFrame = styled(View, {
     },
   } as const,
   defaultVariants: {
-    scale: "md",
+    controlSize: "md",
     active: false,
   },
 });
@@ -79,7 +79,7 @@ export interface CheckboxProps
   defaultChecked?: boolean;
   indeterminate?: boolean;
   onCheckedChange?: (checked: boolean) => void;
-  scale?: CheckboxScale;
+  controlSize?: CheckboxScale;
   invalid?: boolean;
   disabled?: boolean;
   label?: ReactNode;
@@ -90,7 +90,7 @@ export function Checkbox({
   defaultChecked = false,
   indeterminate = false,
   onCheckedChange,
-  scale = "md",
+  controlSize = "md",
   invalid = false,
   disabled = false,
   label,
@@ -121,13 +121,13 @@ export function Checkbox({
     }
   };
 
-  const checkWidth = scale === "sm" ? 9 : 11;
-  const checkHeight = scale === "sm" ? 5 : 6;
-  const dashWidth = scale === "sm" ? 8 : 10;
+  const checkWidth = controlSize === "sm" ? 9 : 11;
+  const checkHeight = controlSize === "sm" ? 5 : 6;
+  const dashWidth = controlSize === "sm" ? 8 : 10;
 
   const control = (
     <CheckboxFrame
-      scale={scale}
+      controlSize={controlSize}
       active={isActive}
       invalid={invalid}
       disabled={disabled}

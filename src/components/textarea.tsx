@@ -1,8 +1,9 @@
 import { TextArea as TamaguiTextArea } from "@tamagui/input";
-import { styled, type GetProps } from "@tamagui/core";
+import { isWeb, styled, type GetProps } from "@tamagui/core";
 
 export const TextArea = styled(TamaguiTextArea, {
   name: "StarterTextArea",
+  unstyled: true,
   fontFamily: "$body",
   backgroundColor: "$surface",
   borderColor: "$borderColor",
@@ -13,6 +14,9 @@ export const TextArea = styled(TamaguiTextArea, {
   fontSize: "$4",
   lineHeight: "$4",
   minHeight: 96,
+  minWidth: 0,
+  outlineWidth: 0,
+  ...(isWeb ? { tabIndex: 0 } : { focusable: true }),
   paddingHorizontal: "$4",
   paddingVertical: "$3",
   textAlignVertical: "top",
@@ -34,7 +38,7 @@ export const TextArea = styled(TamaguiTextArea, {
     outlineOffset: 1,
   },
   variants: {
-    scale: {
+    controlSize: {
       sm: {
         minHeight: 72,
         paddingHorizontal: "$3",
@@ -90,7 +94,7 @@ export const TextArea = styled(TamaguiTextArea, {
     },
   } as const,
   defaultVariants: {
-    scale: "md",
+    controlSize: "md",
   },
 });
 

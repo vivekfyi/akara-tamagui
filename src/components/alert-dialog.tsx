@@ -67,7 +67,7 @@ export function AlertDialog({
         <>
           <Button
             tone="outline"
-            scale="sm"
+            controlSize="sm"
             disabled={cancelDisabled}
             onPress={handleCancel}
             {...cancelProps}
@@ -76,7 +76,7 @@ export function AlertDialog({
           </Button>
           <Button
             tone={tone === "destructive" ? "destructive" : "primary"}
-            scale="sm"
+            controlSize="sm"
             disabled={confirmDisabled}
             onPress={handleConfirm}
             {...confirmProps}

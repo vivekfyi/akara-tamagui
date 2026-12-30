@@ -11,7 +11,7 @@ const ListItemFrame = styled(XStack, {
   backgroundColor: "transparent",
   borderRadius: "$3",
   variants: {
-    inset: {
+    paddingPreset: {
       sm: {
         paddingHorizontal: "$3",
         paddingVertical: "$2",
@@ -55,7 +55,7 @@ const ListItemFrame = styled(XStack, {
     },
   } as const,
   defaultVariants: {
-    inset: "md",
+    paddingPreset: "md",
   },
 });
 

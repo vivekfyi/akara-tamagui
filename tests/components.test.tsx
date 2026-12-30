@@ -79,7 +79,7 @@ describe("Akara components", () => {
             <Text variant="title">Dashboard</Text>
           </XStack>
 
-          <CardSurface variant="elevated" inset="md">
+          <CardSurface variant="elevated" paddingPreset="md">
             <Text variant="heading">Overview</Text>
             <Text variant="body">Ready to ship.</Text>
             <Text variant="label">Label text</Text>
@@ -531,7 +531,7 @@ describe("Akara components", () => {
     }
   });
 
-  it("supports Button busy/loading text, icon slots, link tone, primary-bordered, and icon scale", () => {
+  it("supports Button busy/loading text, icon slots, link tone, primary-bordered, and icon controlSize", () => {
     const onPress = vi.fn();
     renderWithTheme(
       <>
@@ -546,7 +546,7 @@ describe("Akara components", () => {
           Action
         </Button>
         <Button tone="link">Forgot password?</Button>
-        <Button scale="icon" aria-label="Close">
+        <Button controlSize="icon" aria-label="Close">
           ×
         </Button>
       </>,
@@ -566,6 +566,62 @@ describe("Akara components", () => {
     expect(screen.getByTestId("right-icon")).toBeTruthy();
     expect(screen.getByText("Forgot password?")).toBeTruthy();
     expect(screen.getByRole("button", { name: "Close" })).toBeTruthy();
+  });
+
+  it("applies Button controlSize without @tamagui/button size='$true' collapse or scale transform (#18, #19)", () => {
+    renderWithTheme(
+      <>
+        <Button controlSize="sm" tone="primary">
+          Small
+        </Button>
+        <Button controlSize="md" tone="primary">
+          Medium
+        </Button>
+        <Button controlSize="lg" tone="primary">
+          Send code
+        </Button>
+        <Button controlSize="icon" tone="outline" aria-label="Plus">
+          +
+        </Button>
+        <Input controlSize="lg" placeholder="Large input" />
+        <TextArea controlSize="lg" placeholder="Large textarea" />
+        <CardSurface paddingPreset="lg" data-testid="padded-card">
+          Card body
+        </CardSurface>
+      </>,
+    );
+
+    const lgButton = screen.getByRole("button", { name: "Send code" });
+    const lgClasses = lgButton.className;
+    const lgStyle = lgButton.getAttribute("style") ?? "";
+    expect(lgClasses).not.toContain("_h-t-size-true");
+    expect(lgClasses).not.toContain("_pr-t-space-tru");
+    expect(lgClasses).not.toContain("_pl-t-space-tru");
+    expect(lgStyle).not.toMatch(/scale\s*\(\s*(sm|md|lg|icon)\s*\)/);
+    expect(lgClasses).toContain("_h-56px");
+    expect(lgClasses).toContain("_btlr-");
+
+    const smButton = screen.getByRole("button", { name: "Small" });
+    expect(smButton.className).toContain("_h-36px");
+
+    const mdButton = screen.getByRole("button", { name: "Medium" });
+    expect(mdButton.className).toContain("_h-48px");
+
+    const iconButton = screen.getByRole("button", { name: "Plus" });
+    expect(iconButton.className).toContain("_h-40px");
+    expect(iconButton.className).toContain("_w-40px");
+
+    const lgInput = screen.getByPlaceholderText("Large input");
+    expect(lgInput.className).not.toContain("_h-t-size-true");
+    expect(lgInput.className).toContain("_h-56px");
+
+    const lgTextArea = screen.getByPlaceholderText("Large textarea");
+    expect(lgTextArea.className).not.toContain("_h-t-size-true");
+    expect(lgTextArea.className).toContain("_mih-128px");
+
+    const card = screen.getByTestId("padded-card");
+    expect(card.getAttribute("style") ?? "").not.toContain("inset:");
+    expect(card.className).not.toContain("_inset-");
   });
 
   it("renders Input leftIcon and rightIcon slots", () => {

@@ -2,6 +2,22 @@
 
 All notable changes to `akara-tamagui` are documented in this file.
 
+## [0.5.0] - 2026-12-30
+
+Fixes [#19](https://github.com/vivekfyi/akara-tamagui/issues/19) (Android Fabric blank-screen crash) and [#18](https://github.com/vivekfyi/akara-tamagui/issues/18) (`Button` collapsing to `16px` height).
+
+### Breaking Changes
+- Renamed `scale` variant/prop to **`controlSize`** across `Avatar`, `Badge`, `Button`, `Checkbox`, `Chip`, `Input`, `OTPInput`, `Progress`, `Select`, `Switch`, and `TextArea`. `scale` collides with Tamagui's `stylePropsTransform.scale`, causing Tamagui to ignore the variant on web and emit `transform: [{ scale: "md" }]`, which crashes Android Fabric (`UnexpectedNativeTypeException`).
+- Renamed `inset` variant/prop to **`paddingPreset`** on `CardSurface` and `ListItem` (`inset` collides with Tamagui's `validStyles.inset`).
+- Existing TypeScript union aliases (`AvatarScale`, `BadgeScale`, `CheckboxScale`, `ChipScale`, `OTPInputScale`, `ProgressScale`, `SelectScale`, `SwitchScale`) are retained for type-import compatibility.
+
+### Fixed
+- **`Button`**, **`Input`**, and **`TextArea`**: Enabled `unstyled: true` in `defaultVariants` with explicit layout/focus base styles so `@tamagui/button` and `@tamagui/input` no longer apply `size: "$true"` (which resolved height/padding to `tokens.size.true = 16`).
+- **`Button`**: Replaced explicit `undefined` overrides for `height`, `paddingHorizontal`, and `paddingVertical` with conditional spreads so `controlSize` and `tone="link"` variants apply cleanly.
+
+### Added
+- **`scripts/check-variants.mjs`** (`npm run check:variants`, wired into `prepublishOnly` and CI): AST-based check asserting no `styled()` variant key in `src/` collides with `@tamagui/helpers` style props or `src/config.ts` shorthands.
+
 ## [0.4.1] - 2026-12-29
 
 ### Fixed
