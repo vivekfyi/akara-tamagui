@@ -2,6 +2,16 @@
 
 All notable changes to `akara-tamagui` are documented in this file.
 
+## [0.5.1] - 2026-12-30
+
+Fixes [#22](https://github.com/vivekfyi/akara-tamagui/issues/22) and [#21](https://github.com/vivekfyi/akara-tamagui/issues/21) (theme colors falling back to transparent / `#000000` on Android Fabric).
+
+### Fixed
+- **`src/config.ts`**: Populated `themes.light` and `themes.dark` with concrete color strings (`#...` / `rgba(...)`) shared from a `colorValues` palette instead of `"$...Light"` / `"$...Dark"` string references. Tamagui's native `getTokenForKey` only resolves theme entries one level deep, so indirect `$token` strings failed on Android Fabric across `Sheet`, `SheetBackdrop`, `Alert`, `Avatar`, `Text`, `Toast`, and `Button` label text.
+
+### Tests
+- Added a regression test in `tests/components.test.tsx` asserting every entry in `tamaguiConfig.themes.light` and `tamaguiConfig.themes.dark` is a concrete color string (no `"$"` references) and resolves in one pass via `getTokenForKey`.
+
 ## [0.5.0] - 2026-12-30
 
 Fixes [#19](https://github.com/vivekfyi/akara-tamagui/issues/19) (Android Fabric blank-screen crash) and [#18](https://github.com/vivekfyi/akara-tamagui/issues/18) (`Button` collapsing to `16px` height).

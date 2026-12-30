@@ -1,3 +1,4 @@
+import { getTokenForKey } from "@tamagui/core";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { describe, expect, it, vi } from "vitest";
@@ -715,5 +716,49 @@ describe("Akara components", () => {
     fireEvent.click(screen.getByText("Show toast"));
     expect(renderPortal).toHaveBeenCalled();
     expect(screen.getByTestId("toast-portal")).toBeTruthy();
+  });
+
+  it("uses concrete color strings in themes so Tamagui native resolves in one pass (#22, #21)", () => {
+    const concreteColor = /^(#[0-9a-fA-F]{6}|rgba?\([^)]+\))$/;
+
+    for (const [themeName, theme] of Object.entries(tamaguiConfig.themes)) {
+      const entries = Object.entries(theme);
+      expect(entries.length).toBeGreaterThan(0);
+      for (const [key, entry] of entries) {
+        const val = String((entry as { val?: unknown })?.val ?? entry);
+        expect(
+          val.startsWith("$"),
+          `theme "${themeName}".${key} must not be a $token reference (got ${val})`,
+        ).toBe(false);
+        expect(
+          val,
+          `theme "${themeName}".${key} must be a concrete color string`,
+        ).toMatch(concreteColor);
+      }
+
+      const probes: Array<[string, string]> = [
+        ["backgroundColor", "$surface"],
+        ["backgroundColor", "$muted"],
+        ["backgroundColor", "$primary"],
+        ["backgroundColor", "$overlay"],
+        ["borderColor", "$borderColor"],
+        ["color", "$color"],
+        ["color", "$primaryForeground"],
+        ["color", "$mutedForeground"],
+      ];
+
+      for (const [prop, token] of probes) {
+        const resolved = getTokenForKey(
+          prop,
+          token,
+          { resolveValues: "value" },
+          { theme, conf: tamaguiConfig },
+        );
+        expect(
+          String(resolved),
+          `${themeName} ${prop}=${token} should resolve to a concrete color`,
+        ).toMatch(concreteColor);
+      }
+    }
   });
 });
