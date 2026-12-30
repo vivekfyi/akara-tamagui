@@ -15,7 +15,7 @@ const OTPSlot = styled(View, {
   borderWidth: 1,
   borderRadius: "$3",
   variants: {
-    scale: {
+    controlSize: {
       sm: {
         width: 40,
         height: 44,
@@ -51,7 +51,7 @@ const OTPSlot = styled(View, {
     },
   } as const,
   defaultVariants: {
-    scale: "md",
+    controlSize: "md",
   },
 });
 
@@ -72,7 +72,7 @@ export interface OTPInputProps
   secureTextEntry?: boolean;
   invalid?: boolean;
   disabled?: boolean;
-  scale?: OTPInputScale;
+  controlSize?: OTPInputScale;
   autoFocus?: boolean;
   inputProps?: Omit<
     InputProps,
@@ -100,7 +100,7 @@ export function OTPInput({
   secureTextEntry = false,
   invalid = false,
   disabled = false,
-  scale = "md",
+  controlSize = "md",
   autoFocus = false,
   "aria-label": ariaLabel = "One-time verification code",
   inputProps,
@@ -152,7 +152,7 @@ export function OTPInput({
         return (
           <OTPSlot
             key={index}
-            scale={scale}
+            controlSize={controlSize}
             focused={isFocused && !disabled && index === activeIndex}
             invalid={invalid}
             disabled={disabled}
@@ -160,8 +160,8 @@ export function OTPInput({
           >
             <Text
               fontFamily="$mono"
-              fontSize={otpFontSizeMap[scale]}
-              lineHeight={otpFontSizeMap[scale]}
+              fontSize={otpFontSizeMap[controlSize]}
+              lineHeight={otpFontSizeMap[controlSize]}
               fontWeight="700"
               color={invalid ? "$danger" : "$color"}
             >

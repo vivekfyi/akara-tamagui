@@ -41,7 +41,7 @@ const BadgeFrame = styled(View, {
         backgroundColor: "$infoSoft",
       },
     },
-    scale: {
+    controlSize: {
       sm: {
         paddingHorizontal: "$2",
         paddingVertical: 2,
@@ -54,7 +54,7 @@ const BadgeFrame = styled(View, {
   } as const,
   defaultVariants: {
     tone: "neutral",
-    scale: "md",
+    controlSize: "md",
   },
 });
 
@@ -69,14 +69,14 @@ const badgeTextColorMap: Record<BadgeTone, string> = {
 
 export interface BadgeProps extends Omit<GetProps<typeof BadgeFrame>, "children"> {
   tone?: BadgeTone;
-  scale?: BadgeScale;
+  controlSize?: BadgeScale;
   leading?: ReactNode;
   children: ReactNode;
 }
 
 export function Badge({
   tone = "neutral",
-  scale = "md",
+  controlSize = "md",
   leading,
   children,
   ...rest
@@ -85,13 +85,13 @@ export function Badge({
     typeof children === "string" || typeof children === "number";
 
   return (
-    <BadgeFrame tone={tone} scale={scale} {...rest}>
+    <BadgeFrame tone={tone} controlSize={controlSize} {...rest}>
       {leading}
       {isPrimitiveChild ? (
         <Text
           fontFamily="$body"
-          fontSize={scale === "sm" ? "$1" : "$2"}
-          lineHeight={scale === "sm" ? "$1" : "$2"}
+          fontSize={controlSize === "sm" ? "$1" : "$2"}
+          lineHeight={controlSize === "sm" ? "$1" : "$2"}
           fontWeight="600"
           color={badgeTextColorMap[tone]}
         >

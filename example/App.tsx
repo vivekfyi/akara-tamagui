@@ -83,7 +83,7 @@ function Showcase({
               <Text variant="title">Akara</Text>
               <Text variant="muted">iOS, Android, and web fixture</Text>
             </YStack>
-            <Button tone="outline" scale="sm" onPress={onToggleScheme}>
+            <Button tone="outline" controlSize="sm" onPress={onToggleScheme}>
               {scheme === "dark" ? "Light mode" : "Dark mode"}
             </Button>
           </XStack>
@@ -91,14 +91,14 @@ function Showcase({
           <CardSurface variant="elevated" gap="$3">
             <Text variant="heading">Actions</Text>
             <XStack flexWrap="wrap" gap="$2" alignItems="center">
-              <Button tone="primary" scale="sm">Primary</Button>
-              <Button tone="primary-bordered" scale="sm">Bordered</Button>
-              <Button tone="secondary" scale="sm">Secondary</Button>
-              <Button tone="outline" scale="sm">Outline</Button>
-              <Button tone="ghost" scale="sm">Ghost</Button>
-              <Button tone="destructive" scale="sm">Delete</Button>
-              <Button tone="primary" scale="sm" busy busyText="Saving...">Save</Button>
-              <Button tone="outline" scale="icon" aria-label="Add">+</Button>
+              <Button tone="primary" controlSize="sm">Primary</Button>
+              <Button tone="primary-bordered" controlSize="sm">Bordered</Button>
+              <Button tone="secondary" controlSize="sm">Secondary</Button>
+              <Button tone="outline" controlSize="sm">Outline</Button>
+              <Button tone="ghost" controlSize="sm">Ghost</Button>
+              <Button tone="destructive" controlSize="sm">Delete</Button>
+              <Button tone="primary" controlSize="sm" busy busyText="Saving...">Save</Button>
+              <Button tone="outline" controlSize="icon" aria-label="Add">+</Button>
               <Button tone="link">Link action</Button>
             </XStack>
             <XStack flexWrap="wrap" gap="$2" alignItems="center">
@@ -120,7 +120,7 @@ function Showcase({
               <ContextMenu
                 aria-label="More actions"
                 trigger={
-                  <Button tone="outline" scale="sm">
+                  <Button tone="outline" controlSize="sm">
                     Menu ▾
                   </Button>
                 }
@@ -216,7 +216,7 @@ function Showcase({
             <Text variant="heading">Feedback &amp; Identity</Text>
             <YStack gap="$2">
               <Progress value={68} showLabel labelPosition="top" aria-label="Setup progress" />
-              <Progress value={100} tone="success" scale="sm" showLabel aria-label="Complete" />
+              <Progress value={100} tone="success" controlSize="sm" showLabel aria-label="Complete" />
             </YStack>
             <XStack flexWrap="wrap" gap="$2">
               <Badge tone="neutral">Neutral</Badge>
@@ -233,7 +233,7 @@ function Showcase({
               leading={<Avatar name="Alex Morgan" tone="accent" />}
               title="Alex Morgan"
               subtitle="Product designer · Owner"
-              trailing={<Badge tone="success" scale="sm">Online</Badge>}
+              trailing={<Badge tone="success" controlSize="sm">Online</Badge>}
               onPress={() => setSheetOpen(true)}
             />
           </CardSurface>
@@ -247,18 +247,18 @@ function Showcase({
               </Tabs.List>
               <Tabs.Content value="overlays" gap="$2">
                 <XStack flexWrap="wrap" gap="$2">
-                  <Button tone="secondary" scale="sm" onPress={() => setDialogOpen(true)}>
+                  <Button tone="secondary" controlSize="sm" onPress={() => setDialogOpen(true)}>
                     Dialog
                   </Button>
-                  <Button tone="destructive" scale="sm" onPress={() => setAlertDialogOpen(true)}>
+                  <Button tone="destructive" controlSize="sm" onPress={() => setAlertDialogOpen(true)}>
                     AlertDialog
                   </Button>
-                  <Button tone="outline" scale="sm" onPress={() => setSheetOpen(true)}>
+                  <Button tone="outline" controlSize="sm" onPress={() => setSheetOpen(true)}>
                     Sheet
                   </Button>
                   <Button
                     tone="ghost"
-                    scale="sm"
+                    controlSize="sm"
                     onPress={() =>
                       toast.show({
                         tone: "info",
@@ -282,7 +282,7 @@ function Showcase({
                 <EmptyState
                   title="Nothing here yet"
                   description="Create your first item to see it listed."
-                  action={<Button scale="sm">Create item</Button>}
+                  action={<Button controlSize="sm">Create item</Button>}
                 />
               </Tabs.Content>
             </Tabs>
@@ -297,10 +297,10 @@ function Showcase({
         description="This lightweight overlay supports backdrop dismiss and web Escape."
         footer={
           <>
-            <Button tone="ghost" scale="sm" onPress={() => setDialogOpen(false)}>
+            <Button tone="ghost" controlSize="sm" onPress={() => setDialogOpen(false)}>
               Cancel
             </Button>
-            <Button tone="primary" scale="sm" onPress={() => setDialogOpen(false)}>
+            <Button tone="primary" controlSize="sm" onPress={() => setDialogOpen(false)}>
               Save
             </Button>
           </>
@@ -327,7 +327,7 @@ function Showcase({
         title="Workspace member"
         description="Tap the handle to resize or manage permissions for Alex Morgan."
         footer={
-          <Button tone="primary" scale="sm" onPress={() => setSheetOpen(false)}>
+          <Button tone="primary" controlSize="sm" onPress={() => setSheetOpen(false)}>
             Done
           </Button>
         }

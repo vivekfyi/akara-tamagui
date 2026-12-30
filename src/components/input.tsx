@@ -1,9 +1,10 @@
 import { Input as TamaguiInput } from "@tamagui/input";
-import { View, styled, type GetProps } from "@tamagui/core";
+import { View, isWeb, styled, type GetProps } from "@tamagui/core";
 import { useState, type ReactNode, type Ref } from "react";
 
 const InputFrame = styled(TamaguiInput, {
   name: "StarterInput",
+  unstyled: true,
   fontFamily: "$body",
   backgroundColor: "$surface",
   borderColor: "$borderColor",
@@ -14,6 +15,9 @@ const InputFrame = styled(TamaguiInput, {
   fontSize: "$4",
   height: 48,
   paddingHorizontal: "$4",
+  minWidth: 0,
+  outlineWidth: 0,
+  ...(isWeb ? { tabIndex: 0 } : { focusable: true }),
   hoverStyle: {
     borderColor: "$borderColorHover",
   },
@@ -32,7 +36,7 @@ const InputFrame = styled(TamaguiInput, {
     outlineOffset: 1,
   },
   variants: {
-    scale: {
+    controlSize: {
       sm: {
         height: 36,
         paddingHorizontal: "$3",
@@ -82,7 +86,7 @@ const InputFrame = styled(TamaguiInput, {
     },
   } as const,
   defaultVariants: {
-    scale: "md",
+    controlSize: "md",
   },
 });
 
@@ -100,7 +104,7 @@ const InputGroup = styled(View, {
     borderColor: "$borderColorHover",
   },
   variants: {
-    scale: {
+    controlSize: {
       sm: {
         height: 36,
       },
@@ -139,7 +143,7 @@ const InputGroup = styled(View, {
     },
   } as const,
   defaultVariants: {
-    scale: "md",
+    controlSize: "md",
   },
 });
 
@@ -156,7 +160,7 @@ export function Input({
   ref,
   leftIcon,
   rightIcon,
-  scale = "md",
+  controlSize = "md",
   invalid,
   disabled,
   onFocus,
@@ -169,7 +173,7 @@ export function Input({
     return (
       <InputFrame
         ref={ref}
-        scale={scale}
+        controlSize={controlSize}
         invalid={invalid}
         disabled={disabled}
         onFocus={onFocus}
@@ -181,7 +185,7 @@ export function Input({
 
   return (
     <InputGroup
-      scale={scale}
+      controlSize={controlSize}
       focused={focused}
       invalid={invalid}
       disabled={disabled}
@@ -189,7 +193,7 @@ export function Input({
       {leftIcon}
       <InputFrame
         ref={ref}
-        scale={scale}
+        controlSize={controlSize}
         invalid={invalid}
         disabled={disabled}
         flex={1}

@@ -13,7 +13,7 @@ const AvatarFrame = styled(View, {
   justifyContent: "center",
   flexShrink: 0,
   variants: {
-    scale: {
+    controlSize: {
       sm: {
         width: 28,
         height: 28,
@@ -44,7 +44,7 @@ const AvatarFrame = styled(View, {
     },
   } as const,
   defaultVariants: {
-    scale: "md",
+    controlSize: "md",
     tone: "accent",
   },
 });
@@ -74,7 +74,7 @@ export interface AvatarProps extends Omit<GetProps<typeof AvatarFrame>, "childre
   initials?: string;
   /** Optional custom image node (e.g. expo-image, React Native Image, or web img). */
   media?: ReactNode;
-  scale?: AvatarScale;
+  controlSize?: AvatarScale;
   tone?: AvatarTone;
 }
 
@@ -82,7 +82,7 @@ export function Avatar({
   name,
   initials,
   media,
-  scale = "md",
+  controlSize = "md",
   tone = "accent",
   "aria-label": ariaLabel,
   ...rest
@@ -93,7 +93,7 @@ export function Avatar({
 
   return (
     <AvatarFrame
-      scale={scale}
+      controlSize={controlSize}
       tone={tone}
       role="img"
       aria-label={label}
@@ -102,8 +102,8 @@ export function Avatar({
       {media ?? (
         <Text
           fontFamily="$body"
-          fontSize={avatarFontSizeMap[scale]}
-          lineHeight={avatarFontSizeMap[scale]}
+          fontSize={avatarFontSizeMap[controlSize]}
+          lineHeight={avatarFontSizeMap[controlSize]}
           fontWeight="700"
           color={avatarTextColorMap[tone]}
         >

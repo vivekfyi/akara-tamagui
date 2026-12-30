@@ -39,7 +39,7 @@ const SelectTrigger = styled(View, {
     outlineOffset: 1,
   },
   variants: {
-    scale: {
+    controlSize: {
       sm: {
         height: 36,
         paddingHorizontal: "$3",
@@ -81,7 +81,7 @@ const SelectTrigger = styled(View, {
     },
   } as const,
   defaultVariants: {
-    scale: "md",
+    controlSize: "md",
   },
 });
 
@@ -160,7 +160,7 @@ export interface SelectProps<Value extends string = string>
   label?: ReactNode;
   placeholder?: string;
   emptyText?: string;
-  scale?: SelectScale;
+  controlSize?: SelectScale;
   /** Use "sheet" to avoid clipping inside native ScrollView/FlatList containers. */
   presentation?: SelectPresentation;
   sheetProps?: Omit<SheetProps, "open" | "onOpenChange" | "children">;
@@ -184,7 +184,7 @@ export function Select<Value extends string = string>({
   label,
   placeholder = "Select an option",
   emptyText = "No options",
-  scale = "md",
+  controlSize = "md",
   presentation = "inline",
   sheetProps,
   invalid = false,
@@ -333,7 +333,7 @@ export function Select<Value extends string = string>({
 
   const trigger = (
     <SelectTrigger
-      scale={scale}
+      controlSize={controlSize}
       open={isOpen}
       invalid={invalid}
       disabled={disabled}
@@ -350,8 +350,8 @@ export function Select<Value extends string = string>({
     >
       <Text
         fontFamily="$body"
-        fontSize={triggerFontSizeMap[scale]}
-        lineHeight={triggerFontSizeMap[scale]}
+        fontSize={triggerFontSizeMap[controlSize]}
+        lineHeight={triggerFontSizeMap[controlSize]}
         color={selectedOption ? "$color" : "$placeholderColor"}
         numberOfLines={1}
         flex={1}

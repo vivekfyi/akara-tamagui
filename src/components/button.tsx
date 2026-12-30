@@ -5,11 +5,19 @@ import { Text } from "./text";
 
 export const ButtonFrame = styled(TamaguiButton, {
   name: "StarterButton",
+  justifyContent: "center",
+  alignItems: "center",
+  flexWrap: "nowrap",
+  flexDirection: "row",
   borderRadius: "$3",
   borderWidth: 1,
+  borderColor: "transparent",
   fontWeight: "600",
   height: 48,
   gap: "$2",
+  "$platform-web": {
+    cursor: "pointer",
+  },
   focusVisibleStyle: {
     outlineColor: "$focusRing",
     outlineStyle: "solid",
@@ -130,7 +138,7 @@ export const ButtonFrame = styled(TamaguiButton, {
         },
       },
     },
-    scale: {
+    controlSize: {
       // On native, pass hitSlop={{ top: 4, bottom: 4 }} for small buttons to keep a 44pt+ touch target.
       sm: {
         height: 36,
@@ -162,7 +170,7 @@ export const ButtonFrame = styled(TamaguiButton, {
   } as const,
   defaultVariants: {
     tone: "primary",
-    scale: "md",
+    controlSize: "md",
   },
 });
 
@@ -209,7 +217,7 @@ export function Button({
   disabled,
   children,
   tone = "primary",
-  scale = "md",
+  controlSize = "md",
   color,
   "aria-busy": ariaBusy,
   ...rest
@@ -218,7 +226,7 @@ export function Button({
   const isDisabled = Boolean(disabled) || isBusy;
   const displayText = isBusy ? (loadingText ?? busyText ?? children) : children;
   const isLink = tone === "link";
-  const isIconScale = scale === "icon";
+  const isIconSize = controlSize === "icon";
   const resolvedColor = color ?? buttonTextColorMap[tone];
 
   const content =
@@ -226,8 +234,8 @@ export function Button({
       <Text
         fontFamily="$body"
         fontWeight="600"
-        fontSize={scale === "sm" ? "$3" : scale === "lg" ? "$5" : "$4"}
-        lineHeight={scale === "sm" ? "$3" : scale === "lg" ? "$5" : "$4"}
+        fontSize={controlSize === "sm" ? "$3" : controlSize === "lg" ? "$5" : "$4"}
+        lineHeight={controlSize === "sm" ? "$3" : controlSize === "lg" ? "$5" : "$4"}
         color={resolvedColor}
         textDecorationLine={isLink ? "underline" : undefined}
       >
@@ -240,14 +248,16 @@ export function Button({
   return (
     <ButtonFrame
       tone={tone}
-      scale={scale}
+      controlSize={controlSize}
       color={resolvedColor}
       disabled={isDisabled}
       aria-busy={ariaBusy ?? isBusy}
       aria-disabled={isDisabled}
-      paddingHorizontal={isLink ? 0 : isIconScale ? 0 : undefined}
-      paddingVertical={isLink ? 0 : isIconScale ? 0 : undefined}
-      height={isLink ? "auto" : undefined}
+      {...(isLink
+        ? { height: "auto", paddingHorizontal: 0, paddingVertical: 0 }
+        : isIconSize
+          ? { paddingHorizontal: 0, paddingVertical: 0 }
+          : null)}
       {...rest}
     >
       {isBusy ? (
@@ -264,7 +274,7 @@ export function Button({
       ) : (
         leftIcon
       )}
-      {isIconScale && isBusy ? null : content}
+      {isIconSize && isBusy ? null : content}
       {!isBusy && rightIcon}
     </ButtonFrame>
   );

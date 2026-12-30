@@ -13,7 +13,7 @@ const ProgressTrack = styled(View, {
   backgroundColor: "$muted",
   overflow: "hidden",
   variants: {
-    scale: {
+    controlSize: {
       sm: {
         height: 4,
       },
@@ -26,7 +26,7 @@ const ProgressTrack = styled(View, {
     },
   } as const,
   defaultVariants: {
-    scale: "md",
+    controlSize: "md",
   },
 });
 
@@ -63,7 +63,7 @@ export interface ProgressProps
   value: number;
   max?: number;
   tone?: ProgressTone;
-  scale?: ProgressScale;
+  controlSize?: ProgressScale;
   /** Displays a formatted percentage readout alongside the bar. */
   showLabel?: boolean;
   /** Placement of the percentage label when `showLabel` is true. */
@@ -76,7 +76,7 @@ export function Progress({
   value,
   max = 100,
   tone = "primary",
-  scale = "md",
+  controlSize = "md",
   showLabel = false,
   labelPosition = "inline",
   formatLabel = (_value, _max, percent) => `${Math.round(percent)}%`,
@@ -89,7 +89,7 @@ export function Progress({
 
   const track = (
     <ProgressTrack
-      scale={scale}
+      controlSize={controlSize}
       role="progressbar"
       aria-label={ariaLabel}
       aria-valuemin={0}

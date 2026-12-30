@@ -22,7 +22,7 @@ const SwitchTrack = styled(View, {
     outlineOffset: 2,
   },
   variants: {
-    scale: {
+    controlSize: {
       sm: {
         width: 36,
         height: 20,
@@ -57,7 +57,7 @@ const SwitchTrack = styled(View, {
     },
   } as const,
   defaultVariants: {
-    scale: "md",
+    controlSize: "md",
     checked: false,
   },
 });
@@ -71,7 +71,7 @@ const SwitchThumb = styled(View, {
   shadowOpacity: 1,
   shadowRadius: 2,
   variants: {
-    scale: {
+    controlSize: {
       sm: {
         width: 14,
         height: 14,
@@ -83,7 +83,7 @@ const SwitchThumb = styled(View, {
     },
   } as const,
   defaultVariants: {
-    scale: "md",
+    controlSize: "md",
   },
 });
 
@@ -95,7 +95,7 @@ export interface SwitchProps
   checked?: boolean;
   defaultChecked?: boolean;
   onCheckedChange?: (checked: boolean) => void;
-  scale?: SwitchScale;
+  controlSize?: SwitchScale;
   disabled?: boolean;
   label?: ReactNode;
 }
@@ -104,7 +104,7 @@ export function Switch({
   checked,
   defaultChecked = false,
   onCheckedChange,
-  scale = "md",
+  controlSize = "md",
   disabled = false,
   label,
   "aria-label": ariaLabel,
@@ -135,7 +135,7 @@ export function Switch({
 
   const control = (
     <SwitchTrack
-      scale={scale}
+      controlSize={controlSize}
       checked={isChecked}
       disabled={disabled}
       role="switch"
@@ -147,7 +147,7 @@ export function Switch({
       onKeyDown={handleKeyDown}
       {...rest}
     >
-      <SwitchThumb scale={scale} />
+      <SwitchThumb controlSize={controlSize} />
     </SwitchTrack>
   );
 
