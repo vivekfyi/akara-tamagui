@@ -13,25 +13,33 @@ GitHub Pages deploys `docs/` and the exported `example/` web demo via [`.github/
 
 ## Components
 
+- `Accordion` — compound disclosure (`Accordion`, `Accordion.Item`, `Accordion.Trigger`, `Accordion.Content`) with `single`/`multiple` modes and keyboard toggling
 - `Alert` — inline feedback banner (`info`, `success`, `warning`, `danger`, `neutral`) with accessible `status`/`alert` roles and optional `title`, `description`, `icon`, and `action` slots
 - `AlertDialog` — confirmation modal built on `Dialog` with `role="alertdialog"`, explicit confirm/cancel buttons (`default` / `destructive`), and `dismissOnBackdrop: false` by default
 - `Avatar` — circular initials/media container (`sm`, `md`, `lg`, `xl`; `accent`, `neutral`, `primary`) with an optional `media` slot for `expo-image`, `Image`, or `<img>`
+- `AvatarGroup` — overlapping `Avatar` stack with ring border and automatic `+N` overflow counter
 - `Badge` — status pill (`neutral`, `accent`, `success`, `warning`, `danger`, `info`; `sm`, `md`) with automatic text wrapping for React Native
-- `Button` — `primary`, `primary-bordered`, `secondary`, `outline`, `ghost`, `link`, and `destructive` tones; `sm`, `md`, `lg`, and `icon` `controlSize` presets; `fullWidth`; hover/press/focus-visible/disabled states (on native, add `hitSlop` on `sm` buttons to keep a 44pt+ touch target)
+- `Button` — `primary`, `primary-bordered`, `secondary`, `outline`, `ghost`, `link`, and `destructive` tones; `sm`, `md`, `lg`, and `icon` `controlSize` presets; `fullWidth`; `busy` spinner; hover/press/focus-visible/disabled states (on native, add `hitSlop` on `sm` buttons to keep a 44pt+ touch target)
 - `CardSurface` — styled `View` surface container with `default`, `muted`, and `elevated` variants, `paddingPreset` options (`none`, `sm`, `md`, `lg`), and `interactive` states
 - `Checkbox` — accessible checkbox (`sm`, `md`) with pure-`View` checkmark, `indeterminate`, `invalid`, `disabled`, keyboard toggling on web, and optional inline `label`
 - `Chip` — interactive filter/selection pill (`default`, `accent`; `sm`, `md`) with `selected`, `onSelectedChange`, keyboard toggling, and optional `onRemove` button
 - `ContextMenu` — trigger + floating menu (`role="menu"` / `menuitem`) with `start`/`end` alignment, icons, separators, destructive items, disabled items, and Escape close
-- `Dialog` — lightweight modal overlay with backdrop dismiss and web `Escape` handling (wrap in React Native `<Modal>` or use `@tamagui/dialog` if you need OS-level portals / hardware back handling)
+- `Dialog` — lightweight modal overlay with backdrop dismiss and web `Escape` handling (wrap in React Native `<Modal>` or use `NativeDialog` from `akara-tamagui/native`)
 - `EmptyState` — centered icon, title, description, and action layout
 - `Field` & `Label` — form field wrapper pairing labels (`render: "label"` on web), required indicators, hints, and error alerts with any control
 - `Input` — themed text input with non-shifting focus ring, `placeholderTextColor`, `invalid` and `disabled` states, and `sm`, `md`, and `lg` `controlSize` presets
 - `ListItem` — mobile row primitive with `leading`, `title`, `subtitle`, and `trailing` slots plus `paddingPreset` (`sm`, `md`, `lg`) and interactive/disabled states
+- `ListSection` — grouped `CardSurface` container with optional `title`/`footer` and automatic `Separator` dividers between rows
 - `OTPInput` — multi-digit verification code input (`sm`, `md`, `lg`) backed by a single overlaid `Input` for native SMS autofill, paste, and backspace handling
+- `PasswordInput` — password field built on `Input` with an accessible show/hide toggle
 - `Progress` — accessible linear progress bar (`primary`, `success`, `warning`, `danger`, `info`; `sm`, `md`, `lg`) with clamped ARIA progress values
+- `RadioGroup` & `RadioItem` — accessible single-choice radio control (`vertical`/`horizontal`, `sm`/`md`) with pure-`View` indicator dot and declarative `options` or composable children
+- `SearchInput` — search field built on `Input` with leading icon, clear button, `loading` spinner slot, and optional debounced `onSearchChange`
 - `Select` — accessible dropdown select (`sm`, `md`, `lg`) with option descriptions, keyboard navigation (`ArrowUp`/`ArrowDown`/`Enter`/`Escape`), `invalid`, and `disabled` states
-- `Sheet` — lightweight bottom-sheet overlay with drag handle, backdrop dismiss, and web `Escape` handling (use `@tamagui/sheet` or `@gorhom/bottom-sheet` for gesture-driven native snap points)
+- `Sheet` — lightweight bottom-sheet overlay with drag handle, backdrop dismiss, and web `Escape` handling (or use `NativeSheet` from `akara-tamagui/native`)
 - `Skeleton` — loading placeholder block (`rect`, `text`, `circle`) hidden from screen readers
+- `Spinner` — accessible loading indicator (`sm`, `md`, `lg`; semantic tones) using CSS rotation on web (or `NativeSpinner` wrapping `ActivityIndicator` in `akara-tamagui/native`)
+- `StatCard` — KPI summary card built on `CardSurface` and `Badge` with optional delta pill, icon, and hint
 - `Switch` — accessible toggle (`sm`, `md`) supporting controlled/uncontrolled state, keyboard toggling on web, and optional inline `label`
 - `Tabs` — compound tabs (`Tabs`, `Tabs.List`, `Tabs.Tab`, `Tabs.Content`) with `underline` and `segmented` variants
 - `Text` — `title`, `heading`, `body`, `label`, `caption`, `muted`, and `code` variants using `heading`, `body`, and `mono` font scales, plus semantic `tone` variants

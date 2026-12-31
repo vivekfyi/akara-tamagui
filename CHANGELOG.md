@@ -2,6 +2,21 @@
 
 All notable changes to `akara-tamagui` are documented in this file.
 
+## [0.7.0] - 2026-12-31
+
+### Added
+- **`Spinner`** (plus **`NativeSpinner`** in `akara-tamagui/native`): accessible loading indicator (`sm`, `md`, `lg`; `primary`, `muted`, `danger`, `success`, `foreground`, `primaryForeground`), using reduced-motion-aware CSS rotation on web and `ActivityIndicator` on native.
+- **`RadioGroup` & `RadioItem`**: accessible single-choice control (`vertical`/`horizontal`, `sm`/`md`, declarative `options` or composable children, pure-`View` indicator dot, keyboard selection).
+- **`SearchInput`**: search field built on `Input` with leading icon, clear button, `loading` spinner slot, and optional debounced `onSearchChange`.
+- **`PasswordInput`**: password field built on `Input` with an accessible show/hide toggle.
+- **`Accordion`** (`Accordion.Item`, `Accordion.Trigger`, `Accordion.Content`): compound disclosure component supporting `single`/`multiple` modes, `collapsible`, and keyboard toggling.
+- **`ListSection`**: grouped `CardSurface` wrapper with optional `title`/`footer` and automatic `Separator` dividers between rows.
+- **`AvatarGroup`**: overlapping `Avatar` stack with ring border and automatic `+N` overflow badge.
+- **`StatCard`**: KPI summary card built on `CardSurface` and `Badge` with optional delta pill, icon, and hint.
+
+### Improved
+- **`Button`**: replaced the fallback `"⋯"` busy text with `Spinner` matching the button tone.
+
 ## [0.6.0] - 2026-12-31
 
 ### Added

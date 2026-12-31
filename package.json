@@ -1,6 +1,6 @@
 {
   "name": "akara-tamagui",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Akara design system for Expo apps targeting iOS, Android, and web — implemented with Tamagui.",
   "license": "MIT",
   "repository": {

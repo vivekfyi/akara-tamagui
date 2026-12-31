@@ -3,9 +3,11 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { describe, expect, it, vi } from "vitest";
 import {
+  Accordion,
   Alert,
   AlertDialog,
   Avatar,
+  AvatarGroup,
   Badge,
   Button,
   CardSurface,
@@ -18,12 +20,19 @@ import {
   Input,
   Label,
   ListItem,
+  ListSection,
   OTPInput,
+  PasswordInput,
   Progress,
+  RadioGroup,
+  RadioItem,
+  SearchInput,
   Select,
   Separator,
   Sheet,
   Skeleton,
+  Spinner,
+  StatCard,
   Switch,
   Tabs,
   TamaguiProvider,
@@ -810,5 +819,146 @@ describe("Akara components", () => {
     expect(screen.getByTestId("theme-primary").textContent).toBe(
       brandPresets.rose.dark.primary,
     );
+  });
+
+  it("renders Spinner with accessible status role and inside busy Button", () => {
+    const { container } = renderWithTheme(
+      <>
+        <Spinner controlSize="lg" tone="primary" aria-label="Syncing" />
+        <Button busy busyText="Working...">
+          Submit
+        </Button>
+      </>,
+    );
+
+    const status = screen.getByRole("status", { name: "Syncing" });
+    expect(status.className).toContain("akara-spinner-spin");
+    expect(container.querySelectorAll(".akara-spinner-spin").length).toBeGreaterThanOrEqual(2);
+    expect(screen.getByText("Working...")).toBeTruthy();
+  });
+
+  it("selects options in RadioGroup via click and respects disabled items", () => {
+    const onValueChange = vi.fn();
+    renderWithTheme(
+      <RadioGroup
+        defaultValue="pro"
+        onValueChange={onValueChange}
+        aria-label="Plan"
+      >
+        <RadioItem value="free" label="Free" />
+        <RadioItem value="pro" label="Pro" description="Unlimited projects" />
+        <RadioItem value="enterprise" label="Enterprise" disabled />
+      </RadioGroup>,
+    );
+
+    expect(screen.getByRole("radio", { name: "Pro" }).getAttribute("aria-checked")).toBe("true");
+    fireEvent.click(screen.getByRole("radio", { name: "Free" }));
+    expect(onValueChange).toHaveBeenCalledWith("free");
+    expect(screen.getByRole("radio", { name: "Free" }).getAttribute("aria-checked")).toBe("true");
+
+    fireEvent.click(screen.getByRole("radio", { name: "Enterprise" }));
+    expect(onValueChange).toHaveBeenCalledTimes(1);
+  });
+
+  it("supports SearchInput clear button, debounced callback, and PasswordInput toggle", () => {
+    vi.useFakeTimers();
+    try {
+      const onSearchChange = vi.fn();
+      const onClear = vi.fn();
+      renderWithTheme(
+        <>
+          <SearchInput
+            placeholder="Find users"
+            debounceMs={200}
+            onSearchChange={onSearchChange}
+            onClear={onClear}
+          />
+          <PasswordInput placeholder="Secret" />
+        </>,
+      );
+
+      const search = screen.getByPlaceholderText("Find users") as HTMLInputElement;
+      fireEvent.change(search, { target: { value: "alex" } });
+      expect(onSearchChange).not.toHaveBeenCalled();
+      act(() => {
+        vi.advanceTimersByTime(200);
+      });
+      expect(onSearchChange).toHaveBeenCalledWith("alex");
+
+      fireEvent.click(screen.getByRole("button", { name: "Clear search" }));
+      expect(onClear).toHaveBeenCalled();
+      expect(search.value).toBe("");
+
+      const password = screen.getByPlaceholderText("Secret") as HTMLInputElement;
+      expect(password.getAttribute("type")).toBe("password");
+      fireEvent.click(screen.getByRole("button", { name: "Show password" }));
+      expect(screen.getByRole("button", { name: "Hide password" }).getAttribute("aria-pressed")).toBe("true");
+      expect(password.getAttribute("type")).toBe("text");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("expands and collapses Accordion items in single mode", () => {
+    renderWithTheme(
+      <Accordion defaultValue="faq-1">
+        <Accordion.Item value="faq-1">
+          <Accordion.Trigger>First question</Accordion.Trigger>
+          <Accordion.Content>First answer</Accordion.Content>
+        </Accordion.Item>
+        <Accordion.Item value="faq-2" last>
+          <Accordion.Trigger>Second question</Accordion.Trigger>
+          <Accordion.Content>Second answer</Accordion.Content>
+        </Accordion.Item>
+      </Accordion>,
+    );
+
+    expect(screen.getByText("First answer")).toBeTruthy();
+    expect(screen.queryByText("Second answer")).toBeNull();
+
+    fireEvent.click(screen.getByRole("button", { name: "Second question" }));
+    expect(screen.queryByText("First answer")).toBeNull();
+    expect(screen.getByText("Second answer")).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("button", { name: "Second question" }));
+    expect(screen.queryByText("Second answer")).toBeNull();
+  });
+
+  it("renders ListSection, AvatarGroup overflow, and StatCard", () => {
+    renderWithTheme(
+      <>
+        <ListSection title="Account" footer="Managed by workspace">
+          <ListItem title="Profile" />
+          <ListItem title="Security" />
+        </ListSection>
+        <AvatarGroup
+          max={2}
+          items={[
+            { name: "Alex Morgan" },
+            { name: "Priya Rao" },
+            { name: "Sam Lee" },
+            { name: "Chris Wu" },
+          ]}
+        />
+        <StatCard
+          label="Active users"
+          value="12,480"
+          delta="+14%"
+          deltaTone="positive"
+          hint="vs last 30 days"
+        />
+      </>,
+    );
+
+    expect(screen.getByText("Account")).toBeTruthy();
+    expect(screen.getByText("Profile")).toBeTruthy();
+    expect(screen.getByText("Security")).toBeTruthy();
+    expect(screen.getByText("Managed by workspace")).toBeTruthy();
+    expect(screen.getByText("+2")).toBeTruthy();
+    expect(screen.getByLabelText("2 more")).toBeTruthy();
+    expect(screen.getByText("Active users")).toBeTruthy();
+    expect(screen.getByText("12,480")).toBeTruthy();
+    expect(screen.getByText("+14%")).toBeTruthy();
+    expect(screen.getByText("vs last 30 days")).toBeTruthy();
   });
 });

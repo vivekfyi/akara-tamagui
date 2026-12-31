@@ -1,7 +1,9 @@
 import {
+  Accordion,
   Alert,
   AlertDialog,
   Avatar,
+  AvatarGroup,
   Badge,
   Button,
   CardSurface,
@@ -13,12 +15,18 @@ import {
   Field,
   Input,
   ListItem,
+  ListSection,
   OTPInput,
+  PasswordInput,
   Progress,
+  RadioGroup,
+  SearchInput,
   Select,
   Separator,
   Sheet,
   Skeleton,
+  Spinner,
+  StatCard,
   Switch,
   Tabs,
   TamaguiProvider,
@@ -309,6 +317,62 @@ function Showcase({
               </Tabs.Content>
             </Tabs>
           </CardSurface>
+
+          <CardSurface gap="$3">
+            <Text variant="heading">New Primitives</Text>
+            <SearchInput placeholder="Search components..." />
+            <PasswordInput placeholder="Workspace password" />
+            <RadioGroup
+              defaultValue="pro"
+              options={[
+                { value: "free", label: "Starter", description: "Personal apps" },
+                { value: "pro", label: "Pro", description: "Shared team libraries" },
+              ]}
+            />
+            <XStack alignItems="center" justifyContent="space-between" gap="$3" flexWrap="wrap">
+              <AvatarGroup
+                max={3}
+                items={[
+                  { name: "Alex Morgan" },
+                  { name: "Priya Rao", tone: "primary" },
+                  { name: "Sam Lee", tone: "neutral" },
+                  { name: "Chris Wu" },
+                ]}
+              />
+              <XStack alignItems="center" gap="$2">
+                <Spinner controlSize="sm" />
+                <Text variant="caption" tone="muted">Syncing…</Text>
+              </XStack>
+            </XStack>
+            <StatCard
+              variant="muted"
+              label="Active installs"
+              value="18,420"
+              delta="+12.4%"
+              deltaTone="positive"
+              hint="Last 30 days"
+            />
+          </CardSurface>
+
+          <ListSection title="Settings" footer="Tap any row to inspect details.">
+            <ListItem title="Appearance" subtitle="Indigo, Emerald, Amber, Rose" />
+            <ListItem title="Notifications" subtitle="Push and email alerts" />
+          </ListSection>
+
+          <Accordion defaultValue="faq-1">
+            <Accordion.Item value="faq-1">
+              <Accordion.Trigger>Does this work on Android Fabric?</Accordion.Trigger>
+              <Accordion.Content>
+                Yes — themes use concrete color strings and zero colliding variant keys.
+              </Accordion.Content>
+            </Accordion.Item>
+            <Accordion.Item value="faq-2" last>
+              <Accordion.Trigger>Can I customize the brand color?</Accordion.Trigger>
+              <Accordion.Content>
+                Use createAkaraConfig or switch presets dynamically with Theme.
+              </Accordion.Content>
+            </Accordion.Item>
+          </Accordion>
         </ScrollView>
       </KeyboardAvoidingView>
 
