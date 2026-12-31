@@ -1,0 +1,84 @@
+# akara-tamagui (v0.6.0)
+
+> Akara design system for Expo apps targeting iOS, Android, and web — implemented with Tamagui.
+
+This repository is AI-native: agents are the sole contributors. Read `AGENTS.md` before modifying code, and run `npm run verify -- --json` before opening a PR.
+
+## Entrypoints
+
+- `akara-tamagui` — Core components, layout primitives, `TamaguiProvider`, `Theme`, `useTheme`, and config helpers.
+- `akara-tamagui/config` — Tokens, concrete themes, `brandPresets`, `createAkaraConfig`, `createAkaraThemes`, `fonts`, `media`, `shorthands`, `tamaguiConfig` (zero component/native deps).
+- `akara-tamagui/native` — Opt-in React Native adapters (`NativeDialog`, `NativeAlertDialog`, `NativeSheet`, `NativeSelect`, `NativeContextMenu`, `NativeSkeleton`).
+- `akara-tamagui/manifest.json` — Machine-readable JSON catalog of components, variants, props, tokens, themes, and invariants.
+
+## Theming & Brand Presets
+
+- Brand presets: `amber`, `emerald`, `indigo`, `rose`
+- Built-in themes: `dark`, `dark_amber`, `dark_emerald`, `dark_indigo`, `dark_rose`, `light`, `light_amber`, `light_emerald`, `light_indigo`, `light_rose`
+- Fonts: `body`, `heading`, `mono`
+- All theme entries are concrete hex/rgba strings (no `$token` references) and pass WCAG AA (>= 4.5:1).
+
+## Components
+
+- **AlertDialog** (`src/components/alert-dialog.tsx`)
+- **Alert** (`src/components/alert.tsx`) — variants: tone: danger|info|neutral|success|warning
+- **Avatar** (`src/components/avatar.tsx`) — variants: controlSize: lg|md|sm|xl; tone: accent|neutral|primary
+- **Badge** (`src/components/badge.tsx`) — variants: controlSize: md|sm; tone: accent|danger|info|neutral|success|warning
+- **Button, ButtonFrame** (`src/components/button.tsx`) — variants: controlSize: icon|lg|md|sm; disabled: true; fullWidth: true; tone: destructive|ghost|link|outline|primary|primary-bordered|secondary
+- **CardSurface** (`src/components/card.tsx`) — variants: interactive: true; paddingPreset: lg|md|none|sm; variant: default|elevated|muted
+- **Checkbox** (`src/components/checkbox.tsx`) — variants: active: false|true; controlSize: md|sm; disabled: true; invalid: true
+- **Chip** (`src/components/chip.tsx`) — variants: appearance: accent-selected|accent-unselected|default-selected|default-unselected; controlSize: md|sm; disabled: true
+- **ContextMenu** (`src/components/context-menu.tsx`) — variants: align: end|start; destructive: false|true; disabled: true
+- **Dialog** (`src/components/dialog.tsx`)
+- **EmptyState** (`src/components/empty-state.tsx`)
+- **Field, Label** (`src/components/field.tsx`) — variants: disabled: true; invalid: true
+- **Input** (`src/components/input.tsx`) — variants: controlSize: lg|md|sm; disabled: true; focused: true; invalid: true
+- **Separator, XStack, YStack** (`src/components/layout.tsx`) — variants: orientation: horizontal|vertical
+- **ListItem** (`src/components/list-item.tsx`) — variants: disabled: true; interactive: true; paddingPreset: lg|md|sm
+- **OTPInput** (`src/components/otp-input.tsx`) — variants: controlSize: lg|md|sm; disabled: true; focused: true; invalid: true
+- **Progress** (`src/components/progress.tsx`) — variants: controlSize: lg|md|sm; tone: danger|info|primary|success|warning
+- **Select** (`src/components/select.tsx`) — variants: controlSize: lg|md|sm; disabled: true; highlighted: true; invalid: true; open: true; selected: false|true
+- **Sheet** (`src/components/sheet.tsx`)
+- **Skeleton** (`src/components/skeleton.tsx`) — variants: variant: circle|rect|text
+- **Switch** (`src/components/switch.tsx`) — variants: checked: false|true; controlSize: md|sm; disabled: true
+- **Tabs** (`src/components/tabs.tsx`) — variants: appearance: segmented-active|segmented-inactive|underline-active|underline-inactive; disabled: true; variant: segmented|underline
+- **Text** (`src/components/text.tsx`) — variants: tone: danger|default|info|inverse|muted|primary|success|warning; variant: body|caption|code|heading|label|muted|title
+- **TextArea** (`src/components/textarea.tsx`) — variants: controlSize: lg|md|sm; disabled: true; invalid: true
+- **Toast, ToastProvider, useToast** (`src/components/toast.tsx`) — variants: tone: danger|info|neutral|success|warning
+
+## Native Adapters (`akara-tamagui/native`)
+
+- **NativeAlertDialog** — AlertDialog rendered inside React Native's native `<Modal>` with Android hardware-back dismissal via `onRequestClose`.
+- **NativeContextMenu** — ContextMenu defaulting to `presentation="sheet"` backed by React Native `<Modal>` and `<ScrollView>` for unclipped native action sheets.
+- **NativeDialog** — Dialog rendered inside React Native's native `<Modal>` with Android hardware-back dismissal via `onRequestClose`.
+- **NativeSelect** — Select defaulting to `presentation="sheet"` backed by React Native `<Modal>` and `<ScrollView>` so dropdown menus never clip inside scroll containers.
+- **NativeSheet** — Sheet rendered inside React Native's native `<Modal>` with slide animation, Android hardware-back support, and a native `<ScrollView>` body.
+- **NativeSkeleton** — Skeleton with a native `Animated.loop` pulse respecting `AccessibilityInfo.isReduceMotionEnabled()`.
+
+## Hard Invariants
+
+- **concrete-theme-colors**: All theme entries must be concrete hex/rgba strings (no $token refs); Tamagui native resolves only 1 level. (`scripts/check-themes.mjs`)
+- **wcag-aa-contrast**: All light, dark, and brand-preset color pairs must meet WCAG AA (>= 4.5:1). (`scripts/check-contrast.mjs`)
+- **no-variant-collisions**: No styled() variant key may collide with @tamagui/helpers style props or config shorthands (use controlSize / paddingPreset). (`scripts/check-variants.mjs`)
+- **bundle-purity**: Only src/native.tsx may import react-native or expo packages so web/Next.js bundles stay clean. (`scripts/check-invariants.mjs`)
+- **no-color-inherit**: Never use color/backgroundColor/borderColor="inherit" (invalid on React Native). (`scripts/check-invariants.mjs`)
+- **strict-types-and-exports**: No new explicit any beyond scripts/invariants-baseline.json, no @ts-ignore/@ts-nocheck, full src/index.tsx export parity, and full tests/types/augmentation.test-d.ts coverage. (`scripts/check-invariants.mjs`)
+- **tamagui-input-unstyled**: styled(TamaguiInput | TamaguiTextArea) must set unstyled: true to prevent size="$true" 16px collapse. (`scripts/check-invariants.mjs`)
+- **catalog-freshness**: akara.manifest.json and llms.txt must stay generated in sync with src/ and dist/config.js. (`scripts/generate-catalog.mjs --check`)
+- **release-consistency**: package.json version must match package-lock.json and have a CHANGELOG.md heading. (`scripts/check-release.mjs`)
+
+## Agent Contributor Quick Start
+
+- Contract: `AGENTS.md` (canonical), `CLAUDE.md` (pointer), `.github/copilot-instructions.md` (pointer)
+- Machine catalog: `akara.manifest.json` (schema: `scripts/schemas/akara.manifest.schema.json`)
+- Regenerate catalog: `npm run generate:catalog`
+- Verify all checks (human): `npm run verify`
+- Verify all checks (JSON): `npm run verify -- --json`
+
+## Playbooks
+
+- `.agents/playbooks/add-component.md`
+- `.agents/playbooks/autonomous-pr.md`
+- `.agents/playbooks/fix-bug.md`
+- `.agents/playbooks/modify-theme.md`
+- `.agents/playbooks/release.md`

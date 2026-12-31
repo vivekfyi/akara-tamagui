@@ -1,0 +1,89 @@
+name: Autonomous PR Merge
+
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: auto-merge
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Squash-merge eligible PR after green CI
+        env:
+          GH_TOKEN: ${{ secrets.AUTO_MERGE_TOKEN || github.token }}
+          HAS_CUSTOM_TOKEN: ${{ secrets.AUTO_MERGE_TOKEN != '' }}
+          REPO: ${{ github.repository }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          PR_JSON: ${{ toJson(github.event.workflow_run.pull_requests) }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          PR_NUMBER=$(node -e '
+            const prs = JSON.parse(process.env.PR_JSON || "[]");
+            console.log(prs[0]?.number ?? "");
+          ')
+
+          if [ -z "$PR_NUMBER" ]; then
+            PR_NUMBER=$(gh api "repos/${REPO}/commits/${HEAD_SHA}/pulls" --jq '[.[] | select(.state == "open" and .head.ref == env.HEAD_BRANCH)][0].number // empty')
+          fi
+
+          if [ -z "$PR_NUMBER" ]; then
+            echo "No open pull request found for ${HEAD_BRANCH} (${HEAD_SHA}); skipping."
+            exit 0
+          fi
+
+          PR_META=$(gh pr view "$PR_NUMBER" --repo "$REPO" --json isDraft,isCrossRepository,state,mergeable,labels,headRefOid,baseRefName)
+          echo "Inspecting PR #${PR_NUMBER}: ${PR_META}"
+
+          SHOULD_MERGE=$(node -e '
+            const pr = JSON.parse(process.argv[1]);
+            const expectedSha = process.argv[2];
+            const labels = (pr.labels || []).map((l) => l.name);
+            const checks = {
+              open: pr.state === "OPEN",
+              notDraft: !pr.isDraft,
+              sameRepo: !pr.isCrossRepository,
+              targetsMain: pr.baseRefName === "main",
+              shaMatches: pr.headRefOid === expectedSha,
+              notHeld: !labels.includes("do-not-auto-merge"),
+              mergeable: pr.mergeable !== "CONFLICTING",
+            };
+            const failed = Object.entries(checks).filter(([, ok]) => !ok).map(([k]) => k);
+            if (failed.length > 0) {
+              console.error("Skipping auto-merge:", failed.join(", "));
+              console.log("false");
+            } else {
+              console.log("true");
+            }
+          ' "$PR_META" "$HEAD_SHA")
+
+          if [ "$SHOULD_MERGE" != "true" ]; then
+            exit 0
+          fi
+
+          gh pr merge "$PR_NUMBER" --repo "$REPO" --squash --delete-branch --match-head-commit "$HEAD_SHA"
+          echo "Squash-merged PR #${PR_NUMBER} and deleted branch."
+
+          # When merging with the default GITHUB_TOKEN, GitHub suppresses downstream on:push workflows.
+          # Explicitly dispatch publish and pages workflows on main so the pipeline remains autonomous
+          # even without a custom AUTO_MERGE_TOKEN secret.
+          if [ "$HAS_CUSTOM_TOKEN" != "true" ]; then
+            echo "Dispatching publish.yml and pages.yml on main..."
+            gh workflow run publish.yml --repo "$REPO" --ref main
+            gh workflow run pages.yml --repo "$REPO" --ref main
+          fi

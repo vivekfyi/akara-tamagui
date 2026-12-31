@@ -40,10 +40,11 @@ jobs:
         working-directory: example
         run: npx expo export --platform web --output-dir ../_site/demo
 
-      - name: Copy static docs site
+      - name: Copy static docs site and AI-native catalog
         run: |
           mkdir -p _site
           cp -r docs/* _site/
+          cp akara.manifest.json llms.txt scripts/schemas/akara.manifest.schema.json _site/
 
       - uses: actions/upload-pages-artifact@v3
         with:

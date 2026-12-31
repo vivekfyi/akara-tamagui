@@ -40,14 +40,17 @@
       "types": "./dist/native.d.ts",
       "import": "./dist/native.js",
       "default": "./dist/native.js"
-    }
+    },
+    "./manifest.json": "./akara.manifest.json"
   },
   "publishConfig": {
     "access": "public"
   },
   "files": [
     "dist",
-    "src"
+    "src",
+    "akara.manifest.json",
+    "llms.txt"
   ],
   "scripts": {
     "typecheck": "tsc --noEmit",
@@ -57,8 +60,14 @@
     "check:contrast": "node scripts/check-contrast.mjs",
     "check:themes": "node scripts/check-themes.mjs",
     "check:variants": "node scripts/check-variants.mjs",
+    "check:invariants": "node scripts/check-invariants.mjs",
+    "check:catalog": "node scripts/generate-catalog.mjs --check",
+    "generate:catalog": "node scripts/generate-catalog.mjs",
+    "check:release": "node scripts/check-release.mjs",
+    "check:pr": "node scripts/check-pr-contract.mjs",
+    "verify": "node scripts/verify.mjs",
     "prepare": "npm run build",
-    "prepublishOnly": "npm run typecheck && npm run check:types-aug && npm run build && npm test && npm run check:contrast && npm run check:themes && npm run check:variants"
+    "prepublishOnly": "node scripts/verify.mjs"
   },
   "peerDependencies": {
     "@tamagui/button": ">=2.7.7 <3",

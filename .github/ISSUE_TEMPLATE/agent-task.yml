@@ -1,0 +1,61 @@
+name: Agent Task
+description: Structured specification for an agent-implemented feature, refactor, or maintenance task
+title: "[task]: "
+labels: ["agent-ready"]
+body:
+  - type: dropdown
+    id: change_type
+    attributes:
+      label: Change Type
+      options:
+        - feat
+        - refactor
+        - docs
+        - chore
+        - test
+        - ci
+        - perf
+        - release
+    validations:
+      required: true
+  - type: input
+    id: scope
+    attributes:
+      label: Scope
+      description: Affected entrypoint, component, or script (e.g., button, config, scripts/check-invariants)
+      placeholder: button
+    validations:
+      required: true
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objective
+      description: Concrete outcome expected. Avoid ambiguous adjectives; specify API names, props, variants, or files.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: Acceptance Criteria
+      description: Machine-verifiable conditions (test assertions, exported types, contrast ratios, CLI exit codes).
+      value: |
+        - [ ] Matches `AGENTS.md` invariants
+        - [ ] Adds/updates tests covering behavior in light and dark themes
+        - [ ] Regenerates `akara.manifest.json` and `llms.txt` if API changed
+        - [ ] `npm run verify -- --base origin/main --json` returns `"status": "passed"`
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Constraints / Non-Goals
+      description: Optional boundaries (e.g., no breaking changes, no new dependencies, keep web bundle free of react-native).
+  - type: dropdown
+    id: auto_merge
+    attributes:
+      label: Auto-Merge Eligibility
+      options:
+        - eligible
+        - hold (add do-not-auto-merge label)
+    validations:
+      required: true

@@ -1,0 +1,46 @@
+name: Bug Report
+description: Structured bug report with platform details and regression test criteria
+title: "[bug]: "
+labels: ["bug", "agent-ready"]
+body:
+  - type: input
+    id: component
+    attributes:
+      label: Component / Subpath
+      placeholder: Button (akara-tamagui) or NativeSheet (akara-tamagui/native)
+    validations:
+      required: true
+  - type: checkboxes
+    id: platforms
+    attributes:
+      label: Affected Platforms
+      options:
+        - label: Web / Next.js
+        - label: Expo Web
+        - label: iOS
+        - label: Android (Paper)
+        - label: Android (Fabric)
+        - label: TypeScript types / Build
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal Reproduction
+      description: Exact JSX, config snippet, or command that triggers the bug.
+    validations:
+      required: true
+  - type: textarea
+    id: expected_actual
+    attributes:
+      label: Expected vs Actual
+      value: |
+        - **Expected:**
+        - **Actual:**
+    validations:
+      required: true
+  - type: textarea
+    id: regression_test
+    attributes:
+      label: Suggested Regression Test
+      description: Assertion or invariant check that will prevent this bug from recurring.
+    validations:
+      required: false

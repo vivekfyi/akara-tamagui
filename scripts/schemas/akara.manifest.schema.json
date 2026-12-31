@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vivekfyi.github.io/akara-tamagui/akara.manifest.schema.json",
+  "title": "Akara Tamagui AI-Native Repository Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "package",
+    "version",
+    "description",
+    "license",
+    "repository",
+    "entrypoints",
+    "components",
+    "nativeAdapters",
+    "designSystem",
+    "verification",
+    "invariants",
+    "playbooks"
+  ],
+  "properties": {
+    "schemaVersion": { "type": "string", "const": "1.0.0" },
+    "package": { "type": "string" },
+    "version": { "type": "string" },
+    "description": { "type": "string" },
+    "license": { "type": "string" },
+    "repository": { "type": "string" },
+    "entrypoints": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["exports", "runtimeExports", "typeExports"],
+        "properties": {
+          "exports": { "type": "object" },
+          "runtimeExports": { "type": "array", "items": { "type": "string" } },
+          "typeExports": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "source", "entrypoint", "exports", "typeExports", "variants", "defaultVariants", "props"],
+        "properties": {
+          "name": { "type": "string" },
+          "source": { "type": "string" },
+          "entrypoint": { "type": "string" },
+          "description": { "type": "string" },
+          "exports": { "type": "array", "items": { "type": "string" } },
+          "typeExports": { "type": "array", "items": { "type": "string" } },
+          "variants": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          },
+          "defaultVariants": {
+            "type": "object",
+            "additionalProperties": { "type": ["string", "boolean", "number"] }
+          },
+          "props": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["name", "type", "optional"],
+              "properties": {
+                "name": { "type": "string" },
+                "type": { "type": "string" },
+                "optional": { "type": "boolean" },
+                "description": { "type": "string" }
+              }
+            }
+          },
+          "unionTypes": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "nativeAdapters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "source", "entrypoint"],
+        "properties": {
+          "name": { "type": "string" },
+          "source": { "type": "string" },
+          "entrypoint": { "type": "string" },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "designSystem": {
+      "type": "object",
+      "required": ["brandPresets", "themes", "tokens", "media", "shorthands", "fonts"],
+      "properties": {
+        "brandPresets": { "type": "array", "items": { "type": "string" } },
+        "themes": { "type": "array", "items": { "type": "string" } },
+        "tokens": { "type": "object" },
+        "media": { "type": "object" },
+        "shorthands": { "type": "object" },
+        "fonts": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "required": ["primaryCommand", "jsonCommand", "fastCommand", "generateCatalogCommand", "prContractCommand", "checks"],
+      "properties": {
+        "primaryCommand": { "type": "string" },
+        "jsonCommand": { "type": "string" },
+        "fastCommand": { "type": "string" },
+        "generateCatalogCommand": { "type": "string" },
+        "prContractCommand": { "type": "string" },
+        "checks": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "invariants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "rule", "enforcedBy"],
+        "properties": {
+          "id": { "type": "string" },
+          "rule": { "type": "string" },
+          "enforcedBy": { "type": "string" }
+        }
+      }
+    },
+    "playbooks": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

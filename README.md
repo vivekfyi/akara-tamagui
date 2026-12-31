@@ -152,15 +152,20 @@ declare module "@tamagui/web" {
 }
 ```
 
+## AI-Native Contributing
+
+This repository is maintained exclusively by AI agents. See [`AGENTS.md`](AGENTS.md) for the canonical operating contract, [`.agents/playbooks/`](.agents/playbooks/) for task recipes, [`akara.manifest.json`](akara.manifest.json) for the machine-readable catalog, and [`llms.txt`](llms.txt) for the compact LLM summary.
+
 ## Development
 
-- `npm run typecheck` — check TypeScript types across `src/`
-- `npm run check:types-aug` — verify strict `TamaguiCustomConfig` module augmentation across all exports
-- `npm run build` — emit ESM JavaScript and `.d.ts` declarations to `dist/` (also runs on `prepare`)
-- `npm test` — run Vitest + React Testing Library smoke and behavior tests
+- `npm run verify` — run the full deterministic gate (`typecheck`, `check:types-aug`, `build`, `test`, `check:contrast`, `check:themes`, `check:variants`, `check:invariants`, `check:catalog`, `check:release`). Supports `--json`, `--fast`, and `--base <ref>`.
+- `npm run generate:catalog` — regenerate `akara.manifest.json` and `llms.txt` from `src/` AST and `dist/config.js`
+- `npm run check:invariants` — enforce bundle purity, no `color="inherit"`, strict typing, `unstyled: true` on Tamagui inputs, export parity, type augmentation coverage, and package export integrity
 - `npm run check:contrast` — verify all 56 light/dark and brand-preset token pairs meet WCAG AA (`>= 4.5:1`) against `dist/config.js`
 - `npm run check:themes` — verify every theme entry across default and preset configs is a concrete native-safe color string (no `$token` references)
 - `npm run check:variants` — verify no `styled()` variant key collides with Tamagui style props or config shorthands
+- `npm run check:release` — verify `package.json`, `package-lock.json`, and `CHANGELOG.md` stay synchronized
+- `npm run check:pr` — validate Conventional Commit PR title and `.github/PULL_REQUEST_TEMPLATE.md` sections
 
 See [`example/`](example/README.md) for a minimal Expo (iOS, Android, and web) fixture showcasing all components in light and dark themes, and [`CHANGELOG.md`](CHANGELOG.md) for release notes.
 

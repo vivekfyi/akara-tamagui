@@ -1,0 +1,2286 @@
+{
+  "schemaVersion": "1.0.0",
+  "package": "akara-tamagui",
+  "version": "0.6.0",
+  "description": "Akara design system for Expo apps targeting iOS, Android, and web — implemented with Tamagui.",
+  "license": "MIT",
+  "repository": "https://github.com/vivekfyi/akara-tamagui",
+  "entrypoints": {
+    "akara-tamagui": {
+      "exports": {
+        "react-native": "./src/index.tsx",
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js",
+        "default": "./dist/index.js"
+      },
+      "runtimeExports": [
+        "Alert",
+        "AlertDialog",
+        "Avatar",
+        "Badge",
+        "Button",
+        "ButtonFrame",
+        "CardSurface",
+        "Checkbox",
+        "Chip",
+        "ContextMenu",
+        "Dialog",
+        "EmptyState",
+        "Field",
+        "Input",
+        "Label",
+        "ListItem",
+        "OTPInput",
+        "Progress",
+        "Select",
+        "Separator",
+        "Sheet",
+        "Skeleton",
+        "Switch",
+        "Tabs",
+        "TamaguiProvider",
+        "Text",
+        "TextArea",
+        "Theme",
+        "Toast",
+        "ToastProvider",
+        "View",
+        "XStack",
+        "YStack",
+        "brandPresets",
+        "createAkaraConfig",
+        "createAkaraThemes",
+        "fonts",
+        "media",
+        "shorthands",
+        "styled",
+        "tamaguiConfig",
+        "themes",
+        "tokens",
+        "useMedia",
+        "useTheme",
+        "useToast"
+      ],
+      "typeExports": [
+        "AkaraConfigOptions",
+        "AkaraFontFamilies",
+        "AkaraRadiusOverrides",
+        "AkaraThemeColors",
+        "AkaraThemeName",
+        "AkaraThemeOptions",
+        "AlertDialogProps",
+        "AlertDialogTone",
+        "AlertProps",
+        "AlertTone",
+        "AvatarProps",
+        "AvatarScale",
+        "AvatarTone",
+        "BadgeProps",
+        "BadgeScale",
+        "BadgeTone",
+        "BrandAccentColors",
+        "BrandPalette",
+        "BrandPresetName",
+        "ButtonProps",
+        "CardSurfaceProps",
+        "CheckboxProps",
+        "CheckboxScale",
+        "ChipProps",
+        "ChipScale",
+        "ChipTone",
+        "ContextMenuAlign",
+        "ContextMenuItem",
+        "ContextMenuPresentation",
+        "ContextMenuProps",
+        "DialogProps",
+        "EmptyStateProps",
+        "FieldProps",
+        "GetProps",
+        "InputProps",
+        "LabelProps",
+        "ListItemProps",
+        "OTPInputProps",
+        "OTPInputScale",
+        "OverlayInsets",
+        "OverlayModalRenderProps",
+        "ProgressLabelPosition",
+        "ProgressProps",
+        "ProgressScale",
+        "ProgressTone",
+        "SelectOption",
+        "SelectPresentation",
+        "SelectProps",
+        "SelectScale",
+        "SeparatorProps",
+        "SheetProps",
+        "SkeletonProps",
+        "StarterTamaguiConfig",
+        "SwitchProps",
+        "SwitchScale",
+        "TabsContentProps",
+        "TabsListProps",
+        "TabsProps",
+        "TabsTabProps",
+        "TabsVariant",
+        "TextAreaProps",
+        "TextProps",
+        "ToastOptions",
+        "ToastPosition",
+        "ToastProps",
+        "ToastProviderProps",
+        "ToastTone",
+        "XStackProps",
+        "YStackProps"
+      ]
+    },
+    "akara-tamagui/config": {
+      "exports": {
+        "react-native": "./src/config.ts",
+        "types": "./dist/config.d.ts",
+        "import": "./dist/config.js",
+        "default": "./dist/config.js"
+      },
+      "runtimeExports": [
+        "brandPresets",
+        "createAkaraConfig",
+        "createAkaraThemes",
+        "fonts",
+        "media",
+        "shorthands",
+        "tamaguiConfig",
+        "themes",
+        "tokens"
+      ],
+      "typeExports": [
+        "AkaraConfigOptions",
+        "AkaraFontFamilies",
+        "AkaraRadiusOverrides",
+        "AkaraThemeColors",
+        "AkaraThemeName",
+        "AkaraThemeOptions",
+        "BrandAccentColors",
+        "BrandPalette",
+        "BrandPresetName",
+        "StarterTamaguiConfig"
+      ]
+    },
+    "akara-tamagui/native": {
+      "exports": {
+        "react-native": "./src/native.tsx",
+        "types": "./dist/native.d.ts",
+        "import": "./dist/native.js",
+        "default": "./dist/native.js"
+      },
+      "runtimeExports": [
+        "NativeAlertDialog",
+        "NativeContextMenu",
+        "NativeDialog",
+        "NativeSelect",
+        "NativeSheet",
+        "NativeSkeleton"
+      ],
+      "typeExports": []
+    }
+  },
+  "components": [
+    {
+      "name": "alert-dialog",
+      "source": "src/components/alert-dialog.tsx",
+      "entrypoint": "akara-tamagui",
+      "description": "Confirmation dialog built on Dialog with role=\"alertdialog\". Defaults dismissOnBackdrop to false so users confirm or cancel explicitly.",
+      "exports": [
+        "AlertDialog"
+      ],
+      "typeExports": [
+        "AlertDialogProps",
+        "AlertDialogTone"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "props": [
+        {
+          "name": "cancelDisabled",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "cancelLabel",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "cancelProps",
+          "type": "Omit<ButtonProps, \"children\" | \"onPress\" | \"disabled\">",
+          "optional": true
+        },
+        {
+          "name": "closeOnConfirm",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "confirmDisabled",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "confirmLabel",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "confirmProps",
+          "type": "Omit<ButtonProps, \"children\" | \"onPress\" | \"disabled\">",
+          "optional": true
+        },
+        {
+          "name": "onCancel",
+          "type": "() => void",
+          "optional": true
+        },
+        {
+          "name": "onConfirm",
+          "type": "() => void",
+          "optional": true
+        },
+        {
+          "name": "tone",
+          "type": "AlertDialogTone",
+          "optional": true
+        }
+      ],
+      "unionTypes": {
+        "AlertDialogTone": [
+          "default",
+          "destructive"
+        ]
+      }
+    },
+    {
+      "name": "alert",
+      "source": "src/components/alert.tsx",
+      "entrypoint": "akara-tamagui",
+      "exports": [
+        "Alert"
+      ],
+      "typeExports": [
+        "AlertProps",
+        "AlertTone"
+      ],
+      "variants": {
+        "tone": [
+          "danger",
+          "info",
+          "neutral",
+          "success",
+          "warning"
+        ]
+      },
+      "defaultVariants": {
+        "tone": "info"
+      },
+      "props": [
+        {
+          "name": "action",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "tone",
+          "type": "AlertTone",
+          "optional": true
+        }
+      ],
+      "unionTypes": {
+        "AlertTone": [
+          "info",
+          "success",
+          "warning",
+          "danger",
+          "neutral"
+        ]
+      }
+    },
+    {
+      "name": "avatar",
+      "source": "src/components/avatar.tsx",
+      "entrypoint": "akara-tamagui",
+      "exports": [
+        "Avatar"
+      ],
+      "typeExports": [
+        "AvatarProps",
+        "AvatarScale",
+        "AvatarTone"
+      ],
+      "variants": {
+        "controlSize": [
+          "lg",
+          "md",
+          "sm",
+          "xl"
+        ],
+        "tone": [
+          "accent",
+          "neutral",
+          "primary"
+        ]
+      },
+      "defaultVariants": {
+        "controlSize": "md",
+        "tone": "accent"
+      },
+      "props": [
+        {
+          "name": "controlSize",
+          "type": "AvatarScale",
+          "optional": true
+        },
+        {
+          "name": "initials",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "media",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Optional custom image node (e.g. expo-image, React Native Image, or web img)."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "tone",
+          "type": "AvatarTone",
+          "optional": true
+        }
+      ],
+      "unionTypes": {
+        "AvatarScale": [
+          "sm",
+          "md",
+          "lg",
+          "xl"
+        ],
+        "AvatarTone": [
+          "accent",
+          "neutral",
+          "primary"
+        ]
+      }
+    },
+    {
+      "name": "badge",
+      "source": "src/components/badge.tsx",
+      "entrypoint": "akara-tamagui",
+      "exports": [
+        "Badge"
+      ],
+      "typeExports": [
+        "BadgeProps",
+        "BadgeScale",
+        "BadgeTone"
+      ],
+      "variants": {
+        "controlSize": [
+          "md",
+          "sm"
+        ],
+        "tone": [
+          "accent",
+          "danger",
+          "info",
+          "neutral",
+          "success",
+          "warning"
+        ]
+      },
+      "defaultVariants": {
+        "controlSize": "md",
+        "tone": "neutral"
+      },
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": false
+        },
+        {
+          "name": "controlSize",
+          "type": "BadgeScale",
+          "optional": true
+        },
+        {
+          "name": "leading",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "tone",
+          "type": "BadgeTone",
+          "optional": true
+        }
+      ],
+      "unionTypes": {
+        "BadgeScale": [
+          "sm",
+          "md"
+        ],
+        "BadgeTone": [
+          "neutral",
+          "accent",
+          "success",
+          "warning",
+          "danger",
+          "info"
+        ]
+      }
+    },
+    {
+      "name": "button",
+      "source": "src/components/button.tsx",
+      "entrypoint": "akara-tamagui",
+      "exports": [
+        "Button",
+        "ButtonFrame"
+      ],
+      "typeExports": [
+        "ButtonProps"
+      ],
+      "variants": {
+        "controlSize": [
+          "icon",
+          "lg",
+          "md",
+          "sm"
+        ],
+        "disabled": [
+          "true"
+        ],
+        "fullWidth": [
+          "true"
+        ],
+        "tone": [
+          "destructive",
+          "ghost",
+          "link",
+          "outline",
+          "primary",
+          "primary-bordered",
+          "secondary"
+        ]
+      },
+      "defaultVariants": {
+        "controlSize": "md",
+        "tone": "primary"
+      },
+      "props": [
+        {
+          "name": "busy",
+          "type": "boolean",
+          "optional": true,
+          "description": "Alias for `loading` matching app-starter call sites."
+        },
+        {
+          "name": "busyText",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Alias for `loadingText` matching app-starter call sites."
+        },
+        {
+          "name": "icon",
+          "type": "GetProps<typeof ButtonFrame>[\"icon\"]",
+          "optional": true,
+          "description": "Tamagui Button icon passthrough."
+        },
+        {
+          "name": "iconAfter",
+          "type": "GetProps<typeof ButtonFrame>[\"iconAfter\"]",
+          "optional": true,
+          "description": "Tamagui Button iconAfter passthrough."
+        },
+        {
+          "name": "leftIcon",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Leading icon slot."
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "optional": true,
+          "description": "Shows a busy state, disables presses, and sets aria-busy."
+        },
+        {
+          "name": "loadingText",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Optional text shown while loading/busy."
+        },
+        {
+          "name": "rightIcon",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Trailing icon slot."
+        },
+        {
+          "name": "spinner",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Optional custom spinner node rendered while loading/busy."
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "source": "src/components/card.tsx",
+      "entrypoint": "akara-tamagui",
+      "exports": [
+        "CardSurface"
+      ],
+      "typeExports": [
+        "CardSurfaceProps"
+      ],
+      "variants": {
+        "interactive": [
+          "true"
+        ],
+        "paddingPreset": [
+          "lg",
+          "md",
+          "none",
+          "sm"
+        ],
+        "variant": [
+          "default",
+          "elevated",
+          "muted"
+        ]
+      },
+      "defaultVariants": {
+        "paddingPreset": "md",
+        "variant": "default"
+      },
+      "props": []
+    },
+    {
+      "name": "checkbox",
+      "source": "src/components/checkbox.tsx",
+      "entrypoint": "akara-tamagui",
+      "exports": [
+        "Checkbox"
+      ],
+      "typeExports": [
+        "CheckboxProps",
+        "CheckboxScale"
+      ],
+      "variants": {
+        "active": [
+          "false",
+          "true"
+        ],
+        "controlSize": [
+          "md",
+          "sm"
+        ],
+        "disabled": [
+          "true"
+        ],
+        "invalid": [
+          "true"
+        ]
+      },
+      "defaultVariants": {
+        "active": false,
+        "controlSize": "md"
+      },
+      "props": [
+        {
+          "name": "checked",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "controlSize",
+          "type": "CheckboxScale",
+          "optional": true
+        },
+        {
+          "name": "defaultChecked",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "indeterminate",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "invalid",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "onCheckedChange",
+          "type": "(checked: boolean) => void",
+          "optional": true
+        }
+      ],
+      "unionTypes": {
+        "CheckboxScale": [
+          "sm",
+          "md"
+        ]
+      }
+    },
+    {
+      "name": "chip",
+      "source": "src/components/chip.tsx",
+      "entrypoint": "akara-tamagui",
+      "exports": [
+        "Chip"
+      ],
+      "typeExports": [
+        "ChipProps",
+        "ChipScale",
+        "ChipTone"
+      ],
+      "variants": {
+        "appearance": [
+          "accent-selected",
+          "accent-unselected",
+          "default-selected",
+          "default-unselected"
+        ],
+        "controlSize": [
+          "md",
+          "sm"
+        ],
+        "disabled": [
+          "true"
+        ]
+      },
+      "defaultVariants": {
+        "appearance": "default-unselected",
+        "controlSize": "md"
+      },
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": false
+        },
+        {
+          "name": "controlSize",
+          "type": "ChipScale",
+          "optional": true
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "leading",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "onRemove",
+          "type": "() => void",
+          "optional": true
+        },
+        {
+          "name": "onSelectedChange",
+          "type": "(selected: boolean) => void",
+          "optional": true
+        },
+        {
+          "name": "removeLabel",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "selected",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "tone",
+          "type": "ChipTone",
+          "optional": true
+        },
+        {
+          "name": "trailing",
+          "type": "ReactNode",
+          "optional": true
+        }
+      ],
+      "unionTypes": {
+        "ChipScale": [
+          "sm",
+          "md"
+        ],
+        "ChipTone": [
+          "default",
+          "accent"
+        ]
+      }
+    },
+    {
+      "name": "context-menu",
+      "source": "src/components/context-menu.tsx",
+      "entrypoint": "akara-tamagui",
+      "description": "Trigger + floating menu with optional `presentation=\"sheet\"` action-sheet mode for native apps to avoid clipping inside scroll containers.",
+      "exports": [
+        "ContextMenu"
+      ],
+      "typeExports": [
+        "ContextMenuAlign",
+        "ContextMenuItem",
+        "ContextMenuPresentation",
+        "ContextMenuProps"
+      ],
+      "variants": {
+        "align": [
+          "end",
+          "start"
+        ],
+        "destructive": [
+          "false",
+          "true"
+        ],
+        "disabled": [
+          "true"
+        ]
+      },
+      "defaultVariants": {
+        "align": "start",
+        "destructive": false
+      },
+      "props": [
+        {
+          "name": "align",
+          "type": "ContextMenuAlign",
+          "optional": true
+        },
+        {
+          "name": "cancelLabel",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Optional cancel button label (rendered in sheet mode footer)."
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "items",
+          "type": "ContextMenuItem[]",
+          "optional": false
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "optional": true
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "presentation",
+          "type": "ContextMenuPresentation",
+          "optional": true,
+          "description": "Use \"sheet\" to avoid clipping inside native ScrollView/FlatList containers."
+        },
+        {
+          "name": "sheetProps",
+          "type": "Omit<SheetProps, \"open\" | \"onOpenChange\" | \"children\">",
+          "optional": true
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Optional header title shown in sheet mode (or above inline items)."
+        },
+        {
+          "name": "trigger",
+          "type": "ReactNode",
+          "optional": false
+        }
+      ],
+      "unionTypes": {
+        "ContextMenuAlign": [
+          "start",
+          "end"
+        ],
+        "ContextMenuPresentation": [
+          "inline",
+          "sheet"
+        ]
+      }
+    },
+    {
+      "name": "dialog",
+      "source": "src/components/dialog.tsx",
+      "entrypoint": "akara-tamagui",
+      "description": "Lightweight themed modal overlay with zero extra native dependencies. For native OS-level <Modal> portals and Android hardware-back support, import `NativeDialog` from `akara-tamagui/native` or pass `renderModal`.",
+      "exports": [
+        "Dialog"
+      ],
+      "typeExports": [
+        "DialogProps",
+        "OverlayInsets",
+        "OverlayModalRenderProps"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": false
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "dismissOnBackdrop",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "dismissOnEscape",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "footer",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "optional": true
+        },
+        {
+          "name": "onRequestClose",
+          "type": "() => void",
+          "optional": false
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "renderModal",
+          "type": "(props: OverlayModalRenderProps) => ReactNode",
+          "optional": true,
+          "description": "Optional modal/portal wrapper (e.g. React Native <Modal> via akara-tamagui/native)."
+        },
+        {
+          "name": "safeAreaInsets",
+          "type": "OverlayInsets",
+          "optional": true,
+          "description": "Optional safe-area insets applied to the backdrop container."
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "visible",
+          "type": "boolean",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "empty-state",
+      "source": "src/components/empty-state.tsx",
+      "entrypoint": "akara-tamagui",
+      "exports": [
+        "EmptyState"
+      ],
+      "typeExports": [
+        "EmptyStateProps"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "props": [
+        {
+          "name": "action",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "source": "src/components/field.tsx",
+      "entrypoint": "akara-tamagui",
+      "exports": [
+        "Field",
+        "Label"
+      ],
+      "typeExports": [
+        "FieldProps",
+        "LabelProps"
+      ],
+      "variants": {
+        "disabled": [
+          "true"
+        ],
+        "invalid": [
+          "true"
+        ]
+      },
+      "defaultVariants": {},
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "error",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "hint",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "htmlFor",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "labelProps",
+          "type": "Omit<LabelProps, \"children\">",
+          "optional": true
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "source": "src/components/input.tsx",
+      "entrypoint": "akara-tamagui",
+      "exports": [
+        "Input"
+      ],
+      "typeExports": [
+        "InputProps"
+      ],
+      "variants": {
+        "controlSize": [
+          "lg",
+          "md",
+          "sm"
+        ],
+        "disabled": [
+          "true"
+        ],
+        "focused": [
+          "true"
+        ],
+        "invalid": [
+          "true"
+        ]
+      },
+      "defaultVariants": {
+        "controlSize": "md"
+      },
+      "props": [
+        {
+          "name": "leftIcon",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Leading icon slot."
+        },
+        {
+          "name": "ref",
+          "type": "Ref<any>",
+          "optional": true,
+          "description": "Ref forwarded to the underlying input element."
+        },
+        {
+          "name": "rightIcon",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Trailing icon slot."
+        }
+      ]
+    },
+    {
+      "name": "layout",
+      "source": "src/components/layout.tsx",
+      "entrypoint": "akara-tamagui",
+      "exports": [
+        "Separator",
+        "XStack",
+        "YStack"
+      ],
+      "typeExports": [
+        "SeparatorProps",
+        "XStackProps",
+        "YStackProps"
+      ],
+      "variants": {
+        "orientation": [
+          "horizontal",
+          "vertical"
+        ]
+      },
+      "defaultVariants": {
+        "orientation": "horizontal"
+      },
+      "props": []
+    },
+    {
+      "name": "list-item",
+      "source": "src/components/list-item.tsx",
+      "entrypoint": "akara-tamagui",
+      "exports": [
+        "ListItem"
+      ],
+      "typeExports": [
+        "ListItemProps"
+      ],
+      "variants": {
+        "disabled": [
+          "true"
+        ],
+        "interactive": [
+          "true"
+        ],
+        "paddingPreset": [
+          "lg",
+          "md",
+          "sm"
+        ]
+      },
+      "defaultVariants": {
+        "paddingPreset": "md"
+      },
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "leading",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "subtitle",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "optional": false
+        },
+        {
+          "name": "trailing",
+          "type": "ReactNode",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "otp-input",
+      "source": "src/components/otp-input.tsx",
+      "entrypoint": "akara-tamagui",
+      "description": "Multi-digit verification code input backed by a single overlaid Input so SMS autofill (iOS oneTimeCode / Android sms-otp), paste, and backspace work consistently across iOS, Android, and web.",
+      "exports": [
+        "OTPInput"
+      ],
+      "typeExports": [
+        "OTPInputProps",
+        "OTPInputScale"
+      ],
+      "variants": {
+        "controlSize": [
+          "lg",
+          "md",
+          "sm"
+        ],
+        "disabled": [
+          "true"
+        ],
+        "focused": [
+          "true"
+        ],
+        "invalid": [
+          "true"
+        ]
+      },
+      "defaultVariants": {
+        "controlSize": "md"
+      },
+      "props": [
+        {
+          "name": "autoFocus",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "controlSize",
+          "type": "OTPInputScale",
+          "optional": true
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "inputProps",
+          "type": "Omit< InputProps, | \"value\" | \"defaultValue\" | \"onChangeText\" | \"maxLength\" | \"disabled\" | \"invalid\" >",
+          "optional": true
+        },
+        {
+          "name": "invalid",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "numericOnly",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "onComplete",
+          "type": "(value: string) => void",
+          "optional": true
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "optional": true
+        },
+        {
+          "name": "secureTextEntry",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "unionTypes": {
+        "OTPInputScale": [
+          "sm",
+          "md",
+          "lg"
+        ]
+      }
+    },
+    {
+      "name": "progress",
+      "source": "src/components/progress.tsx",
+      "entrypoint": "akara-tamagui",
+      "exports": [
+        "Progress"
+      ],
+      "typeExports": [
+        "ProgressLabelPosition",
+        "ProgressProps",
+        "ProgressScale",
+        "ProgressTone"
+      ],
+      "variants": {
+        "controlSize": [
+          "lg",
+          "md",
+          "sm"
+        ],
+        "tone": [
+          "danger",
+          "info",
+          "primary",
+          "success",
+          "warning"
+        ]
+      },
+      "defaultVariants": {
+        "controlSize": "md",
+        "tone": "primary"
+      },
+      "props": [
+        {
+          "name": "controlSize",
+          "type": "ProgressScale",
+          "optional": true
+        },
+        {
+          "name": "formatLabel",
+          "type": "(value: number, max: number, percent: number) => string",
+          "optional": true,
+          "description": "Optional custom formatter for the percentage label."
+        },
+        {
+          "name": "labelPosition",
+          "type": "ProgressLabelPosition",
+          "optional": true,
+          "description": "Placement of the percentage label when `showLabel` is true."
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "showLabel",
+          "type": "boolean",
+          "optional": true,
+          "description": "Displays a formatted percentage readout alongside the bar."
+        },
+        {
+          "name": "tone",
+          "type": "ProgressTone",
+          "optional": true
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "optional": false
+        }
+      ],
+      "unionTypes": {
+        "ProgressLabelPosition": [
+          "top",
+          "inline"
+        ],
+        "ProgressScale": [
+          "sm",
+          "md",
+          "lg"
+        ],
+        "ProgressTone": [
+          "primary",
+          "success",
+          "warning",
+          "danger",
+          "info"
+        ]
+      }
+    },
+    {
+      "name": "select",
+      "source": "src/components/select.tsx",
+      "entrypoint": "akara-tamagui",
+      "description": "Accessible dropdown select with optional `presentation=\"sheet\"` mode to prevent clipping inside native ScrollView / FlatList containers.",
+      "exports": [
+        "Select"
+      ],
+      "typeExports": [
+        "SelectOption",
+        "SelectPresentation",
+        "SelectProps",
+        "SelectScale"
+      ],
+      "variants": {
+        "controlSize": [
+          "lg",
+          "md",
+          "sm"
+        ],
+        "disabled": [
+          "true"
+        ],
+        "highlighted": [
+          "true"
+        ],
+        "invalid": [
+          "true"
+        ],
+        "open": [
+          "true"
+        ],
+        "selected": [
+          "false",
+          "true"
+        ]
+      },
+      "defaultVariants": {
+        "controlSize": "md"
+      },
+      "props": [
+        {
+          "name": "chevron",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "controlSize",
+          "type": "SelectScale",
+          "optional": true
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "defaultValue",
+          "type": "Value",
+          "optional": true
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "emptyText",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "invalid",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Optional inline label rendered above the trigger (also used as sheet title)."
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "optional": true
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: Value) => void",
+          "optional": true
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "options",
+          "type": "SelectOption<Value>[]",
+          "optional": false
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "presentation",
+          "type": "SelectPresentation",
+          "optional": true,
+          "description": "Use \"sheet\" to avoid clipping inside native ScrollView/FlatList containers."
+        },
+        {
+          "name": "sheetProps",
+          "type": "Omit<SheetProps, \"open\" | \"onOpenChange\" | \"children\">",
+          "optional": true
+        },
+        {
+          "name": "value",
+          "type": "Value",
+          "optional": true
+        }
+      ],
+      "unionTypes": {
+        "SelectPresentation": [
+          "inline",
+          "sheet"
+        ],
+        "SelectScale": [
+          "sm",
+          "md",
+          "lg"
+        ]
+      }
+    },
+    {
+      "name": "sheet",
+      "source": "src/components/sheet.tsx",
+      "entrypoint": "akara-tamagui",
+      "description": "Lightweight bottom-sheet overlay with zero extra native dependencies. For native OS-level <Modal> portals, Android hardware-back support, and React Native <ScrollView>, import `NativeSheet` from `akara-tamagui/native`.",
+      "exports": [
+        "Sheet"
+      ],
+      "typeExports": [
+        "SheetProps"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "dismissOnBackdrop",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "dismissOnEscape",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "footer",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "initialSnapIndex",
+          "type": "number",
+          "optional": true,
+          "description": "Starting index inside `snapPoints`."
+        },
+        {
+          "name": "maxHeightFraction",
+          "type": "number",
+          "optional": true,
+          "description": "Maximum sheet height as a fraction of the viewport (0.1 to 1)."
+        },
+        {
+          "name": "minHeightFraction",
+          "type": "number",
+          "optional": true,
+          "description": "Minimum sheet height as a fraction of the viewport (0.1 to 1)."
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "optional": true
+        },
+        {
+          "name": "onSnapChange",
+          "type": "(index: number, fraction: number) => void",
+          "optional": true,
+          "description": "Fired when the active snap point changes."
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "renderModal",
+          "type": "(props: OverlayModalRenderProps) => ReactNode",
+          "optional": true,
+          "description": "Optional modal/portal wrapper (e.g. React Native <Modal> via akara-tamagui/native)."
+        },
+        {
+          "name": "renderScrollView",
+          "type": "(props: { children: ReactNode }) => ReactNode",
+          "optional": true,
+          "description": "Optional scroll view wrapper for native scrollable bodies."
+        },
+        {
+          "name": "safeAreaInsets",
+          "type": "OverlayInsets",
+          "optional": true,
+          "description": "Optional safe-area insets applied to the sheet panel."
+        },
+        {
+          "name": "scrollable",
+          "type": "boolean",
+          "optional": true,
+          "description": "Makes the body region scrollable while keeping the header and footer sticky."
+        },
+        {
+          "name": "showHandle",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "snapPoints",
+          "type": "number[]",
+          "optional": true,
+          "description": "Optional snap point height fractions cycled when pressing the handle."
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "source": "src/components/skeleton.tsx",
+      "entrypoint": "akara-tamagui",
+      "description": "Loading placeholder block. On native iOS/Android, use `NativeSkeleton` from `akara-tamagui/native` for an `Animated.loop` pulse respecting `AccessibilityInfo.isReduceMotionEnabled()`.",
+      "exports": [
+        "Skeleton"
+      ],
+      "typeExports": [
+        "SkeletonProps"
+      ],
+      "variants": {
+        "variant": [
+          "circle",
+          "rect",
+          "text"
+        ]
+      },
+      "defaultVariants": {
+        "variant": "rect"
+      },
+      "props": [
+        {
+          "name": "animated",
+          "type": "boolean",
+          "optional": true,
+          "description": "Enables a reduced-motion-aware pulse animation."
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "source": "src/components/switch.tsx",
+      "entrypoint": "akara-tamagui",
+      "exports": [
+        "Switch"
+      ],
+      "typeExports": [
+        "SwitchProps",
+        "SwitchScale"
+      ],
+      "variants": {
+        "checked": [
+          "false",
+          "true"
+        ],
+        "controlSize": [
+          "md",
+          "sm"
+        ],
+        "disabled": [
+          "true"
+        ]
+      },
+      "defaultVariants": {
+        "checked": false,
+        "controlSize": "md"
+      },
+      "props": [
+        {
+          "name": "checked",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "controlSize",
+          "type": "SwitchScale",
+          "optional": true
+        },
+        {
+          "name": "defaultChecked",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "onCheckedChange",
+          "type": "(checked: boolean) => void",
+          "optional": true
+        }
+      ],
+      "unionTypes": {
+        "SwitchScale": [
+          "sm",
+          "md"
+        ]
+      }
+    },
+    {
+      "name": "tabs",
+      "source": "src/components/tabs.tsx",
+      "entrypoint": "akara-tamagui",
+      "exports": [
+        "Tabs"
+      ],
+      "typeExports": [
+        "TabsContentProps",
+        "TabsListProps",
+        "TabsProps",
+        "TabsTabProps",
+        "TabsVariant"
+      ],
+      "variants": {
+        "appearance": [
+          "segmented-active",
+          "segmented-inactive",
+          "underline-active",
+          "underline-inactive"
+        ],
+        "disabled": [
+          "true"
+        ],
+        "variant": [
+          "segmented",
+          "underline"
+        ]
+      },
+      "defaultVariants": {
+        "variant": "underline"
+      },
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": false
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "forceMount",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "optional": true
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "variant",
+          "type": "TabsVariant",
+          "optional": true
+        }
+      ],
+      "unionTypes": {
+        "TabsVariant": [
+          "underline",
+          "segmented"
+        ]
+      }
+    },
+    {
+      "name": "text",
+      "source": "src/components/text.tsx",
+      "entrypoint": "akara-tamagui",
+      "exports": [
+        "Text"
+      ],
+      "typeExports": [
+        "TextProps"
+      ],
+      "variants": {
+        "tone": [
+          "danger",
+          "default",
+          "info",
+          "inverse",
+          "muted",
+          "primary",
+          "success",
+          "warning"
+        ],
+        "variant": [
+          "body",
+          "caption",
+          "code",
+          "heading",
+          "label",
+          "muted",
+          "title"
+        ]
+      },
+      "defaultVariants": {
+        "variant": "body"
+      },
+      "props": []
+    },
+    {
+      "name": "textarea",
+      "source": "src/components/textarea.tsx",
+      "entrypoint": "akara-tamagui",
+      "exports": [
+        "TextArea"
+      ],
+      "typeExports": [
+        "TextAreaProps"
+      ],
+      "variants": {
+        "controlSize": [
+          "lg",
+          "md",
+          "sm"
+        ],
+        "disabled": [
+          "true"
+        ],
+        "invalid": [
+          "true"
+        ]
+      },
+      "defaultVariants": {
+        "controlSize": "md"
+      },
+      "props": []
+    },
+    {
+      "name": "toast",
+      "source": "src/components/toast.tsx",
+      "entrypoint": "akara-tamagui",
+      "exports": [
+        "Toast",
+        "ToastProvider",
+        "useToast"
+      ],
+      "typeExports": [
+        "ToastOptions",
+        "ToastPosition",
+        "ToastProps",
+        "ToastProviderProps",
+        "ToastTone"
+      ],
+      "variants": {
+        "tone": [
+          "danger",
+          "info",
+          "neutral",
+          "success",
+          "warning"
+        ]
+      },
+      "defaultVariants": {
+        "tone": "neutral"
+      },
+      "props": [
+        {
+          "name": "action",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "bottomOffset",
+          "type": "number",
+          "optional": true,
+          "description": "Extra bottom offset in pixels (e.g. tab bar / safe-area inset)."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": false
+        },
+        {
+          "name": "defaultDuration",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "dismissLabel",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "maxVisible",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "onDismiss",
+          "type": "() => void",
+          "optional": true
+        },
+        {
+          "name": "position",
+          "type": "ToastPosition",
+          "optional": true
+        },
+        {
+          "name": "renderPortal",
+          "type": "(children: ReactNode) => ReactNode",
+          "optional": true,
+          "description": "Optional portal/overlay wrapper (e.g. FullWindowOverlay or root siblings on native)."
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "tone",
+          "type": "ToastTone",
+          "optional": true
+        },
+        {
+          "name": "topOffset",
+          "type": "number",
+          "optional": true,
+          "description": "Extra top offset in pixels (e.g. header / safe-area inset)."
+        }
+      ],
+      "unionTypes": {
+        "ToastPosition": [
+          "top",
+          "bottom"
+        ],
+        "ToastTone": [
+          "neutral",
+          "info",
+          "success",
+          "warning",
+          "danger"
+        ]
+      }
+    }
+  ],
+  "nativeAdapters": [
+    {
+      "name": "NativeAlertDialog",
+      "source": "src/native.tsx",
+      "entrypoint": "akara-tamagui/native",
+      "description": "AlertDialog rendered inside React Native's native `<Modal>` with Android hardware-back dismissal via `onRequestClose`."
+    },
+    {
+      "name": "NativeContextMenu",
+      "source": "src/native.tsx",
+      "entrypoint": "akara-tamagui/native",
+      "description": "ContextMenu defaulting to `presentation=\"sheet\"` backed by React Native `<Modal>` and `<ScrollView>` for unclipped native action sheets."
+    },
+    {
+      "name": "NativeDialog",
+      "source": "src/native.tsx",
+      "entrypoint": "akara-tamagui/native",
+      "description": "Dialog rendered inside React Native's native `<Modal>` with Android hardware-back dismissal via `onRequestClose`."
+    },
+    {
+      "name": "NativeSelect",
+      "source": "src/native.tsx",
+      "entrypoint": "akara-tamagui/native",
+      "description": "Select defaulting to `presentation=\"sheet\"` backed by React Native `<Modal>` and `<ScrollView>` so dropdown menus never clip inside scroll containers."
+    },
+    {
+      "name": "NativeSheet",
+      "source": "src/native.tsx",
+      "entrypoint": "akara-tamagui/native",
+      "description": "Sheet rendered inside React Native's native `<Modal>` with slide animation, Android hardware-back support, and a native `<ScrollView>` body."
+    },
+    {
+      "name": "NativeSkeleton",
+      "source": "src/native.tsx",
+      "entrypoint": "akara-tamagui/native",
+      "description": "Skeleton with a native `Animated.loop` pulse respecting `AccessibilityInfo.isReduceMotionEnabled()`."
+    }
+  ],
+  "designSystem": {
+    "brandPresets": [
+      "amber",
+      "emerald",
+      "indigo",
+      "rose"
+    ],
+    "themes": [
+      "dark",
+      "dark_amber",
+      "dark_emerald",
+      "dark_indigo",
+      "dark_rose",
+      "light",
+      "light_amber",
+      "light_emerald",
+      "light_indigo",
+      "light_rose"
+    ],
+    "tokens": {
+      "size": {
+        "1": 4,
+        "2": 8,
+        "3": 12,
+        "4": 16,
+        "5": 20,
+        "6": 24,
+        "7": 32,
+        "8": 40,
+        "9": 48,
+        "10": 56,
+        "true": 16
+      },
+      "space": {
+        "1": 4,
+        "2": 8,
+        "3": 12,
+        "4": 16,
+        "5": 20,
+        "6": 24,
+        "7": 32,
+        "8": 40,
+        "9": 48,
+        "10": 56,
+        "true": 16
+      },
+      "radius": {
+        "1": 4,
+        "2": 8,
+        "3": 12,
+        "4": 16,
+        "5": 20,
+        "6": 24,
+        "full": 9999,
+        "true": 12
+      },
+      "zIndex": {
+        "0": 0,
+        "1": 1,
+        "10": 10,
+        "100": 100,
+        "1000": 1000
+      },
+      "color": {
+        "accentInkDark": "#c4c5ff",
+        "accentInkLight": "#4546bd",
+        "accentSoftDark": "#292a50",
+        "accentSoftLight": "#eeefff",
+        "backgroundDark": "#10121a",
+        "backgroundLight": "#f7f8fc",
+        "borderDark": "#303444",
+        "borderHoverDark": "#43485c",
+        "borderHoverLight": "#c8cede",
+        "borderLight": "#e2e5ef",
+        "dangerDark": "#ff8a80",
+        "dangerForegroundDark": "#2a0e10",
+        "dangerForegroundLight": "#ffffff",
+        "dangerHoverDark": "#ffa39b",
+        "dangerHoverLight": "#991b13",
+        "dangerLight": "#b42318",
+        "dangerPressDark": "#ff7569",
+        "dangerPressLight": "#82160f",
+        "dangerSoftDark": "#3d1e22",
+        "dangerSoftLight": "#fef3f2",
+        "focusRingDark": "#9192ff",
+        "focusRingLight": "#5b5ce2",
+        "foregroundDark": "#f5f6fb",
+        "foregroundLight": "#171b2c",
+        "infoDark": "#93c5fd",
+        "infoLight": "#1d4ed8",
+        "infoSoftDark": "#172b4d",
+        "infoSoftLight": "#eff6ff",
+        "mutedDark": "#252938",
+        "mutedForegroundDark": "#a5acc0",
+        "mutedForegroundLight": "#5d667a",
+        "mutedHoverDark": "#2f3447",
+        "mutedHoverLight": "#e5e8f2",
+        "mutedLight": "#f0f1f8",
+        "mutedPressDark": "#393f55",
+        "mutedPressLight": "#d9ddeb",
+        "overlayDark": "rgba(0, 0, 0, 0.65)",
+        "overlayLight": "rgba(23, 27, 44, 0.45)",
+        "primaryDark": "#9192ff",
+        "primaryForegroundDark": "#151629",
+        "primaryForegroundLight": "#ffffff",
+        "primaryHoverDark": "#a9aaff",
+        "primaryHoverLight": "#4849c7",
+        "primaryLight": "#5b5ce2",
+        "primaryPressDark": "#7b7df2",
+        "primaryPressLight": "#3e3fb3",
+        "shadowDark": "rgba(0, 0, 0, 0.35)",
+        "shadowLight": "rgba(23, 27, 44, 0.09)",
+        "successDark": "#75e2b0",
+        "successLight": "#13724f",
+        "successSoftDark": "#173a30",
+        "successSoftLight": "#e8f7ef",
+        "surfaceDark": "#191c27",
+        "surfaceLight": "#ffffff",
+        "warningDark": "#f2bf6a",
+        "warningLight": "#8a4d00",
+        "warningSoftDark": "#44351f",
+        "warningSoftLight": "#fff4df"
+      }
+    },
+    "media": {
+      "xs": {
+        "maxWidth": 660
+      },
+      "sm": {
+        "maxWidth": 800
+      },
+      "md": {
+        "maxWidth": 1020
+      },
+      "lg": {
+        "maxWidth": 1280
+      },
+      "xl": {
+        "maxWidth": 1420
+      },
+      "gtXs": {
+        "minWidth": 661
+      },
+      "gtSm": {
+        "minWidth": 801
+      },
+      "gtMd": {
+        "minWidth": 1021
+      },
+      "gtLg": {
+        "minWidth": 1281
+      },
+      "short": {
+        "maxHeight": 820
+      },
+      "tall": {
+        "minHeight": 821
+      },
+      "hoverNone": {
+        "hover": "none"
+      },
+      "pointerCoarse": {
+        "pointer": "coarse"
+      }
+    },
+    "shorthands": {
+      "p": "padding",
+      "pt": "paddingTop",
+      "pr": "paddingRight",
+      "pb": "paddingBottom",
+      "pl": "paddingLeft",
+      "px": "paddingHorizontal",
+      "py": "paddingVertical",
+      "m": "margin",
+      "mt": "marginTop",
+      "mr": "marginRight",
+      "mb": "marginBottom",
+      "ml": "marginLeft",
+      "mx": "marginHorizontal",
+      "my": "marginVertical",
+      "bg": "backgroundColor",
+      "br": "borderRadius",
+      "bw": "borderWidth",
+      "bc": "borderColor",
+      "w": "width",
+      "h": "height",
+      "miw": "minWidth",
+      "mih": "minHeight",
+      "maw": "maxWidth",
+      "mah": "maxHeight",
+      "f": "flex",
+      "fd": "flexDirection",
+      "fw": "flexWrap",
+      "ai": "alignItems",
+      "ac": "alignContent",
+      "as": "alignSelf",
+      "jc": "justifyContent",
+      "fs": "fontSize",
+      "lh": "lineHeight",
+      "ta": "textAlign",
+      "ls": "letterSpacing",
+      "zi": "zIndex",
+      "o": "opacity"
+    },
+    "fonts": [
+      "body",
+      "heading",
+      "mono"
+    ]
+  },
+  "verification": {
+    "primaryCommand": "npm run verify",
+    "jsonCommand": "npm run verify -- --json",
+    "fastCommand": "npm run verify -- --fast",
+    "generateCatalogCommand": "npm run generate:catalog",
+    "prContractCommand": "npm run check:pr",
+    "checks": [
+      "typecheck",
+      "check:types-aug",
+      "build",
+      "test",
+      "check:contrast",
+      "check:themes",
+      "check:variants",
+      "check:invariants",
+      "check:catalog",
+      "check:release"
+    ]
+  },
+  "invariants": [
+    {
+      "id": "concrete-theme-colors",
+      "rule": "All theme entries must be concrete hex/rgba strings (no $token refs); Tamagui native resolves only 1 level.",
+      "enforcedBy": "scripts/check-themes.mjs"
+    },
+    {
+      "id": "wcag-aa-contrast",
+      "rule": "All light, dark, and brand-preset color pairs must meet WCAG AA (>= 4.5:1).",
+      "enforcedBy": "scripts/check-contrast.mjs"
+    },
+    {
+      "id": "no-variant-collisions",
+      "rule": "No styled() variant key may collide with @tamagui/helpers style props or config shorthands (use controlSize / paddingPreset).",
+      "enforcedBy": "scripts/check-variants.mjs"
+    },
+    {
+      "id": "bundle-purity",
+      "rule": "Only src/native.tsx may import react-native or expo packages so web/Next.js bundles stay clean.",
+      "enforcedBy": "scripts/check-invariants.mjs"
+    },
+    {
+      "id": "no-color-inherit",
+      "rule": "Never use color/backgroundColor/borderColor=\"inherit\" (invalid on React Native).",
+      "enforcedBy": "scripts/check-invariants.mjs"
+    },
+    {
+      "id": "strict-types-and-exports",
+      "rule": "No new explicit any beyond scripts/invariants-baseline.json, no @ts-ignore/@ts-nocheck, full src/index.tsx export parity, and full tests/types/augmentation.test-d.ts coverage.",
+      "enforcedBy": "scripts/check-invariants.mjs"
+    },
+    {
+      "id": "tamagui-input-unstyled",
+      "rule": "styled(TamaguiInput | TamaguiTextArea) must set unstyled: true to prevent size=\"$true\" 16px collapse.",
+      "enforcedBy": "scripts/check-invariants.mjs"
+    },
+    {
+      "id": "catalog-freshness",
+      "rule": "akara.manifest.json and llms.txt must stay generated in sync with src/ and dist/config.js.",
+      "enforcedBy": "scripts/generate-catalog.mjs --check"
+    },
+    {
+      "id": "release-consistency",
+      "rule": "package.json version must match package-lock.json and have a CHANGELOG.md heading.",
+      "enforcedBy": "scripts/check-release.mjs"
+    }
+  ],
+  "playbooks": [
+    ".agents/playbooks/add-component.md",
+    ".agents/playbooks/autonomous-pr.md",
+    ".agents/playbooks/fix-bug.md",
+    ".agents/playbooks/modify-theme.md",
+    ".agents/playbooks/release.md"
+  ]
+}
