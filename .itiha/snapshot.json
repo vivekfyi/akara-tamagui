@@ -3,10 +3,10 @@
   "project_key": "AKR",
   "project_name": "akara-tamagui",
   "counts": {
-    "pending": 35,
+    "pending": 34,
     "in_progress": 0,
     "blocked": 0,
-    "done": 0,
+    "done": 1,
     "cancelled": 0,
     "ready": 1,
     "total_tasks": 35,
@@ -32,7 +32,7 @@
     {
       "task_id": "AKR-001",
       "title": "Dogfood itiha provenance ledger on akara-tamagui",
-      "status": "pending",
+      "status": "done",
       "owner": "human",
       "depends_on": [],
       "is_ready": false

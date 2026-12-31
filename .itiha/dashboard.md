@@ -2,12 +2,12 @@
 
 ## Overview
 
-- 35 tasks · 35 pending · 0 in progress · 0 blocked · 0 done
+- 35 tasks · 34 pending · 0 in progress · 0 blocked · 1 done
 - 1 run · 7 decisions · 0 post-mortems
 
 ## Board
 
-- AKR-001 · pending · human — Dogfood itiha provenance ledger on akara-tamagui
+- AKR-001 · done · human — Dogfood itiha provenance ledger on akara-tamagui
 - AKR-002 · pending · agent — Audit the v0.7.1 API and compatibility baseline
 - AKR-003 · pending · agent — Define semantic tokens and override precedence
 - AKR-004 · pending · agent — Specify props, compound parts and unstyled behavior
