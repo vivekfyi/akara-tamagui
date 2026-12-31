@@ -5,7 +5,11 @@
     "version": "0.1.0",
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
-    "platforms": ["ios", "android", "web"],
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
     "runtimeVersion": {
       "policy": "appVersion"
     },
@@ -14,6 +18,17 @@
     },
     "experiments": {
       "baseUrl": "/akara-tamagui/demo"
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "0c256282-63c1-4d58-b853-897cfc3136ec"
+      }
+    },
+    "owner": "vivex",
+    "updates": {
+      "url": "https://u.expo.dev/0c256282-63c1-4d58-b853-897cfc3136ec"
+    },
+    "android": {},
+    "ios": {}
   }
 }
