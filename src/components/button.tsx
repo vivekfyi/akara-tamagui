@@ -252,8 +252,8 @@ export function Button({
       controlSize={controlSize}
       color={resolvedColor}
       disabled={isDisabled}
-      aria-busy={ariaBusy ?? isBusy}
-      aria-disabled={isDisabled}
+      aria-busy={ariaBusy ?? (isBusy || undefined)}
+      aria-disabled={isDisabled || undefined}
       {...(isLink
         ? { height: "auto", paddingHorizontal: 0, paddingVertical: 0 }
         : isIconSize

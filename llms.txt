@@ -1,4 +1,4 @@
-# akara-tamagui (v0.7.0)
+# akara-tamagui (v0.7.1)
 
 > Akara design system for Expo apps targeting iOS, Android, and web — implemented with Tamagui.
 
