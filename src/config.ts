@@ -125,9 +125,10 @@ export const tokens = createTokens({
 
 const systemFontFamily =
   'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+const monoFontFamily =
+  'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace';
 
-const headingFont = createFont({
-  family: systemFontFamily,
+const headingFontBase = {
   size: {
     1: 12,
     2: 14,
@@ -176,10 +177,9 @@ const headingFont = createFont({
     10: "800",
     true: "600",
   },
-});
+};
 
-const bodyFont = createFont({
-  family: systemFontFamily,
+const bodyFontBase = {
   size: {
     1: 11,
     2: 12,
@@ -232,11 +232,9 @@ const bodyFont = createFont({
     10: "700",
     true: "400",
   },
-});
+};
 
-const monoFont = createFont({
-  family:
-    'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
+const monoFontBase = {
   size: {
     1: 11,
     2: 12,
@@ -258,13 +256,26 @@ const monoFont = createFont({
   weight: {
     true: "400",
   },
-});
-
-export const fonts = {
-  heading: headingFont,
-  body: bodyFont,
-  mono: monoFont,
 };
+
+function createAkaraFonts(fontFamilies?: AkaraFontFamilies) {
+  return {
+    heading: createFont({
+      family: fontFamilies?.heading ?? systemFontFamily,
+      ...headingFontBase,
+    }),
+    body: createFont({
+      family: fontFamilies?.body ?? systemFontFamily,
+      ...bodyFontBase,
+    }),
+    mono: createFont({
+      family: fontFamilies?.mono ?? monoFontFamily,
+      ...monoFontBase,
+    }),
+  };
+}
+
+export const fonts = createAkaraFonts();
 
 export const shorthands = {
   p: "padding",
@@ -322,92 +333,337 @@ export const media = {
   pointerCoarse: { pointer: "coarse" },
 } as const;
 
+export interface BrandAccentColors {
+  primary: string;
+  primaryHover: string;
+  primaryPress: string;
+  primaryForeground: string;
+  focusRing: string;
+  accentSoft: string;
+  accentInk: string;
+}
+
+export interface BrandPalette {
+  light: BrandAccentColors;
+  dark: BrandAccentColors;
+}
+
+export const brandPresets = {
+  indigo: {
+    light: {
+      primary: colorValues.primaryLight,
+      primaryHover: colorValues.primaryHoverLight,
+      primaryPress: colorValues.primaryPressLight,
+      primaryForeground: colorValues.primaryForegroundLight,
+      focusRing: colorValues.focusRingLight,
+      accentSoft: colorValues.accentSoftLight,
+      accentInk: colorValues.accentInkLight,
+    },
+    dark: {
+      primary: colorValues.primaryDark,
+      primaryHover: colorValues.primaryHoverDark,
+      primaryPress: colorValues.primaryPressDark,
+      primaryForeground: colorValues.primaryForegroundDark,
+      focusRing: colorValues.focusRingDark,
+      accentSoft: colorValues.accentSoftDark,
+      accentInk: colorValues.accentInkDark,
+    },
+  },
+  emerald: {
+    light: {
+      primary: "#047857",
+      primaryHover: "#065f46",
+      primaryPress: "#064e3b",
+      primaryForeground: "#ffffff",
+      focusRing: "#047857",
+      accentSoft: "#ecfdf5",
+      accentInk: "#065f46",
+    },
+    dark: {
+      primary: "#34d399",
+      primaryHover: "#6ee7b7",
+      primaryPress: "#10b981",
+      primaryForeground: "#052e16",
+      focusRing: "#34d399",
+      accentSoft: "#0f3328",
+      accentInk: "#6ee7b7",
+    },
+  },
+  amber: {
+    light: {
+      primary: "#b45309",
+      primaryHover: "#92400e",
+      primaryPress: "#78350f",
+      primaryForeground: "#ffffff",
+      focusRing: "#b45309",
+      accentSoft: "#fffbeb",
+      accentInk: "#92400e",
+    },
+    dark: {
+      primary: "#fbbf24",
+      primaryHover: "#fcd34d",
+      primaryPress: "#f59e0b",
+      primaryForeground: "#291600",
+      focusRing: "#fbbf24",
+      accentSoft: "#3d2a0d",
+      accentInk: "#fde68a",
+    },
+  },
+  rose: {
+    light: {
+      primary: "#be123c",
+      primaryHover: "#9f1239",
+      primaryPress: "#881337",
+      primaryForeground: "#ffffff",
+      focusRing: "#be123c",
+      accentSoft: "#fff1f2",
+      accentInk: "#9f1239",
+    },
+    dark: {
+      primary: "#fb7185",
+      primaryHover: "#fda4af",
+      primaryPress: "#f43f5e",
+      primaryForeground: "#2e0a14",
+      focusRing: "#fb7185",
+      accentSoft: "#3f1722",
+      accentInk: "#fecdd3",
+    },
+  },
+} satisfies Record<string, BrandPalette>;
+
+export type BrandPresetName = keyof typeof brandPresets;
+
 // Use concrete color strings here rather than "$token" references: Tamagui's
 // native getTokenForKey only resolves theme entries one level deep.
-export const themes = {
-  light: {
-    background: colorValues.backgroundLight,
-    backgroundHover: colorValues.mutedLight,
-    backgroundPress: colorValues.mutedHoverLight,
-    backgroundFocus: colorValues.mutedLight,
-    color: colorValues.foregroundLight,
-    colorHover: colorValues.foregroundLight,
-    colorPress: colorValues.foregroundLight,
-    colorFocus: colorValues.foregroundLight,
-    placeholderColor: colorValues.mutedForegroundLight,
-    surface: colorValues.surfaceLight,
-    borderColor: colorValues.borderLight,
-    borderColorHover: colorValues.borderHoverLight,
-    borderColorPress: colorValues.borderHoverLight,
-    borderColorFocus: colorValues.focusRingLight,
-    outlineColor: colorValues.focusRingLight,
-    focusRing: colorValues.focusRingLight,
-    overlay: colorValues.overlayLight,
-    shadowColor: colorValues.shadowLight,
-    muted: colorValues.mutedLight,
-    mutedHover: colorValues.mutedHoverLight,
-    mutedPress: colorValues.mutedPressLight,
-    mutedForeground: colorValues.mutedForegroundLight,
-    primary: colorValues.primaryLight,
-    primaryHover: colorValues.primaryHoverLight,
-    primaryPress: colorValues.primaryPressLight,
-    primaryForeground: colorValues.primaryForegroundLight,
-    accentSoft: colorValues.accentSoftLight,
-    accentInk: colorValues.accentInkLight,
-    success: colorValues.successLight,
-    successSoft: colorValues.successSoftLight,
-    warning: colorValues.warningLight,
-    warningSoft: colorValues.warningSoftLight,
-    danger: colorValues.dangerLight,
-    dangerHover: colorValues.dangerHoverLight,
-    dangerPress: colorValues.dangerPressLight,
-    dangerForeground: colorValues.dangerForegroundLight,
-    dangerSoft: colorValues.dangerSoftLight,
-    info: colorValues.infoLight,
-    infoSoft: colorValues.infoSoftLight,
-  },
-  dark: {
-    background: colorValues.backgroundDark,
-    backgroundHover: colorValues.mutedDark,
-    backgroundPress: colorValues.mutedHoverDark,
-    backgroundFocus: colorValues.mutedDark,
-    color: colorValues.foregroundDark,
-    colorHover: colorValues.foregroundDark,
-    colorPress: colorValues.foregroundDark,
-    colorFocus: colorValues.foregroundDark,
-    placeholderColor: colorValues.mutedForegroundDark,
-    surface: colorValues.surfaceDark,
-    borderColor: colorValues.borderDark,
-    borderColorHover: colorValues.borderHoverDark,
-    borderColorPress: colorValues.borderHoverDark,
-    borderColorFocus: colorValues.focusRingDark,
-    outlineColor: colorValues.focusRingDark,
-    focusRing: colorValues.focusRingDark,
-    overlay: colorValues.overlayDark,
-    shadowColor: colorValues.shadowDark,
-    muted: colorValues.mutedDark,
-    mutedHover: colorValues.mutedHoverDark,
-    mutedPress: colorValues.mutedPressDark,
-    mutedForeground: colorValues.mutedForegroundDark,
-    primary: colorValues.primaryDark,
-    primaryHover: colorValues.primaryHoverDark,
-    primaryPress: colorValues.primaryPressDark,
-    primaryForeground: colorValues.primaryForegroundDark,
-    accentSoft: colorValues.accentSoftDark,
-    accentInk: colorValues.accentInkDark,
-    success: colorValues.successDark,
-    successSoft: colorValues.successSoftDark,
-    warning: colorValues.warningDark,
-    warningSoft: colorValues.warningSoftDark,
-    danger: colorValues.dangerDark,
-    dangerHover: colorValues.dangerHoverDark,
-    dangerPress: colorValues.dangerPressDark,
-    dangerForeground: colorValues.dangerForegroundDark,
-    dangerSoft: colorValues.dangerSoftDark,
-    info: colorValues.infoDark,
-    infoSoft: colorValues.infoSoftDark,
-  },
+const baseLightTheme = {
+  background: colorValues.backgroundLight,
+  backgroundHover: colorValues.mutedLight,
+  backgroundPress: colorValues.mutedHoverLight,
+  backgroundFocus: colorValues.mutedLight,
+  color: colorValues.foregroundLight,
+  colorHover: colorValues.foregroundLight,
+  colorPress: colorValues.foregroundLight,
+  colorFocus: colorValues.foregroundLight,
+  placeholderColor: colorValues.mutedForegroundLight,
+  surface: colorValues.surfaceLight,
+  borderColor: colorValues.borderLight,
+  borderColorHover: colorValues.borderHoverLight,
+  borderColorPress: colorValues.borderHoverLight,
+  borderColorFocus: colorValues.focusRingLight,
+  outlineColor: colorValues.focusRingLight,
+  focusRing: colorValues.focusRingLight,
+  overlay: colorValues.overlayLight,
+  shadowColor: colorValues.shadowLight,
+  muted: colorValues.mutedLight,
+  mutedHover: colorValues.mutedHoverLight,
+  mutedPress: colorValues.mutedPressLight,
+  mutedForeground: colorValues.mutedForegroundLight,
+  primary: colorValues.primaryLight,
+  primaryHover: colorValues.primaryHoverLight,
+  primaryPress: colorValues.primaryPressLight,
+  primaryForeground: colorValues.primaryForegroundLight,
+  accentSoft: colorValues.accentSoftLight,
+  accentInk: colorValues.accentInkLight,
+  success: colorValues.successLight,
+  successSoft: colorValues.successSoftLight,
+  warning: colorValues.warningLight,
+  warningSoft: colorValues.warningSoftLight,
+  danger: colorValues.dangerLight,
+  dangerHover: colorValues.dangerHoverLight,
+  dangerPress: colorValues.dangerPressLight,
+  dangerForeground: colorValues.dangerForegroundLight,
+  dangerSoft: colorValues.dangerSoftLight,
+  info: colorValues.infoLight,
+  infoSoft: colorValues.infoSoftLight,
 };
+
+const baseDarkTheme: AkaraThemeColors = {
+  background: colorValues.backgroundDark,
+  backgroundHover: colorValues.mutedDark,
+  backgroundPress: colorValues.mutedHoverDark,
+  backgroundFocus: colorValues.mutedDark,
+  color: colorValues.foregroundDark,
+  colorHover: colorValues.foregroundDark,
+  colorPress: colorValues.foregroundDark,
+  colorFocus: colorValues.foregroundDark,
+  placeholderColor: colorValues.mutedForegroundDark,
+  surface: colorValues.surfaceDark,
+  borderColor: colorValues.borderDark,
+  borderColorHover: colorValues.borderHoverDark,
+  borderColorPress: colorValues.borderHoverDark,
+  borderColorFocus: colorValues.focusRingDark,
+  outlineColor: colorValues.focusRingDark,
+  focusRing: colorValues.focusRingDark,
+  overlay: colorValues.overlayDark,
+  shadowColor: colorValues.shadowDark,
+  muted: colorValues.mutedDark,
+  mutedHover: colorValues.mutedHoverDark,
+  mutedPress: colorValues.mutedPressDark,
+  mutedForeground: colorValues.mutedForegroundDark,
+  primary: colorValues.primaryDark,
+  primaryHover: colorValues.primaryHoverDark,
+  primaryPress: colorValues.primaryPressDark,
+  primaryForeground: colorValues.primaryForegroundDark,
+  accentSoft: colorValues.accentSoftDark,
+  accentInk: colorValues.accentInkDark,
+  success: colorValues.successDark,
+  successSoft: colorValues.successSoftDark,
+  warning: colorValues.warningDark,
+  warningSoft: colorValues.warningSoftDark,
+  danger: colorValues.dangerDark,
+  dangerHover: colorValues.dangerHoverDark,
+  dangerPress: colorValues.dangerPressDark,
+  dangerForeground: colorValues.dangerForegroundDark,
+  dangerSoft: colorValues.dangerSoftDark,
+  info: colorValues.infoDark,
+  infoSoft: colorValues.infoSoftDark,
+};
+
+export type AkaraThemeColors = typeof baseLightTheme;
+
+export interface AkaraFontFamilies {
+  heading?: string;
+  body?: string;
+  mono?: string;
+}
+
+export interface AkaraRadiusOverrides {
+  true?: number;
+  1?: number;
+  2?: number;
+  3?: number;
+  4?: number;
+  5?: number;
+  6?: number;
+  full?: number;
+}
+
+export interface AkaraThemeOptions {
+  /** Default brand preset applied to the root `light` and `dark` themes. */
+  brand?: BrandPresetName;
+  /** Optional concrete color overrides (avoid `$token` strings for native compatibility). */
+  colors?: {
+    light?: Partial<AkaraThemeColors>;
+    dark?: Partial<AkaraThemeColors>;
+  };
+}
+
+export interface AkaraConfigOptions extends AkaraThemeOptions {
+  /** Override font families while keeping Akara's typographic scale intact. */
+  fontFamilies?: AkaraFontFamilies;
+  /** Override selected border-radius tokens. */
+  radius?: AkaraRadiusOverrides;
+  /** Default font key registered with Tamagui (`"body"` by default). */
+  defaultFont?: "heading" | "body" | "mono";
+}
+
+function applyAccent(
+  base: AkaraThemeColors,
+  accent: BrandAccentColors,
+  overrides?: Partial<AkaraThemeColors>,
+): AkaraThemeColors {
+  return {
+    ...base,
+    ...accent,
+    borderColorFocus: accent.focusRing,
+    outlineColor: accent.focusRing,
+    ...overrides,
+  };
+}
+
+/**
+ * Builds concrete, native-safe `light`, `dark`, and brand sub-themes
+ * (`light_<preset>` / `dark_<preset>`). All values remain raw CSS/RN color
+ * strings so Tamagui native resolves every color in a single pass.
+ */
+export function createAkaraThemes(options: AkaraThemeOptions = {}) {
+  const brand = options.brand ?? "indigo";
+  const selected = brandPresets[brand];
+
+  return {
+    light: applyAccent(baseLightTheme, selected.light, options.colors?.light),
+    dark: applyAccent(baseDarkTheme, selected.dark, options.colors?.dark),
+    light_indigo: applyAccent(baseLightTheme, brandPresets.indigo.light),
+    dark_indigo: applyAccent(baseDarkTheme, brandPresets.indigo.dark),
+    light_emerald: applyAccent(baseLightTheme, brandPresets.emerald.light),
+    dark_emerald: applyAccent(baseDarkTheme, brandPresets.emerald.dark),
+    light_amber: applyAccent(baseLightTheme, brandPresets.amber.light),
+    dark_amber: applyAccent(baseDarkTheme, brandPresets.amber.dark),
+    light_rose: applyAccent(baseLightTheme, brandPresets.rose.light),
+    dark_rose: applyAccent(baseDarkTheme, brandPresets.rose.dark),
+  };
+}
+
+export type AkaraThemeName = keyof ReturnType<typeof createAkaraThemes>;
+
+export const themes = createAkaraThemes();
+
+/**
+ * Creates a customized Tamagui config for Akara while preserving WCAG-tuned
+ * defaults and concrete native-safe theme values.
+ */
+export function createAkaraConfig(options: AkaraConfigOptions = {}) {
+  const customTokens = options.radius
+    ? createTokens({
+        size: {
+          true: 16,
+          1: 4,
+          2: 8,
+          3: 12,
+          4: 16,
+          5: 20,
+          6: 24,
+          7: 32,
+          8: 40,
+          9: 48,
+          10: 56,
+        },
+        space: {
+          true: 16,
+          1: 4,
+          2: 8,
+          3: 12,
+          4: 16,
+          5: 20,
+          6: 24,
+          7: 32,
+          8: 40,
+          9: 48,
+          10: 56,
+        },
+        radius: {
+          true: 12,
+          1: 4,
+          2: 8,
+          3: 12,
+          4: 16,
+          5: 20,
+          6: 24,
+          full: 9999,
+          ...options.radius,
+        },
+        zIndex: {
+          0: 0,
+          1: 1,
+          10: 10,
+          100: 100,
+          1000: 1000,
+        },
+        color: colorValues,
+      })
+    : tokens;
+
+  return createTamagui({
+    tokens: customTokens,
+    themes: createAkaraThemes(options),
+    fonts: options.fontFamilies ? createAkaraFonts(options.fontFamilies) : fonts,
+    shorthands,
+    media,
+    settings: {
+      defaultFont: options.defaultFont ?? "body",
+    },
+  });
+}
 
 export const tamaguiConfig = createTamagui({
   tokens,

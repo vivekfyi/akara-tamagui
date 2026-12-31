@@ -28,9 +28,11 @@ import {
   ToastProvider,
   XStack,
   YStack,
+  brandPresets,
   tamaguiConfig,
   useTheme,
   useToast,
+  type BrandPresetName,
 } from "akara-tamagui";
 import { StatusBar } from "expo-status-bar";
 import { useState } from "react";
@@ -42,12 +44,18 @@ import {
 } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 
+const BRAND_NAMES = Object.keys(brandPresets) as BrandPresetName[];
+
 function Showcase({
   scheme,
+  brand,
   onToggleScheme,
+  onSelectBrand,
 }: {
   scheme: "light" | "dark";
+  brand: BrandPresetName;
   onToggleScheme: () => void;
+  onSelectBrand: (brand: BrandPresetName) => void;
 }) {
   const theme = useTheme();
   const toast = useToast();
@@ -78,15 +86,29 @@ function Showcase({
             alignSelf: "center",
           }}
         >
-          <XStack alignItems="center" justifyContent="space-between" gap="$3">
-            <YStack gap="$1">
-              <Text variant="title">Akara</Text>
-              <Text variant="muted">iOS, Android, and web fixture</Text>
-            </YStack>
-            <Button tone="outline" controlSize="sm" onPress={onToggleScheme}>
-              {scheme === "dark" ? "Light mode" : "Dark mode"}
-            </Button>
-          </XStack>
+          <YStack gap="$3">
+            <XStack alignItems="center" justifyContent="space-between" gap="$3">
+              <YStack gap="$1">
+                <Text variant="title">Akara</Text>
+                <Text variant="muted">iOS, Android, and web fixture</Text>
+              </YStack>
+              <Button tone="outline" controlSize="sm" onPress={onToggleScheme}>
+                {scheme === "dark" ? "Light mode" : "Dark mode"}
+              </Button>
+            </XStack>
+            <XStack flexWrap="wrap" gap="$2" alignItems="center">
+              {BRAND_NAMES.map((preset) => (
+                <Chip
+                  key={preset}
+                  controlSize="sm"
+                  selected={brand === preset}
+                  onSelectedChange={() => onSelectBrand(preset)}
+                >
+                  {preset.charAt(0).toUpperCase() + preset.slice(1)}
+                </Chip>
+              ))}
+            </XStack>
+          </YStack>
 
           <CardSurface variant="elevated" gap="$3">
             <Text variant="heading">Actions</Text>
@@ -341,6 +363,7 @@ function Showcase({
 export default function App() {
   const systemScheme = useColorScheme();
   const [override, setOverride] = useState<"light" | "dark" | null>(null);
+  const [brand, setBrand] = useState<BrandPresetName>("indigo");
   const scheme: "light" | "dark" =
     override ?? (systemScheme === "dark" ? "dark" : "light");
 
@@ -348,14 +371,18 @@ export default function App() {
     <SafeAreaProvider>
       <TamaguiProvider config={tamaguiConfig} defaultTheme="light">
         <Theme name={scheme}>
-          <ToastProvider>
-            <Showcase
-              scheme={scheme}
-              onToggleScheme={() =>
-                setOverride(scheme === "dark" ? "light" : "dark")
-              }
-            />
-          </ToastProvider>
+          <Theme name={brand}>
+            <ToastProvider>
+              <Showcase
+                scheme={scheme}
+                brand={brand}
+                onToggleScheme={() =>
+                  setOverride(scheme === "dark" ? "light" : "dark")
+                }
+                onSelectBrand={setBrand}
+              />
+            </ToastProvider>
+          </Theme>
         </Theme>
       </TamaguiProvider>
     </SafeAreaProvider>

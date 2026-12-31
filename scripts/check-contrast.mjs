@@ -1,4 +1,4 @@
-import { tokens } from "../dist/config.js";
+import { brandPresets, tokens } from "../dist/config.js";
 
 const colors = Object.fromEntries(
   Object.entries(tokens.color).map(([key, value]) => [key, String(value.val)]),
@@ -87,6 +87,19 @@ const pairs = [
   ],
   ["dark info / soft", colors.infoDark, colors.infoSoftDark],
 ];
+
+for (const [presetName, palette] of Object.entries(brandPresets)) {
+  if (presetName === "indigo") continue;
+  for (const mode of ["light", "dark"]) {
+    const accent = palette[mode];
+    pairs.push(
+      [`${presetName}/${mode} primary`, accent.primaryForeground, accent.primary],
+      [`${presetName}/${mode} hover`, accent.primaryForeground, accent.primaryHover],
+      [`${presetName}/${mode} press`, accent.primaryForeground, accent.primaryPress],
+      [`${presetName}/${mode} accentInk`, accent.accentInk, accent.accentSoft],
+    );
+  }
+}
 
 let failures = 0;
 
