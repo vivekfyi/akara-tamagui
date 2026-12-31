@@ -5,3 +5,10 @@ dist/
 coverage/
 *.tsbuildinfo
 .DS_Store
+
+# itiha local artifacts
+.itiha/ledger.db*
+.itiha/board/state.json
+.itiha/exports/
+.itiha/logs/
+.itiha/.write.lock

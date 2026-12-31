@@ -1,0 +1,1 @@
+{"event_id":"ev_01MB5TTZQJ54M2JZ3VPQRKJ8WA","ts":"2026-12-31T10:37:54.803Z","task_id":"AKR-001","actor":{"type":"human"},"op":"create_task","title":"Dogfood itiha provenance ledger on akara-tamagui","description":"","type":"task","milestone":"dogfood","owner":{"type":"human"},"depends_on":[],"acceptance":{"checks":[],"verify_cmd":"npm run verify -- --json"}}
