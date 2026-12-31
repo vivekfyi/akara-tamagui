@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "package": "akara-tamagui",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Akara design system for Expo apps targeting iOS, Android, and web — implemented with Tamagui.",
   "license": "MIT",
   "repository": "https://github.com/vivekfyi/akara-tamagui",
@@ -14,9 +14,11 @@
         "default": "./dist/index.js"
       },
       "runtimeExports": [
+        "Accordion",
         "Alert",
         "AlertDialog",
         "Avatar",
+        "AvatarGroup",
         "Badge",
         "Button",
         "ButtonFrame",
@@ -30,12 +32,19 @@
         "Input",
         "Label",
         "ListItem",
+        "ListSection",
         "OTPInput",
+        "PasswordInput",
         "Progress",
+        "RadioGroup",
+        "RadioItem",
+        "SearchInput",
         "Select",
         "Separator",
         "Sheet",
         "Skeleton",
+        "Spinner",
+        "StatCard",
         "Switch",
         "Tabs",
         "TamaguiProvider",
@@ -58,10 +67,16 @@
         "themes",
         "tokens",
         "useMedia",
+        "useSpinnerColor",
         "useTheme",
         "useToast"
       ],
       "typeExports": [
+        "AccordionContentProps",
+        "AccordionItemProps",
+        "AccordionProps",
+        "AccordionTriggerProps",
+        "AccordionType",
         "AkaraConfigOptions",
         "AkaraFontFamilies",
         "AkaraRadiusOverrides",
@@ -72,6 +87,8 @@
         "AlertDialogTone",
         "AlertProps",
         "AlertTone",
+        "AvatarGroupItem",
+        "AvatarGroupProps",
         "AvatarProps",
         "AvatarScale",
         "AvatarTone",
@@ -99,14 +116,22 @@
         "InputProps",
         "LabelProps",
         "ListItemProps",
+        "ListSectionProps",
         "OTPInputProps",
         "OTPInputScale",
         "OverlayInsets",
         "OverlayModalRenderProps",
+        "PasswordInputProps",
         "ProgressLabelPosition",
         "ProgressProps",
         "ProgressScale",
         "ProgressTone",
+        "RadioGroupProps",
+        "RadioItemProps",
+        "RadioOption",
+        "RadioOrientation",
+        "RadioSize",
+        "SearchInputProps",
         "SelectOption",
         "SelectPresentation",
         "SelectProps",
@@ -114,7 +139,12 @@
         "SeparatorProps",
         "SheetProps",
         "SkeletonProps",
+        "SpinnerProps",
+        "SpinnerSize",
+        "SpinnerTone",
         "StarterTamaguiConfig",
+        "StatCardDeltaTone",
+        "StatCardProps",
         "SwitchProps",
         "SwitchScale",
         "TabsContentProps",
@@ -177,12 +207,92 @@
         "NativeDialog",
         "NativeSelect",
         "NativeSheet",
-        "NativeSkeleton"
+        "NativeSkeleton",
+        "NativeSpinner"
       ],
-      "typeExports": []
+      "typeExports": [
+        "NativeSpinnerProps"
+      ]
     }
   },
   "components": [
+    {
+      "name": "accordion",
+      "source": "src/components/accordion.tsx",
+      "entrypoint": "akara-tamagui",
+      "description": "Compound disclosure component (`Accordion`, `Accordion.Item`, `Accordion.Trigger`, `Accordion.Content`) supporting single and multiple expanded sections.",
+      "exports": [
+        "Accordion"
+      ],
+      "typeExports": [
+        "AccordionContentProps",
+        "AccordionItemProps",
+        "AccordionProps",
+        "AccordionTriggerProps",
+        "AccordionType"
+      ],
+      "variants": {
+        "disabled": [
+          "true"
+        ],
+        "last": [
+          "true"
+        ]
+      },
+      "defaultVariants": {},
+      "props": [
+        {
+          "name": "chevron",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": false
+        },
+        {
+          "name": "collapsible",
+          "type": "boolean",
+          "optional": true,
+          "description": "In `single` mode, allows collapsing the active item back to closed. Defaults to `true`."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | string[]",
+          "optional": true,
+          "description": "Uncontrolled initial open item value(s)."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string | string[]) => void",
+          "optional": true,
+          "description": "Called with the updated open item value(s)."
+        },
+        {
+          "name": "type",
+          "type": "AccordionType",
+          "optional": true
+        },
+        {
+          "name": "value",
+          "type": "string | string[]",
+          "optional": true,
+          "description": "Controlled open item value(s). Pass a string for `single` or string[] for `multiple`."
+        }
+      ],
+      "unionTypes": {
+        "AccordionType": [
+          "single",
+          "multiple"
+        ]
+      }
+    },
     {
       "name": "alert-dialog",
       "source": "src/components/alert-dialog.tsx",
@@ -320,6 +430,45 @@
           "neutral"
         ]
       }
+    },
+    {
+      "name": "avatar-group",
+      "source": "src/components/avatar-group.tsx",
+      "entrypoint": "akara-tamagui",
+      "description": "Displays a row of overlapping `Avatar` items with an automatic `+N` overflow indicator when `items.length > max`.",
+      "exports": [
+        "AvatarGroup"
+      ],
+      "typeExports": [
+        "AvatarGroupItem",
+        "AvatarGroupProps"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "props": [
+        {
+          "name": "controlSize",
+          "type": "AvatarScale",
+          "optional": true
+        },
+        {
+          "name": "items",
+          "type": "AvatarGroupItem[]",
+          "optional": false
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "optional": true,
+          "description": "Maximum number of visible avatars before showing a `+N` overflow badge."
+        },
+        {
+          "name": "ringColor",
+          "type": "string",
+          "optional": true,
+          "description": "Ring color separating overlapping avatars. Defaults to `$surface`."
+        }
+      ]
     },
     {
       "name": "avatar",
@@ -1166,6 +1315,51 @@
       ]
     },
     {
+      "name": "list-section",
+      "source": "src/components/list-section.tsx",
+      "entrypoint": "akara-tamagui",
+      "description": "Grouped settings/menu container wrapping `ListItem` (or any row) inside a rounded `CardSurface` with automatic dividers between items.",
+      "exports": [
+        "ListSection"
+      ],
+      "typeExports": [
+        "ListSectionProps"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": false
+        },
+        {
+          "name": "dividers",
+          "type": "boolean",
+          "optional": true,
+          "description": "Show horizontal separators between consecutive items. Defaults to `true`."
+        },
+        {
+          "name": "footer",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Optional helper text rendered below the grouped card."
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Optional uppercase/label header rendered above the grouped card."
+        },
+        {
+          "name": "variant",
+          "type": "GetProps<typeof CardSurface>[\"variant\"]",
+          "optional": true,
+          "description": "CardSurface variant for the grouped container."
+        }
+      ]
+    },
+    {
       "name": "otp-input",
       "source": "src/components/otp-input.tsx",
       "entrypoint": "akara-tamagui",
@@ -1267,6 +1461,58 @@
       }
     },
     {
+      "name": "password-input",
+      "source": "src/components/password-input.tsx",
+      "entrypoint": "akara-tamagui",
+      "description": "Password field built on `Input` with an accessible show/hide toggle.",
+      "exports": [
+        "PasswordInput"
+      ],
+      "typeExports": [
+        "PasswordInputProps"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "props": [
+        {
+          "name": "defaultVisible",
+          "type": "boolean",
+          "optional": true,
+          "description": "Initial visibility when uncontrolled."
+        },
+        {
+          "name": "hideLabel",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible label when password is visible."
+        },
+        {
+          "name": "onVisibleChange",
+          "type": "(visible: boolean) => void",
+          "optional": true,
+          "description": "Called when the visibility toggle is pressed."
+        },
+        {
+          "name": "renderToggle",
+          "type": "(visible: boolean) => ReactNode",
+          "optional": true,
+          "description": "Optional custom toggle label/icon renderer."
+        },
+        {
+          "name": "showLabel",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible label when password is hidden."
+        },
+        {
+          "name": "visible",
+          "type": "boolean",
+          "optional": true,
+          "description": "Controlled visibility state (true = plain text)."
+        }
+      ]
+    },
+    {
       "name": "progress",
       "source": "src/components/progress.tsx",
       "entrypoint": "akara-tamagui",
@@ -1355,6 +1601,166 @@
           "info"
         ]
       }
+    },
+    {
+      "name": "radio-group",
+      "source": "src/components/radio-group.tsx",
+      "entrypoint": "akara-tamagui",
+      "description": "Single-choice radio item used inside `RadioGroup`.",
+      "exports": [
+        "RadioGroup",
+        "RadioItem"
+      ],
+      "typeExports": [
+        "RadioGroupProps",
+        "RadioItemProps",
+        "RadioOption",
+        "RadioOrientation",
+        "RadioSize"
+      ],
+      "variants": {
+        "controlSize": [
+          "md",
+          "sm"
+        ],
+        "disabled": [
+          "true"
+        ],
+        "invalid": [
+          "true"
+        ],
+        "selected": [
+          "true"
+        ]
+      },
+      "defaultVariants": {
+        "controlSize": "md"
+      },
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "controlSize",
+          "type": "RadioSize",
+          "optional": true
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "invalid",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "optional": false
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "optional": true
+        },
+        {
+          "name": "options",
+          "type": "RadioOption[]",
+          "optional": true
+        },
+        {
+          "name": "orientation",
+          "type": "RadioOrientation",
+          "optional": true
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "optional": false
+        }
+      ],
+      "unionTypes": {
+        "RadioOrientation": [
+          "vertical",
+          "horizontal"
+        ],
+        "RadioSize": [
+          "sm",
+          "md"
+        ]
+      }
+    },
+    {
+      "name": "search-input",
+      "source": "src/components/search-input.tsx",
+      "entrypoint": "akara-tamagui",
+      "description": "Text input tailored for search bars with optional debouncing, loading indicator, and an accessible clear button.",
+      "exports": [
+        "SearchInput"
+      ],
+      "typeExports": [
+        "SearchInputProps"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "props": [
+        {
+          "name": "clearIcon",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Custom clear icon node."
+        },
+        {
+          "name": "clearLabel",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible label for the clear button."
+        },
+        {
+          "name": "debounceMs",
+          "type": "number",
+          "optional": true,
+          "description": "Debounce interval in milliseconds for `onSearchChange`."
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "optional": true,
+          "description": "Shows a loading spinner in place of the clear button."
+        },
+        {
+          "name": "onClear",
+          "type": "() => void",
+          "optional": true,
+          "description": "Called when the clear button is pressed."
+        },
+        {
+          "name": "onSearchChange",
+          "type": "(query: string) => void",
+          "optional": true,
+          "description": "Debounced callback invoked after `debounceMs` of typing inactivity."
+        },
+        {
+          "name": "searchIcon",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Custom leading search icon node."
+        }
+      ]
     },
     {
       "name": "select",
@@ -1636,6 +2042,129 @@
           "description": "Enables a reduced-motion-aware pulse animation."
         }
       ]
+    },
+    {
+      "name": "spinner",
+      "source": "src/components/spinner.tsx",
+      "entrypoint": "akara-tamagui",
+      "description": "Resolves a concrete theme color string for a `SpinnerTone` (used by `NativeSpinner` so `src/native.tsx` never imports `@tamagui/core`).",
+      "exports": [
+        "Spinner",
+        "useSpinnerColor"
+      ],
+      "typeExports": [
+        "SpinnerProps",
+        "SpinnerSize",
+        "SpinnerTone"
+      ],
+      "variants": {
+        "controlSize": [
+          "lg",
+          "md",
+          "sm"
+        ],
+        "tone": [
+          "danger",
+          "foreground",
+          "muted",
+          "primary",
+          "primaryForeground",
+          "success"
+        ]
+      },
+      "defaultVariants": {
+        "controlSize": "md",
+        "tone": "primary"
+      },
+      "props": [
+        {
+          "name": "aria-label",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "controlSize",
+          "type": "SpinnerSize",
+          "optional": true
+        },
+        {
+          "name": "tone",
+          "type": "SpinnerTone",
+          "optional": true
+        }
+      ],
+      "unionTypes": {
+        "SpinnerSize": [
+          "sm",
+          "md",
+          "lg"
+        ],
+        "SpinnerTone": [
+          "primary",
+          "muted",
+          "danger",
+          "success",
+          "foreground",
+          "primaryForeground"
+        ]
+      }
+    },
+    {
+      "name": "stat-card",
+      "source": "src/components/stat-card.tsx",
+      "entrypoint": "akara-tamagui",
+      "description": "Compact KPI summary card built on `CardSurface` for dashboards and analytics.",
+      "exports": [
+        "StatCard"
+      ],
+      "typeExports": [
+        "StatCardDeltaTone",
+        "StatCardProps"
+      ],
+      "variants": {},
+      "defaultVariants": {},
+      "props": [
+        {
+          "name": "delta",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Optional delta readout rendered as a semantic pill (e.g. \"+12.4%\")."
+        },
+        {
+          "name": "deltaTone",
+          "type": "StatCardDeltaTone",
+          "optional": true
+        },
+        {
+          "name": "hint",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Optional supporting footnote below the value."
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Optional trailing icon node aligned with the label."
+        },
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "ReactNode",
+          "optional": false
+        }
+      ],
+      "unionTypes": {
+        "StatCardDeltaTone": [
+          "neutral",
+          "positive",
+          "negative"
+        ]
+      }
     },
     {
       "name": "switch",
@@ -1998,6 +2527,12 @@
       "source": "src/native.tsx",
       "entrypoint": "akara-tamagui/native",
       "description": "Skeleton with a native `Animated.loop` pulse respecting `AccessibilityInfo.isReduceMotionEnabled()`."
+    },
+    {
+      "name": "NativeSpinner",
+      "source": "src/native.tsx",
+      "entrypoint": "akara-tamagui/native",
+      "description": "Native OS `ActivityIndicator` themed with Akara tokens."
     }
   ],
   "designSystem": {

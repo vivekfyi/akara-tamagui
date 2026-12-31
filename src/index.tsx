@@ -28,6 +28,14 @@ export {
   type BrandPresetName,
   type StarterTamaguiConfig,
 } from "./config";
+export {
+  Accordion,
+  type AccordionContentProps,
+  type AccordionItemProps,
+  type AccordionProps,
+  type AccordionTriggerProps,
+  type AccordionType,
+} from "./components/accordion";
 export { Alert, type AlertProps, type AlertTone } from "./components/alert";
 export {
   AlertDialog,
@@ -40,6 +48,11 @@ export {
   type AvatarScale,
   type AvatarTone,
 } from "./components/avatar";
+export {
+  AvatarGroup,
+  type AvatarGroupItem,
+  type AvatarGroupProps,
+} from "./components/avatar-group";
 export {
   Badge,
   type BadgeProps,
@@ -84,11 +97,16 @@ export {
   type YStackProps,
 } from "./components/layout";
 export { ListItem, type ListItemProps } from "./components/list-item";
+export { ListSection, type ListSectionProps } from "./components/list-section";
 export {
   OTPInput,
   type OTPInputProps,
   type OTPInputScale,
 } from "./components/otp-input";
+export {
+  PasswordInput,
+  type PasswordInputProps,
+} from "./components/password-input";
 export {
   Progress,
   type ProgressLabelPosition,
@@ -96,6 +114,19 @@ export {
   type ProgressScale,
   type ProgressTone,
 } from "./components/progress";
+export {
+  RadioGroup,
+  RadioItem,
+  type RadioGroupProps,
+  type RadioItemProps,
+  type RadioOption,
+  type RadioOrientation,
+  type RadioSize,
+} from "./components/radio-group";
+export {
+  SearchInput,
+  type SearchInputProps,
+} from "./components/search-input";
 export {
   Select,
   type SelectOption,
@@ -105,6 +136,18 @@ export {
 } from "./components/select";
 export { Sheet, type SheetProps } from "./components/sheet";
 export { Skeleton, type SkeletonProps } from "./components/skeleton";
+export {
+  Spinner,
+  useSpinnerColor,
+  type SpinnerProps,
+  type SpinnerSize,
+  type SpinnerTone,
+} from "./components/spinner";
+export {
+  StatCard,
+  type StatCardDeltaTone,
+  type StatCardProps,
+} from "./components/stat-card";
 export {
   Switch,
   type SwitchProps,

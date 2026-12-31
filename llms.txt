@@ -1,4 +1,4 @@
-# akara-tamagui (v0.6.0)
+# akara-tamagui (v0.7.0)
 
 > Akara design system for Expo apps targeting iOS, Android, and web — implemented with Tamagui.
 
@@ -20,8 +20,10 @@ This repository is AI-native: agents are the sole contributors. Read `AGENTS.md`
 
 ## Components
 
+- **Accordion** (`src/components/accordion.tsx`) — variants: disabled: true; last: true
 - **AlertDialog** (`src/components/alert-dialog.tsx`)
 - **Alert** (`src/components/alert.tsx`) — variants: tone: danger|info|neutral|success|warning
+- **AvatarGroup** (`src/components/avatar-group.tsx`)
 - **Avatar** (`src/components/avatar.tsx`) — variants: controlSize: lg|md|sm|xl; tone: accent|neutral|primary
 - **Badge** (`src/components/badge.tsx`) — variants: controlSize: md|sm; tone: accent|danger|info|neutral|success|warning
 - **Button, ButtonFrame** (`src/components/button.tsx`) — variants: controlSize: icon|lg|md|sm; disabled: true; fullWidth: true; tone: destructive|ghost|link|outline|primary|primary-bordered|secondary
@@ -35,11 +37,17 @@ This repository is AI-native: agents are the sole contributors. Read `AGENTS.md`
 - **Input** (`src/components/input.tsx`) — variants: controlSize: lg|md|sm; disabled: true; focused: true; invalid: true
 - **Separator, XStack, YStack** (`src/components/layout.tsx`) — variants: orientation: horizontal|vertical
 - **ListItem** (`src/components/list-item.tsx`) — variants: disabled: true; interactive: true; paddingPreset: lg|md|sm
+- **ListSection** (`src/components/list-section.tsx`)
 - **OTPInput** (`src/components/otp-input.tsx`) — variants: controlSize: lg|md|sm; disabled: true; focused: true; invalid: true
+- **PasswordInput** (`src/components/password-input.tsx`)
 - **Progress** (`src/components/progress.tsx`) — variants: controlSize: lg|md|sm; tone: danger|info|primary|success|warning
+- **RadioGroup, RadioItem** (`src/components/radio-group.tsx`) — variants: controlSize: md|sm; disabled: true; invalid: true; selected: true
+- **SearchInput** (`src/components/search-input.tsx`)
 - **Select** (`src/components/select.tsx`) — variants: controlSize: lg|md|sm; disabled: true; highlighted: true; invalid: true; open: true; selected: false|true
 - **Sheet** (`src/components/sheet.tsx`)
 - **Skeleton** (`src/components/skeleton.tsx`) — variants: variant: circle|rect|text
+- **Spinner, useSpinnerColor** (`src/components/spinner.tsx`) — variants: controlSize: lg|md|sm; tone: danger|foreground|muted|primary|primaryForeground|success
+- **StatCard** (`src/components/stat-card.tsx`)
 - **Switch** (`src/components/switch.tsx`) — variants: checked: false|true; controlSize: md|sm; disabled: true
 - **Tabs** (`src/components/tabs.tsx`) — variants: appearance: segmented-active|segmented-inactive|underline-active|underline-inactive; disabled: true; variant: segmented|underline
 - **Text** (`src/components/text.tsx`) — variants: tone: danger|default|info|inverse|muted|primary|success|warning; variant: body|caption|code|heading|label|muted|title
@@ -54,6 +62,7 @@ This repository is AI-native: agents are the sole contributors. Read `AGENTS.md`
 - **NativeSelect** — Select defaulting to `presentation="sheet"` backed by React Native `<Modal>` and `<ScrollView>` so dropdown menus never clip inside scroll containers.
 - **NativeSheet** — Sheet rendered inside React Native's native `<Modal>` with slide animation, Android hardware-back support, and a native `<ScrollView>` body.
 - **NativeSkeleton** — Skeleton with a native `Animated.loop` pulse respecting `AccessibilityInfo.isReduceMotionEnabled()`.
+- **NativeSpinner** — Native OS `ActivityIndicator` themed with Akara tokens.
 
 ## Hard Invariants
 

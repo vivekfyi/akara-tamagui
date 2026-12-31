@@ -1,6 +1,7 @@
 import { Button as TamaguiButton } from "@tamagui/button";
 import { styled, type GetProps } from "@tamagui/core";
 import type { ReactNode } from "react";
+import { Spinner } from "./spinner";
 import { Text } from "./text";
 
 export const ButtonFrame = styled(TamaguiButton, {
@@ -262,14 +263,17 @@ export function Button({
     >
       {isBusy ? (
         spinner ?? (
-          <Text
-            fontFamily="$body"
-            fontSize="$3"
-            color={resolvedColor}
+          <Spinner
+            controlSize="sm"
+            tone={
+              tone === "primary" || tone === "destructive"
+                ? "primaryForeground"
+                : tone === "primary-bordered" || tone === "link"
+                  ? "primary"
+                  : "foreground"
+            }
             aria-hidden
-          >
-            ⋯
-          </Text>
+          />
         )
       ) : (
         leftIcon

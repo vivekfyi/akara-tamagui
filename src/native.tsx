@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import {
   AccessibilityInfo,
+  ActivityIndicator,
   Animated,
   Modal,
   ScrollView,
@@ -15,6 +16,11 @@ import {
 import { Select, type SelectProps } from "./components/select";
 import { Sheet, type SheetProps } from "./components/sheet";
 import { Skeleton, type SkeletonProps } from "./components/skeleton";
+import {
+  useSpinnerColor,
+  type SpinnerSize,
+  type SpinnerTone,
+} from "./components/spinner";
 
 function renderFadeModal({
   visible,
@@ -194,5 +200,32 @@ export function NativeSkeleton({ animated = false, ...rest }: SkeletonProps) {
     <Animated.View style={{ opacity }}>
       <Skeleton {...rest} />
     </Animated.View>
+  );
+}
+
+export interface NativeSpinnerProps {
+  controlSize?: SpinnerSize;
+  tone?: SpinnerTone;
+  color?: string;
+  "aria-label"?: string;
+}
+
+/**
+ * Native OS `ActivityIndicator` themed with Akara tokens.
+ */
+export function NativeSpinner({
+  controlSize = "md",
+  tone = "primary",
+  color,
+  "aria-label": ariaLabel = "Loading",
+}: NativeSpinnerProps) {
+  const resolvedColor = useSpinnerColor(tone, color);
+
+  return (
+    <ActivityIndicator
+      size={controlSize === "lg" ? "large" : "small"}
+      color={resolvedColor}
+      accessibilityLabel={ariaLabel}
+    />
   );
 }
