@@ -1,6 +1,6 @@
 # AGENTS.md — AI-Native Operating Contract
 
-This repository (`akara-tamagui`) is **agent-only**: no human contributes directly. Every rule below is enforced deterministically by CI and `npm run verify`.
+This repository (`akara-tamagui`) is **agent-only**: no human contributes directly. The invariant table describes automated checks. The roadmap also defines acceptance criteria that require separate evidence until automated.
 
 ## Quick Start
 
@@ -10,6 +10,17 @@ This repository (`akara-tamagui`) is **agent-only**: no human contributes direct
    - Regenerate catalog if exports, variants, props, tokens, or playbooks changed: `npm run generate:catalog`
    - Run the single verification gate: `npm run verify -- --json` (or `npm run verify -- --fast` while iterating)
 4. Submit changes as a Conventional Commit PR using `.github/PULL_REQUEST_TEMPLATE.md`. Passing CI + PR contract enables autonomous squash-merge.
+
+## Product direction and acceptance
+
+Read the human-owned [vision](.itiha/board/vision.md), [dashboard](.itiha/dashboard.md) and relevant [ADRs](.itiha/decisions/) before choosing work. The vision is a target. The generated catalog defines what ships today. Only edit the vision with explicit owner authorization.
+
+- Select an assigned, dependency-ready task. Preserve human-owned work and checkpoints. Use the task ID in the PR. Link the run, decisions and acceptance evidence in itiha. Do not mark a task done just because verification passed.
+- Keep consumer-selected styling consistent across iOS, Android and web. Separate accessibility and input adaptations from design language. Test simple and compound APIs against the same behavior. Preserve unstyled composition.
+- Keep the core free of additional runtime dependencies. Isolate advanced features in optional packages and record dependency rationale, measured cost and alternatives in an ADR. Keep app-specific screens in consumer-owned source.
+- For changed UI, provide applicable platform and preset evidence, including interaction states, keyboard and screen reader behavior, RTL, long translations, reduced motion, contrast and visual comparisons. Record performance, bundle and public API changes against agreed baselines. Explain missing coverage and open follow-up tasks. Do not claim unrun checks.
+- Keep examples, type tests, machine-readable metadata and documentation in sync. Preserve all existing gates. An independent AI review is optional.
+- After ledger changes, regenerate both portable summaries with an itiha build supporting `dashboard --sync`. Run `dashboard --check` and `board validate`, review output for confidential content, and include the summaries with the ledger. Never hand-edit derived summaries. If the installed version lacks these commands, use the CLI built from [itiha 723104e](https://github.com/vivekfyi/itiha/commit/723104e461ef56ab9579135cacfac76faeccdc06).
 
 ## Architecture Map
 

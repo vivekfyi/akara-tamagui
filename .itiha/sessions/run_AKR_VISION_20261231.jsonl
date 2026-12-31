@@ -1,0 +1,2 @@
+{"schema_version": 1, "seq": 0, "run_id": "run_AKR_VISION_20261231", "ts": "2026-12-31T13:15:17Z", "role": "user", "content": "Store the approved Akara vision and execution roadmap in itiha.", "truncated": false}
+{"schema_version": 1, "seq": 1, "run_id": "run_AKR_VISION_20261231", "ts": "2026-12-31T13:18:32.867493+00:00", "role": "assistant", "content": "Recorded product vision v1.0 and six decisions. Planned 34 items across nine milestones against v0.7.1. All ten repository checks and board validation passed. No components or packages changed.", "truncated": false}

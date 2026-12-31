@@ -1,0 +1,441 @@
+{
+  "schema_version": 1,
+  "project_key": "AKR",
+  "project_name": "akara-tamagui",
+  "counts": {
+    "pending": 35,
+    "in_progress": 0,
+    "blocked": 0,
+    "done": 0,
+    "cancelled": 0,
+    "ready": 1,
+    "total_tasks": 35,
+    "total_runs": 1,
+    "total_decisions": 7,
+    "total_postmortems": 0
+  },
+  "totals": {
+    "duration_ms": 195867,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "tokens_cached": 0,
+    "cost_usd": 0
+  },
+  "goals": [
+    "Give consumers control over appearance, motion, component structure and interaction feedback.",
+    "Make every supported API discoverable and verifiable by developers and AI coding agents.",
+    "Keep the selected design language consistent across Expo on iOS, Android and web.",
+    "Grow from foundations and controls to optional advanced packages and editable application templates.",
+    "Keep the core free of additional runtime dependencies and the ecosystem open source initially."
+  ],
+  "tasks": [
+    {
+      "task_id": "AKR-001",
+      "title": "Dogfood itiha provenance ledger on akara-tamagui",
+      "status": "pending",
+      "owner": "human",
+      "depends_on": [],
+      "is_ready": false
+    },
+    {
+      "task_id": "AKR-002",
+      "title": "Audit the v0.7.1 API and compatibility baseline",
+      "status": "pending",
+      "owner": "agent",
+      "depends_on": [],
+      "is_ready": true
+    },
+    {
+      "task_id": "AKR-003",
+      "title": "Define semantic tokens and override precedence",
+      "status": "pending",
+      "owner": "agent",
+      "depends_on": [
+        "AKR-002"
+      ],
+      "is_ready": false
+    },
+    {
+      "task_id": "AKR-004",
+      "title": "Specify props, compound parts and unstyled behavior",
+      "status": "pending",
+      "owner": "agent",
+      "depends_on": [
+        "AKR-002"
+      ],
+      "is_ready": false
+    },
+    {
+      "task_id": "AKR-005",
+      "title": "Establish performance and compatibility budgets",
+      "status": "pending",
+      "owner": "agent",
+      "depends_on": [
+        "AKR-003",
+        "AKR-004"
+      ],
+      "is_ready": false
+    },
+    {
+      "task_id": "AKR-006",
+      "title": "Implement the theme composition engine",
+      "status": "pending",
+      "owner": "agent",
+      "depends_on": [
+        "AKR-005"
+      ],
+      "is_ready": false
+    },
+    {
+      "task_id": "AKR-007",
+      "title": "Build Signature, Minimal, Expressive and Enterprise presets",
+      "status": "pending",
+      "owner": "agent",
+      "depends_on": [
+        "AKR-006"
+      ],
+      "is_ready": false
+    },
+    {
+      "task_id": "AKR-008",
+      "title": "Build Material, Cupertino and custom preset support",
+      "status": "pending",
+      "owner": "agent",
+      "depends_on": [
+        "AKR-006"
+      ],
+      "is_ready": false
+    },
+    {
+      "task_id": "AKR-009",
+      "title": "Verify the preset and accessibility matrix",
+      "status": "pending",
+      "owner": "agent",
+      "depends_on": [
+        "AKR-007",
+        "AKR-008"
+      ],
+      "is_ready": false
+    },
+    {
+      "task_id": "AKR-010",
+      "title": "Qualify foundational actions and inputs",
+      "status": "pending",
+      "owner": "agent",
+      "depends_on": [
+        "AKR-009"
+      ],
+      "is_ready": false
+    },
+    {
+      "task_id": "AKR-011",
+      "title": "Qualify layouts and data display",
+      "status": "pending",
+      "owner": "agent",
+      "depends_on": [
+        "AKR-009"
+      ],
+      "is_ready": false
+    },
+    {
+      "task_id": "AKR-012",
+      "title": "Qualify navigation, overlays and feedback",
+      "status": "pending",
+      "owner": "agent",
+      "depends_on": [
+        "AKR-009"
+      ],
+      "is_ready": false
+    },
+    {
+      "task_id": "AKR-013",
+      "title": "Publish the foundational qualification report",
+      "status": "pending",
+      "owner": "agent",
+      "depends_on": [
+        "AKR-010",
+        "AKR-011",
+        "AKR-012"
+      ],
+      "is_ready": false
+    },
+    {
+      "task_id": "AKR-014",
+      "title": "Generate API documentation and typed recipes",
+      "status": "pending",
+      "owner": "agent",
+      "depends_on": [
+        "AKR-013"
+      ],
+      "is_ready": false
+    },
+    {
+      "task_id": "AKR-015",
+      "title": "Build the interactive TypeScript playground",
+      "status": "pending",
+      "owner": "agent",
+      "depends_on": [
+        "AKR-014"
+      ],
+      "is_ready": false
+    },
+    {
+      "task_id": "AKR-016",
+      "title": "Add device previews and accessibility inspection",
+      "status": "pending",
+      "owner": "agent",
+      "depends_on": [
+        "AKR-015"
+      ],
+      "is_ready": false
+    },
+    {
+      "task_id": "AKR-017",
+      "title": "Provide agent discovery and offline recipes",
+      "status": "pending",
+      "owner": "agent",
+      "depends_on": [
+        "AKR-014"
+      ],
+      "is_ready": false
+    },
+    {
+      "task_id": "AKR-018",
+      "title": "Publish a standard-library coverage matrix",
+      "status": "pending",
+      "owner": "agent",
+      "depends_on": [
+        "AKR-016",
+        "AKR-017"
+      ],
+      "is_ready": false
+    },
+    {
+      "task_id": "AKR-019",
+      "title": "Complete form and selection workflows",
+      "status": "pending",
+      "owner": "agent",
+      "depends_on": [
+        "AKR-018"
+      ],
+      "is_ready": false
+    },
+    {
+      "task_id": "AKR-020",
+      "title": "Complete navigation and feedback workflows",
+      "status": "pending",
+      "owner": "agent",
+      "depends_on": [
+        "AKR-018"
+      ],
+      "is_ready": false
+    },
+    {
+      "task_id": "AKR-021",
+      "title": "Complete standard data display and layout",
+      "status": "pending",
+      "owner": "agent",
+      "depends_on": [
+        "AKR-018"
+      ],
+      "is_ready": false
+    },
+    {
+      "task_id": "AKR-022",
+      "title": "Define optional-package boundaries and install tests",
+      "status": "pending",
+      "owner": "agent",
+      "depends_on": [
+        "AKR-019",
+        "AKR-020",
+        "AKR-021"
+      ],
+      "is_ready": false
+    },
+    {
+      "task_id": "AKR-023",
+      "title": "Deliver optional charts and advanced grids",
+      "status": "pending",
+      "owner": "agent",
+      "depends_on": [
+        "AKR-022"
+      ],
+      "is_ready": false
+    },
+    {
+      "task_id": "AKR-024",
+      "title": "Deliver calendar and scheduling controls",
+      "status": "pending",
+      "owner": "agent",
+      "depends_on": [
+        "AKR-022"
+      ],
+      "is_ready": false
+    },
+    {
+      "task_id": "AKR-025",
+      "title": "Deliver optional rich text and image tools",
+      "status": "pending",
+      "owner": "agent",
+      "depends_on": [
+        "AKR-022"
+      ],
+      "is_ready": false
+    },
+    {
+      "task_id": "AKR-026",
+      "title": "Deliver drag and drop and command palette controls",
+      "status": "pending",
+      "owner": "agent",
+      "depends_on": [
+        "AKR-022"
+      ],
+      "is_ready": false
+    },
+    {
+      "task_id": "AKR-027",
+      "title": "Compose editable blocks from qualified primitives",
+      "status": "pending",
+      "owner": "agent",
+      "depends_on": [
+        "AKR-023",
+        "AKR-024",
+        "AKR-025",
+        "AKR-026"
+      ],
+      "is_ready": false
+    },
+    {
+      "task_id": "AKR-028",
+      "title": "Deliver authentication and onboarding screens",
+      "status": "pending",
+      "owner": "agent",
+      "depends_on": [
+        "AKR-027"
+      ],
+      "is_ready": false
+    },
+    {
+      "task_id": "AKR-029",
+      "title": "Deliver checkout, dashboard and settings screens",
+      "status": "pending",
+      "owner": "agent",
+      "depends_on": [
+        "AKR-027"
+      ],
+      "is_ready": false
+    },
+    {
+      "task_id": "AKR-030",
+      "title": "Define the source registry and safe CLI installation",
+      "status": "pending",
+      "owner": "agent",
+      "depends_on": [
+        "AKR-028",
+        "AKR-029"
+      ],
+      "is_ready": false
+    },
+    {
+      "task_id": "AKR-031",
+      "title": "Ship editable commerce and SaaS reference templates",
+      "status": "pending",
+      "owner": "agent",
+      "depends_on": [
+        "AKR-030"
+      ],
+      "is_ready": false
+    },
+    {
+      "task_id": "AKR-032",
+      "title": "Validate fitness, finance and social templates",
+      "status": "pending",
+      "owner": "agent",
+      "depends_on": [
+        "AKR-030"
+      ],
+      "is_ready": false
+    },
+    {
+      "task_id": "AKR-033",
+      "title": "Run the stable-release qualification suite",
+      "status": "pending",
+      "owner": "agent",
+      "depends_on": [
+        "AKR-031",
+        "AKR-032"
+      ],
+      "is_ready": false
+    },
+    {
+      "task_id": "AKR-034",
+      "title": "Prepare migration, licensing and adoption documentation",
+      "status": "pending",
+      "owner": "agent",
+      "depends_on": [
+        "AKR-033"
+      ],
+      "is_ready": false
+    },
+    {
+      "task_id": "AKR-035",
+      "title": "Review the v1.0 release candidate with the owner",
+      "status": "pending",
+      "owner": "human",
+      "depends_on": [
+        "AKR-034"
+      ],
+      "is_ready": false
+    }
+  ],
+  "runs": [
+    {
+      "run_id": "run_AKR_VISION_20261231",
+      "task_id": null,
+      "agent": "codex",
+      "status": "passed",
+      "summary": "Recorded product vision v1.0 and six decisions. Planned 34 items across nine milestones against v0.7.1. All ten repository checks and board validation passed. No components or packages changed.",
+      "ts_end": "2026-12-31T13:18:32.867493+00:00",
+      "commit_sha": null,
+      "verify_exit_code": 0
+    }
+  ],
+  "decisions": [
+    {
+      "adr_id": "0001",
+      "title": "Adopt itiha Local-First Provenance Ledger",
+      "status": "accepted"
+    },
+    {
+      "adr_id": "0002",
+      "title": "Keep design language under consumer control",
+      "status": "accepted"
+    },
+    {
+      "adr_id": "0003",
+      "title": "Share behavior across simple and compound APIs",
+      "status": "accepted"
+    },
+    {
+      "adr_id": "0004",
+      "title": "Separate core, optional extensions and editable source",
+      "status": "accepted"
+    },
+    {
+      "adr_id": "0005",
+      "title": "Generate documentation and agent discovery from the same APIs",
+      "status": "accepted"
+    },
+    {
+      "adr_id": "0006",
+      "title": "Qualify existing foundations before expanding coverage",
+      "status": "accepted"
+    },
+    {
+      "adr_id": "0007",
+      "title": "Keep adoption and open-source access first",
+      "status": "accepted"
+    }
+  ],
+  "postmortems": []
+}
