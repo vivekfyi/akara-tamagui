@@ -11,6 +11,20 @@ Explore the [project website](https://vivekfyi.github.io/akara-tamagui/), the
 [interactive theme board](docs/theme-board.html).
 GitHub Pages deploys `docs/` and the exported `example/` web demo via [`.github/workflows/pages.yml`](.github/workflows/pages.yml).
 
+### Try on a phone with Expo Go (SDK 54)
+
+No Expo account required — scan this QR code with **Expo Go** (Android) or the **Camera** app (iOS), or open the direct link:
+
+<a href="https://expo.dev/accounts/vivex/projects/akara-tamagui-example/branches/preview">
+  <img src="https://qr.expo.dev/eas-update?projectId=0c256282-63c1-4d58-b853-897cfc3136ec&amp;runtimeVersion=0.1.0&amp;channel=preview" alt="Scan to open Akara demo in Expo Go" width="160" height="160" />
+</a>
+
+```text
+exp://u.expo.dev/0c256282-63c1-4d58-b853-897cfc3136ec?runtime-version=0.1.0&channel-name=preview
+```
+
+Preview updates publish automatically to branch `preview` via [`.github/workflows/eas-update.yml`](.github/workflows/eas-update.yml).
+
 ## Components
 
 - `Accordion` — compound disclosure (`Accordion`, `Accordion.Item`, `Accordion.Trigger`, `Accordion.Content`) with `single`/`multiple` modes and keyboard toggling
