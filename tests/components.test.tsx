@@ -605,6 +605,7 @@ describe("Akara components", () => {
     );
 
     const lgButton = screen.getByRole("button", { name: "Send code" });
+    expect(lgButton.getAttribute("aria-disabled")).toBeNull();
     const lgClasses = lgButton.className;
     const lgStyle = lgButton.getAttribute("style") ?? "";
     expect(lgClasses).not.toContain("_h-t-size-true");

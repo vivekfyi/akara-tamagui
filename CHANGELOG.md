@@ -2,6 +2,11 @@
 
 All notable changes to `akara-tamagui` are documented in this file.
 
+## [0.7.1] - 2026-12-31
+
+### Fixed
+- **`Button`**: omit `aria-disabled` (and `aria-busy`) when `false` instead of emitting `aria-disabled="false"`. Tamagui compiles `disabledStyle` to an `[aria-disabled]` attribute-presence selector on web, which caused every enabled `Button` to render faded at `opacity: 0.5` with `pointer-events: none`.
+
 ## [0.7.0] - 2026-12-31
 
 ### Added
