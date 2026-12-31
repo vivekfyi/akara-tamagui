@@ -74,3 +74,18 @@ This repository (`akara-tamagui`) is **agent-only**: no human contributes direct
 - [Modify Themes or Brand Presets](.agents/playbooks/modify-theme.md)
 - [Cut a Release](.agents/playbooks/release.md)
 - [Open an Autonomous PR](.agents/playbooks/autonomous-pr.md)
+
+## Provenance Ledger (`itiha`)
+
+This repo uses [`itiha`](https://www.npmjs.com/package/itiha) (`.itiha/`, key `AKR`, invoked via `npx` — zero `package.json` dependencies) for cross-session agent memory and task provenance:
+
+- **MCP config:** `.mcp.json` exposes `search_decisions`, `get_recent_runs`, `search_postmortems`, `get_project_state`, `list_tasks`, `create_task`, `update_task_status`, and `open_dashboard` (`ui://itiha/dashboard.html`).
+- **4-phase loop:** Before editing, query `itiha` (or check `.itiha/index.jsonl` and `.itiha/decisions/`). Run `npm run verify -- --json` with a **3-attempt retry cap**. On a 3rd `code_logic` failure, write a post-mortem to `.itiha/postmortems/`, mark the task `blocked`, and halt.
+- **Park-don't-fix:** File unrelated discoveries as `AKR-<NNN>` tasks via `create_task` instead of expanding the current PR diff.
+- **Commands:**
+  - `npx -y itiha ingest` — backfill scrubbed Claude Code / Codex / Cursor logs
+  - `npx -y itiha ui` — open local provenance & board dashboard (`http://127.0.0.1:4321`)
+  - `npx -y itiha ui --export .itiha/exports/dashboard.html` — export scrubbed single-file snapshot in cloud sandboxes
+  - `npx -y itiha board validate` — check board DAG integrity
+- **Local-only artifacts (gitignored):** `.itiha/ledger.db*`, `.itiha/board/state.json`, `.itiha/exports/`, `.itiha/logs/`, `.itiha/.write.lock`.
+

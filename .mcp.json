@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "itiha": {
+      "command": "npx",
+      "args": ["-y", "itiha", "mcp", "--repo", "."]
+    }
+  }
+}
