@@ -1,6 +1,6 @@
 {
   "name": "akara-tamagui",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "description": "Akara design system for Expo apps targeting iOS, Android, and web — implemented with Tamagui.",
   "license": "MIT",
   "repository": {
@@ -55,9 +55,10 @@
     "build": "node scripts/build.mjs",
     "test": "vitest run",
     "check:contrast": "node scripts/check-contrast.mjs",
+    "check:themes": "node scripts/check-themes.mjs",
     "check:variants": "node scripts/check-variants.mjs",
     "prepare": "npm run build",
-    "prepublishOnly": "npm run typecheck && npm run check:types-aug && npm run build && npm test && npm run check:contrast && npm run check:variants"
+    "prepublishOnly": "npm run typecheck && npm run check:types-aug && npm run build && npm test && npm run check:contrast && npm run check:themes && npm run check:variants"
   },
   "peerDependencies": {
     "@tamagui/button": ">=2.7.7 <3",

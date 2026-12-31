@@ -34,7 +34,10 @@ import {
   ToastProvider,
   XStack,
   YStack,
+  brandPresets,
+  createAkaraConfig,
   tamaguiConfig,
+  useTheme,
   useToast,
 } from "../src/index";
 
@@ -760,5 +763,52 @@ describe("Akara components", () => {
         ).toMatch(concreteColor);
       }
     }
+  });
+
+  it("supports createAkaraConfig overrides and runtime brand sub-themes", () => {
+    const custom = createAkaraConfig({
+      brand: "emerald",
+      fontFamilies: { heading: "DisplayFont", body: "BodyFont" },
+      radius: { 3: 6, 4: 10 },
+      colors: {
+        light: { surface: "#fcfcfc" },
+        dark: { background: "#0b1120" },
+      },
+      defaultFont: "heading",
+    });
+
+    expect(custom.themes.light.primary.val).toBe(brandPresets.emerald.light.primary);
+    expect(custom.themes.dark.primary.val).toBe(brandPresets.emerald.dark.primary);
+    expect(custom.themes.light.surface.val).toBe("#fcfcfc");
+    expect(custom.themes.dark.background.val).toBe("#0b1120");
+    expect(custom.fonts.heading.family).toBe("DisplayFont");
+    expect(custom.fonts.body.family).toBe("BodyFont");
+    expect(custom.tokens.radius[3].val).toBe(6);
+    expect(custom.tokens.radius[4].val).toBe(10);
+    expect(custom.settings.defaultFont).toBe("heading");
+
+    // Default config remains unchanged on indigo.
+    expect(tamaguiConfig.themes.light.primary.val).toBe(
+      brandPresets.indigo.light.primary,
+    );
+
+    function ThemeProbe() {
+      const theme = useTheme();
+      return <span data-testid="theme-primary">{theme.primary.val}</span>;
+    }
+
+    render(
+      <TamaguiProvider config={tamaguiConfig} defaultTheme="light">
+        <Theme name="dark">
+          <Theme name="rose">
+            <ThemeProbe />
+          </Theme>
+        </Theme>
+      </TamaguiProvider>,
+    );
+
+    expect(screen.getByTestId("theme-primary").textContent).toBe(
+      brandPresets.rose.dark.primary,
+    );
   });
 });

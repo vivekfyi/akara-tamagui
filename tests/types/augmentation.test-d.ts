@@ -34,6 +34,9 @@ import {
   ToastProvider,
   XStack,
   YStack,
+  brandPresets,
+  createAkaraConfig,
+  createAkaraThemes,
   useTheme,
   useToast,
 } from "../../src/index";
@@ -53,8 +56,24 @@ export function verifyStrictThemeAndExports() {
   const info: string = theme.info.val;
   const focusRing: string = theme.focusRing.val;
   const mutedForeground: string = theme.mutedForeground.val;
+  const customConfig = createAkaraConfig({
+    brand: "emerald",
+    radius: { 3: 8 },
+    fontFamilies: { body: "System" },
+  });
+  const customThemes = createAkaraThemes({ brand: "rose" });
 
-  void [primary, danger, info, focusRing, mutedForeground, useToast];
+  void [
+    primary,
+    danger,
+    info,
+    focusRing,
+    mutedForeground,
+    brandPresets.amber.dark.primary,
+    customConfig.themes.light.primary.val,
+    customThemes.dark_emerald.primary,
+    useToast,
+  ];
 
   return [
     Alert,

@@ -2,6 +2,17 @@
 
 All notable changes to `akara-tamagui` are documented in this file.
 
+## [0.6.0] - 2026-12-31
+
+### Added
+- **`createAkaraConfig` & `createAkaraThemes`** (exported from both `akara-tamagui` and `akara-tamagui/config`): customize the default brand preset (`indigo`, `emerald`, `amber`, `rose`), override `light`/`dark` semantic colors, swap `fontFamilies` (`heading`, `body`, `mono`), adjust `radius` tokens, or set `defaultFont` while preserving concrete native-safe theme values (no `$token` indirection).
+- **Built-in brand presets & sub-themes (`brandPresets`)**: `indigo` (default), `emerald`, `amber`, and `rose` — available both via `createAkaraConfig({ brand })` and dynamically at runtime via `<Theme name="emerald">` inside `light` or `dark` mode (`light_emerald` / `dark_emerald`, etc.).
+- **`scripts/check-themes.mjs`** (`npm run check:themes`, wired into `prepublishOnly` and CI): validates every theme entry in `tamaguiConfig` and all `createAkaraConfig({ brand })` presets resolves to a concrete hex/rgba color string with zero `$token` references.
+- Live brand preset switcher (`Indigo`, `Emerald`, `Amber`, `Rose`) in `example/App.tsx`.
+
+### Improved
+- Expanded `scripts/check-contrast.mjs` to enforce WCAG AA (`>= 4.5:1`) for all built-in brand presets in both light and dark modes (56 pairs total).
+
 ## [0.5.1] - 2026-12-30
 
 Fixes [#22](https://github.com/vivekfyi/akara-tamagui/issues/22) and [#21](https://github.com/vivekfyi/akara-tamagui/issues/21) (theme colors falling back to transparent / `#000000` on Android Fabric).

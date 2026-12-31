@@ -8,12 +8,24 @@ export {
   type GetProps,
 } from "@tamagui/core";
 export {
+  brandPresets,
+  createAkaraConfig,
+  createAkaraThemes,
   fonts,
   media,
   shorthands,
   tamaguiConfig,
   themes,
   tokens,
+  type AkaraConfigOptions,
+  type AkaraFontFamilies,
+  type AkaraRadiusOverrides,
+  type AkaraThemeColors,
+  type AkaraThemeName,
+  type AkaraThemeOptions,
+  type BrandAccentColors,
+  type BrandPalette,
+  type BrandPresetName,
   type StarterTamaguiConfig,
 } from "./config";
 export { Alert, type AlertProps, type AlertTone } from "./components/alert";

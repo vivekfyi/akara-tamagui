@@ -23,4 +23,5 @@ jobs:
       - run: npm run build
       - run: npm test
       - run: npm run check:contrast
+      - run: npm run check:themes
       - run: npm run check:variants
