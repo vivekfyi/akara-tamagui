@@ -1,5 +1,31 @@
 # One project form across six presets
 
+[Open the playground](https://vivekfyi.github.io/akara-tamagui/demo/) · [Read the implementation](../example/PresetPlayground.tsx)
+
+## Try it in the browser
+
+1. Choose a brand and type a project name. Switch presets and preview modes. The input keeps your draft.
+2. Select **Compare Material & Cupertino**. The two forms share a single value and save state. They stack on a phone. Select the same control again to restore your previous preset.
+3. Open **Customize preview**. Enter `#164E63`, pick **Mono**, set spacing to **8** and radius to **0**. The button picks black or white text automatically. Clear the color to follow the brand again.
+4. Use **Reset overrides** to remove all four customizations. **Hide controls** keeps them applied. Saving only changes local preview state. Reloading clears it.
+
+The header controls the gallery and brand. The preview follows the gallery theme until you choose a preview mode. Changing the preview mode leaves the gallery alone.
+
+## Run the source build
+
+The published 0.7.1 package does not include `akara-tamagui/design`. The playground uses the checkout through the example’s local dependency. Use Node 22 and run these commands from the repository root.
+
+```sh
+npm ci
+cd example
+npm ci
+npm run web
+```
+
+If the design import fails after changing branches, rebuild with `npm run build` at the repository root and restart Expo. For the original controls in 0.7.1, import `Button` and `Input` from `akara-tamagui`.
+
+## Connect the same form to your settings
+
 Choose a preset in app settings and pass it to `AkaraDesign` inside the existing `TamaguiProvider`. The same screen can use Material on iOS or Cupertino on Android. The preset controls the design independently of the device. The brand selects a palette, and the mode selects light, dark or high contrast.
 
 ```tsx

@@ -10,12 +10,12 @@
     "cancelled": 0,
     "ready": 0,
     "total_tasks": 35,
-    "total_runs": 8,
+    "total_runs": 9,
     "total_decisions": 7,
     "total_postmortems": 0
   },
   "totals": {
-    "duration_ms": 50412351,
+    "duration_ms": 50635192,
     "tokens_in": 0,
     "tokens_out": 0,
     "tokens_cached": 0,
@@ -389,6 +389,16 @@
     }
   ],
   "runs": [
+    {
+      "run_id": "run_01MB7NFFJMQZSYYSS5EW6CWKSX",
+      "task_id": "AKR-008",
+      "agent": "codex",
+      "status": "passed",
+      "summary": "Web demo and guide for ADR 0002. Expo export and typecheck passed. Chromium verified 18 combinations, custom overrides, shared draft and five viewport sizes. Native checks still open.",
+      "ts_end": "2027-01-01T03:46:26.631Z",
+      "commit_sha": null,
+      "verify_exit_code": 0
+    },
     {
       "run_id": "run_01MB7MV9HZCX9FKTVHHJV2GMQW",
       "task_id": "AKR-008",

@@ -2,6 +2,12 @@
 
 Akara is an open-source, themeable design system for Expo apps targeting iOS, Android, and web — implemented with Tamagui (`akara-tamagui`). It is designed to work alongside a separate Next.js app; share design tokens and selected components where they fit, not app-specific screens.
 
+## [Try the preset playground](https://vivekfyi.github.io/akara-tamagui/demo/)
+
+Edit the project name, switch styles and select **Compare Material & Cupertino**. Both previews share one draft. Open **Customize preview** to try a hex color, font, spacing and corner radius. The existing gallery below uses the global brand and light or dark theme.
+
+The playground runs the source build on `main`. The published 0.7.1 package predates the `akara-tamagui/design` entry point. See the [setup guide and React example](docs/preset-example.md) or [inspect the playground](example/PresetPlayground.tsx).
+
 ## Engineering references
 
 - [v0.7.1 compatibility and test coverage](docs/compatibility-baseline.md)
