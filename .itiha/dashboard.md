@@ -2,8 +2,8 @@
 
 ## Overview
 
-- 35 tasks · 30 pending · 0 in progress · 0 blocked · 5 done
-- 5 runs · 7 decisions · 0 post-mortems
+- 35 tasks · 27 pending · 1 in progress · 0 blocked · 7 done
+- 8 runs · 7 decisions · 0 post-mortems
 
 ## Board
 
@@ -12,9 +12,9 @@
 - AKR-003 · done · agent — Define semantic tokens and override precedence
 - AKR-004 · done · agent — Specify props, compound parts and unstyled behavior
 - AKR-005 · done · agent — Establish performance and compatibility budgets
-- AKR-006 · pending · agent — Implement the theme composition engine
-- AKR-007 · pending · agent — Build Signature, Minimal, Expressive and Enterprise presets
-- AKR-008 · pending · agent — Build Material, Cupertino and custom preset support
+- AKR-006 · done · agent — Implement the theme composition engine
+- AKR-007 · done · agent — Build Signature, Minimal, Expressive and Enterprise presets
+- AKR-008 · in progress · agent — Build Material, Cupertino and custom preset support
 - AKR-009 · pending · agent — Verify the preset and accessibility matrix
 - AKR-010 · pending · agent — Qualify foundational actions and inputs
 - AKR-011 · pending · agent — Qualify layouts and data display
@@ -45,6 +45,9 @@
 
 ## Recent runs
 
+- AKR-008 · codex · halted · no commit — Material, Cupertino and custom overrides passed web checks at 393x850, including press and reduced motion. Native iOS and Android device evidence remains pending.
+- AKR-007 · codex · passed · no commit — All 11 checks passed. Signature, Minimal, Expressive and Enterprise passed the shared form in three modes in Chromium. Verified four brand palettes per mode, 17 contrast pairs each.
+- AKR-006 · codex · passed · no commit — All 11 checks passed. Nested variants and slots retained inherited reduced motion. Browser tests preserved input identity, focus, draft and selection across live switches.
 - AKR-005 · codex · passed · no commit — All 11 checks passed including API, bundle and SSR budgets. Isolated regressions caught a bloated web module and missing NativeDialog declaration.
 - AKR-004 · codex · passed · no commit — Specified simple, compound and unstyled presentations for Button, Input and Dialog. Shared controlled bindings and negative type cases passed. Device behavior remains M3 qualification work.
 - AKR-003 · codex · passed · no commit — Defined typed semantic roles for color, typography, space, radius, elevation and motion. Verified nested responsive precedence and reduced motion with executable fixtures.
