@@ -76,6 +76,10 @@ npm install akara-tamagui
 
 Published on [npm](https://www.npmjs.com/package/akara-tamagui). Tamagui (`@tamagui/core`, `@tamagui/button`, `@tamagui/input` `>=2.7.7 <3`) is declared as a peer dependency so consuming apps share a single Tamagui runtime and context. It targets React 19+ and Expo / React Native 0.81+ (with `react-native`, `react-dom`, and `react-native-web` `0.21+` marked as optional peers).
 
+### Theme presets in the source build
+
+For opt-in component styling, see [one form across six presets](docs/preset-example.md). Import the provider and controls from `akara-tamagui/design` to select a preset, palette and mode independently.
+
 ### Share tokens & config only
 
 To import only tokens, themes, fonts, media breakpoints, shorthands, and `tamaguiConfig` (for example in a separate Next.js app) without pulling component packages:

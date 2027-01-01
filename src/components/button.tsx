@@ -233,7 +233,7 @@ export function Button({
   const content =
     typeof displayText === "string" || typeof displayText === "number" ? (
       <Text
-        fontFamily="$body"
+        fontFamily={rest.fontFamily ?? "$body"}
         fontWeight="600"
         fontSize={controlSize === "sm" ? "$3" : controlSize === "lg" ? "$5" : "$4"}
         lineHeight={controlSize === "sm" ? "$3" : controlSize === "lg" ? "$5" : "$4"}

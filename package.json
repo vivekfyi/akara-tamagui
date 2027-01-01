@@ -41,7 +41,13 @@
       "import": "./dist/native.js",
       "default": "./dist/native.js"
     },
-    "./manifest.json": "./akara.manifest.json"
+    "./manifest.json": "./akara.manifest.json",
+    "./design": {
+      "react-native": "./src/design.tsx",
+      "types": "./dist/design.d.ts",
+      "import": "./dist/design.js",
+      "default": "./dist/design.js"
+    }
   },
   "publishConfig": {
     "access": "public"
