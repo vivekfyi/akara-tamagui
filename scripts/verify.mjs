@@ -12,6 +12,7 @@ const steps = [
   { name: "typecheck", command: [npmCmd, "run", "typecheck"], fast: true },
   { name: "check:types-aug", command: [npmCmd, "run", "check:types-aug"], fast: true },
   { name: "build", command: [process.execPath, "scripts/build.mjs"], fast: true },
+  { name: "check:budgets", command: [process.execPath, "scripts/check-budgets.mjs", "--self-test"], fast: false },
   { name: "test", command: [npmCmd, "test"], fast: false },
   { name: "check:contrast", command: [process.execPath, "scripts/check-contrast.mjs"], fast: true },
   { name: "check:themes", command: [process.execPath, "scripts/check-themes.mjs"], fast: true },
