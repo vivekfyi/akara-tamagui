@@ -3,7 +3,7 @@
 ## Overview
 
 - 35 tasks · 27 pending · 1 in progress · 0 blocked · 7 done
-- 8 runs · 7 decisions · 0 post-mortems
+- 9 runs · 7 decisions · 0 post-mortems
 
 ## Board
 
@@ -45,6 +45,7 @@
 
 ## Recent runs
 
+- AKR-008 · codex · passed · no commit — Web demo and guide for ADR 0002. Expo export and typecheck passed. Chromium verified 18 combinations, custom overrides, shared draft and five viewport sizes. Native checks still open.
 - AKR-008 · codex · halted · no commit — Material, Cupertino and custom overrides passed web checks at 393x850, including press and reduced motion. Native iOS and Android device evidence remains pending.
 - AKR-007 · codex · passed · no commit — All 11 checks passed. Signature, Minimal, Expressive and Enterprise passed the shared form in three modes in Chromium. Verified four brand palettes per mode, 17 contrast pairs each.
 - AKR-006 · codex · passed · no commit — All 11 checks passed. Nested variants and slots retained inherited reduced motion. Browser tests preserved input identity, focus, draft and selection across live switches.

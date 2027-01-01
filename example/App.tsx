@@ -1,3 +1,4 @@
+import { PresetPlayground } from "./PresetPlayground";
 import {
   Accordion,
   Alert,
@@ -95,16 +96,17 @@ function Showcase({
           }}
         >
           <YStack gap="$3">
-            <XStack alignItems="center" justifyContent="space-between" gap="$3">
+            <XStack flexWrap="wrap" alignItems="center" justifyContent="space-between" gap="$3">
               <YStack gap="$1">
                 <Text variant="title">Akara</Text>
-                <Text variant="muted">iOS, Android, and web fixture</Text>
+                <Text variant="muted">Component gallery</Text>
               </YStack>
               <Button tone="outline" controlSize="sm" onPress={onToggleScheme}>
                 {scheme === "dark" ? "Light mode" : "Dark mode"}
               </Button>
             </XStack>
             <XStack flexWrap="wrap" gap="$2" alignItems="center">
+              <Text variant="label">Brand</Text>
               {BRAND_NAMES.map((preset) => (
                 <Chip
                   key={preset}
@@ -118,7 +120,10 @@ function Showcase({
             </XStack>
           </YStack>
 
+          <PresetPlayground brand={brand} scheme={scheme} />
+
           <CardSurface variant="elevated" gap="$3">
+            <Text variant="muted">Core components</Text>
             <Text variant="heading">Actions</Text>
             <XStack flexWrap="wrap" gap="$2" alignItems="center">
               <Button tone="primary" controlSize="sm">Primary</Button>

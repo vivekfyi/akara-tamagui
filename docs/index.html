@@ -156,6 +156,8 @@
       }
 
       .nav-links {
+        flex-wrap: wrap;
+        justify-content: flex-end;
         display: flex;
         align-items: center;
         gap: clamp(14px, 2.7vw, 28px);
@@ -296,7 +298,7 @@
       .preview::before {
         position: absolute;
         z-index: -1;
-        inset: 20% -12% -12% 18%;
+        inset: 20% 0 -12% 18%;
         border-radius: 50%;
         background: rgb(91 92 226 / 14%);
         content: "";
@@ -626,6 +628,8 @@
       }
 
       @media (max-width: 560px) {
+        pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
+
         .wrap {
           width: min(100% - 32px, 1120px);
         }
@@ -696,7 +700,7 @@
           <a href="#components">Components</a>
           <a href="#install">Install</a>
           <a href="demo/">Live demo</a>
-          <a href="theme-board.html">Theme board</a>
+          <a href="#presets">Presets</a>
           <a href="https://github.com/vivekfyi/akara-tamagui">GitHub</a>
           <button
             class="theme-toggle"
@@ -723,10 +727,10 @@
             </p>
             <div class="actions">
               <a class="button" href="#install">Get started <span aria-hidden="true">→</span></a>
-              <a class="button secondary" href="theme-board.html">Explore the theme</a>
+              <a class="button secondary" href="demo/">Try six presets</a>
             </div>
             <p class="support-note">
-              A small, evolving foundation—not a locked-in component framework.
+              Compare Material and Cupertino with the same editable form.
             </p>
           </div>
 
@@ -887,13 +891,57 @@ import {
         </div>
       </section>
 
-      <section class="section alt" aria-labelledby="guide-title">
+      <section class="section alt" id="presets" aria-labelledby="preset-title">
+        <div class="wrap install-grid">
+          <div>
+            <div class="section-heading">
+              <span class="eyebrow">Preset playground · source build</span>
+              <h2 id="preset-title">One form, six styles.</h2>
+              <p>Use Signature, Minimal, Expressive, Enterprise, Material or Cupertino on any platform. The design entry point is available on main and is separate from the 0.7.1 npm install above.</p>
+            </div>
+            <ol class="setup-list">
+              <li><span><strong>Start with a brand</strong>Pick a palette, edit the project name and switch between light, dark and high contrast.</span></li>
+              <li><span><strong>Compare two presets</strong>View Material and Cupertino together. Both previews share your draft and stack on narrow screens.</span></li>
+              <li><span><strong>Customize the preview</strong>Change the button color, font, spacing or corner radius. Reset overrides to see each preset’s defaults.</span></li>
+            </ol>
+            <div class="actions">
+              <a class="button" href="demo/">Try the playground</a>
+              <a class="button secondary" href="https://github.com/vivekfyi/akara-tamagui/blob/main/docs/preset-example.md">View the React guide</a>
+            </div>
+          </div>
+          <div class="code-card">
+            <div class="code-head"><span>Inside TamaguiProvider</span><span>TSX</span></div>
+            <pre><code>import {
+  AkaraDesign, DesignButton, DesignInput,
+} from "akara-tamagui/design";
+
+<span class="code-comment">// Pass the same state to either preset.</span>
+&lt;AkaraDesign
+  preset="material"
+  brand="indigo"
+  mode="light"
+  overrides={{ radius: { control: 16 } }}
+&gt;
+  &lt;DesignInput
+    aria-label="Project name"
+    value={name}
+    onChangeText={setName}
+  /&gt;
+  &lt;DesignButton onPress={() =&gt; save(name)}&gt;
+    Save draft
+  &lt;/DesignButton&gt;
+&lt;/AkaraDesign&gt;</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="guide-title">
         <div class="wrap">
           <div class="guide-card">
             <div>
               <span class="eyebrow">Keep exploring</span>
               <h2 id="guide-title">Designed to be changed.</h2>
-              <p>Read the setup notes, inspect the source, or preview the full light and dark theme board.</p>
+              <p>Browse the core components, check the color tokens, or read the full API examples.</p>
             </div>
             <div class="actions">
               <a class="button" href="demo/">Open live demo</a>
