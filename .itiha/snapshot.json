@@ -3,19 +3,19 @@
   "project_key": "AKR",
   "project_name": "akara-tamagui",
   "counts": {
-    "pending": 34,
+    "pending": 30,
     "in_progress": 0,
     "blocked": 0,
-    "done": 1,
+    "done": 5,
     "cancelled": 0,
     "ready": 1,
     "total_tasks": 35,
-    "total_runs": 1,
+    "total_runs": 5,
     "total_decisions": 7,
     "total_postmortems": 0
   },
   "totals": {
-    "duration_ms": 195867,
+    "duration_ms": 50146793,
     "tokens_in": 0,
     "tokens_out": 0,
     "tokens_cached": 0,
@@ -40,15 +40,15 @@
     {
       "task_id": "AKR-002",
       "title": "Audit the v0.7.1 API and compatibility baseline",
-      "status": "pending",
+      "status": "done",
       "owner": "agent",
       "depends_on": [],
-      "is_ready": true
+      "is_ready": false
     },
     {
       "task_id": "AKR-003",
       "title": "Define semantic tokens and override precedence",
-      "status": "pending",
+      "status": "done",
       "owner": "agent",
       "depends_on": [
         "AKR-002"
@@ -58,7 +58,7 @@
     {
       "task_id": "AKR-004",
       "title": "Specify props, compound parts and unstyled behavior",
-      "status": "pending",
+      "status": "done",
       "owner": "agent",
       "depends_on": [
         "AKR-002"
@@ -68,7 +68,7 @@
     {
       "task_id": "AKR-005",
       "title": "Establish performance and compatibility budgets",
-      "status": "pending",
+      "status": "done",
       "owner": "agent",
       "depends_on": [
         "AKR-003",
@@ -84,7 +84,7 @@
       "depends_on": [
         "AKR-005"
       ],
-      "is_ready": false
+      "is_ready": true
     },
     {
       "task_id": "AKR-007",
@@ -389,6 +389,46 @@
     }
   ],
   "runs": [
+    {
+      "run_id": "run_01MB7MH0YX5MEMWC1NTFBK5STD",
+      "task_id": "AKR-005",
+      "agent": "codex",
+      "status": "passed",
+      "summary": "All 11 checks passed including API, bundle and SSR budgets. Isolated regressions caught a bloated web module and missing NativeDialog declaration.",
+      "ts_end": "2027-01-01T03:28:04.105477+00:00",
+      "commit_sha": null,
+      "verify_exit_code": 0
+    },
+    {
+      "run_id": "run_01MB7MEM411PZG7ZBD5AGPN2ZX",
+      "task_id": "AKR-004",
+      "agent": "codex",
+      "status": "passed",
+      "summary": "Specified simple, compound and unstyled presentations for Button, Input and Dialog. Shared controlled bindings and negative type cases passed. Device behavior remains M3 qualification work.",
+      "ts_end": "2027-01-01T03:26:04.954579+00:00",
+      "commit_sha": null,
+      "verify_exit_code": 0
+    },
+    {
+      "run_id": "run_01MB7MEKC1BF439X3KREVEERM2",
+      "task_id": "AKR-003",
+      "agent": "codex",
+      "status": "passed",
+      "summary": "Defined typed semantic roles for color, typography, space, radius, elevation and motion. Verified nested responsive precedence and reduced motion with executable fixtures.",
+      "ts_end": "2027-01-01T03:26:04.900179+00:00",
+      "commit_sha": null,
+      "verify_exit_code": 0
+    },
+    {
+      "run_id": "run_01MB652JDYXG8ZGX42RPAG83X0",
+      "task_id": "AKR-002",
+      "agent": "codex",
+      "status": "passed",
+      "summary": "Mapped 33 modules and seven adapters to public types, runtime exports and test evidence. Documented migration risks and the 18 M3 candidates. Native device coverage remains outstanding.",
+      "ts_end": "2027-01-01T03:24:45.265436+00:00",
+      "commit_sha": null,
+      "verify_exit_code": 0
+    },
     {
       "run_id": "run_AKR_VISION_20261231",
       "task_id": null,

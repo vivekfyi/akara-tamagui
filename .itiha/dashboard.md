@@ -2,16 +2,16 @@
 
 ## Overview
 
-- 35 tasks · 34 pending · 0 in progress · 0 blocked · 1 done
-- 1 run · 7 decisions · 0 post-mortems
+- 35 tasks · 30 pending · 0 in progress · 0 blocked · 5 done
+- 5 runs · 7 decisions · 0 post-mortems
 
 ## Board
 
 - AKR-001 · done · human — Dogfood itiha provenance ledger on akara-tamagui
-- AKR-002 · pending · agent — Audit the v0.7.1 API and compatibility baseline
-- AKR-003 · pending · agent — Define semantic tokens and override precedence
-- AKR-004 · pending · agent — Specify props, compound parts and unstyled behavior
-- AKR-005 · pending · agent — Establish performance and compatibility budgets
+- AKR-002 · done · agent — Audit the v0.7.1 API and compatibility baseline
+- AKR-003 · done · agent — Define semantic tokens and override precedence
+- AKR-004 · done · agent — Specify props, compound parts and unstyled behavior
+- AKR-005 · done · agent — Establish performance and compatibility budgets
 - AKR-006 · pending · agent — Implement the theme composition engine
 - AKR-007 · pending · agent — Build Signature, Minimal, Expressive and Enterprise presets
 - AKR-008 · pending · agent — Build Material, Cupertino and custom preset support
@@ -45,6 +45,10 @@
 
 ## Recent runs
 
+- AKR-005 · codex · passed · no commit — All 11 checks passed including API, bundle and SSR budgets. Isolated regressions caught a bloated web module and missing NativeDialog declaration.
+- AKR-004 · codex · passed · no commit — Specified simple, compound and unstyled presentations for Button, Input and Dialog. Shared controlled bindings and negative type cases passed. Device behavior remains M3 qualification work.
+- AKR-003 · codex · passed · no commit — Defined typed semantic roles for color, typography, space, radius, elevation and motion. Verified nested responsive precedence and reduced motion with executable fixtures.
+- AKR-002 · codex · passed · no commit — Mapped 33 modules and seven adapters to public types, runtime exports and test evidence. Documented migration risks and the 18 M3 candidates. Native device coverage remains outstanding.
 - run\_AKR\_VISION\_20261231 · codex · passed · no commit — Recorded product vision v1.0 and six decisions. Planned 34 items across nine milestones against v0.7.1. All ten repository checks and board validation passed. No components or packages changed.
 
 ## Decisions

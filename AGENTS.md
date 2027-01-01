@@ -48,11 +48,12 @@ Read the human-owned [vision](.itiha/board/vision.md), [dashboard](.itiha/dashbo
 | Export & type parity | Every runtime export in `src/components/*.tsx` must be re-exported in `src/index.tsx` and covered in `tests/types/augmentation.test-d.ts`. | `scripts/check-invariants.mjs` |
 | Catalog freshness | `akara.manifest.json` and `llms.txt` must match `src/` and `dist/config.js` byte-for-byte. | `scripts/generate-catalog.mjs --check` |
 | Release consistency | `package.json` version must match `package-lock.json` and have a `## [x.y.z]` entry in `CHANGELOG.md`. | `scripts/check-release.mjs` |
+| Performance and compatibility | Built module sizes, SSR timings, public names and [consumer types](scripts/fixtures/public-api.tsx) must pass [budgets](docs/budgets.md). | `scripts/check-budgets.mjs --self-test` |
 | PR contract | PR title must follow Conventional Commits and PR body must satisfy `.github/PULL_REQUEST_TEMPLATE.md`. | `scripts/check-pr-contract.mjs` |
 
 ## Commands
 
-- `npm run verify` — Run all 10 checks in dependency order (also `prepublishOnly`).
+- `npm run verify` — Run all 11 checks in dependency order (also `prepublishOnly`).
 - `npm run verify -- --json` — Same, emitting structured JSON (`status`, `failedChecks`, `checks[]`) for agent parsing.
 - `npm run verify -- --fast` — Run everything except Vitest during tight edit loops.
 - `npm run verify -- --base origin/main` — Include semver/changelog diff check against `origin/main`.

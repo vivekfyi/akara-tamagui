@@ -57,6 +57,7 @@
     "check:types-aug": "tsc -p tsconfig.augmentation-test.json --noEmit",
     "build": "node scripts/build.mjs",
     "test": "vitest run",
+    "check:budgets": "node scripts/check-budgets.mjs --self-test",
     "check:contrast": "node scripts/check-contrast.mjs",
     "check:themes": "node scripts/check-themes.mjs",
     "check:variants": "node scripts/check-variants.mjs",
